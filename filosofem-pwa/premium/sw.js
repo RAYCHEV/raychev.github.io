@@ -3,8 +3,8 @@ const EDITION = "premium";
 const BASE = "/filosofem-pwa/premium/";
 const EXCLUDED = [];
 const PREFIX = 'filosofem-' + EDITION + '-' + "2f66696c6f736f66656d2d7077612f7072656d69756d2f" + '-';
-const CACHE = PREFIX + "87fe3487e4431f92";
-const PRECACHE = ["/filosofem-pwa/premium/","/filosofem-pwa/premium/_expo/static/css/styles-4bed9bf86adc610efffd4a1e014c8f45.css","/filosofem-pwa/premium/_expo/static/js/web/index-5bfe5f60925621697ba6550bee094c6e.js","/filosofem-pwa/premium/icons/apple-touch-icon.png","/filosofem-pwa/premium/icons/favicon.png","/filosofem-pwa/premium/icons/icon-192.png","/filosofem-pwa/premium/icons/icon-512.png","/filosofem-pwa/premium/icons/maskable-512.png","/filosofem-pwa/premium/index.html","/filosofem-pwa/premium/manifest.webmanifest","/filosofem-pwa/premium/metadata.json"];
+const CACHE = PREFIX + "523c8e663461f1cf";
+const PRECACHE = ["/filosofem-pwa/premium/","/filosofem-pwa/premium/_expo/static/css/styles-0bbe749ddc8e4441330ef95c89677368.css","/filosofem-pwa/premium/_expo/static/js/web/index-9238756045275704f914da218862396d.js","/filosofem-pwa/premium/icons/apple-touch-icon.png","/filosofem-pwa/premium/icons/favicon.png","/filosofem-pwa/premium/icons/icon-192.png","/filosofem-pwa/premium/icons/icon-512.png","/filosofem-pwa/premium/icons/maskable-512.png","/filosofem-pwa/premium/index.html","/filosofem-pwa/premium/manifest.webmanifest","/filosofem-pwa/premium/metadata.json"];
 const ASSETS = new Set(PRECACHE);
 const ROUTES = new Set(['', 'index.html', 'today', 'history', 'favorites', 'settings'].flatMap(route => [BASE + route, BASE + route + (route && route !== 'index.html' ? '/' : '')]));
 function owns(url) {
