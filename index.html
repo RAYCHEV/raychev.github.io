@@ -37,345 +37,583 @@
     </nav>
 
     <section id="live-projects" class="container mt-5">
+      <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="icon-apple" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
+        </symbol>
+        <symbol id="icon-android" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.18-.28-.54-.37-.83-.21-.3.16-.41.54-.26.84L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25S6.31 12.75 7 12.75s1.25.56 1.25 1.25-.56 1.25-1.25 1.25zM17 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z" />
+        </symbol>
+        <symbol id="icon-web" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+        </symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" />
+        </symbol>
+        <symbol id="icon-chevron" viewBox="0 0 16 16">
+          <path fill="currentColor" d="M3.2 5.8 8 10.6l4.8-4.8 1.1 1.1L8 12.8 2.1 6.9z" />
+        </symbol>
+      </svg>
+
       <h1>Live Projects</h1>
       <p>
         Current work and tools that are actively maintained. Older work lives under
         <a href="discontinued/index.html">Discontinued</a>.
       </p>
 
-      <h2 class="mt-4">iOS Apps</h2>
+      <!-- One card per product, most platforms first. -->
       <div class="row">
         <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">iOS</label>
-            <div class="card-body">
-              <div class="app-heading">
-                <img
-                  src="wasabisearch/img/app-icon.png"
-                  class="app-icon"
-                  alt="WasabiSearch app icon"
-                  width="56"
-                  height="56"
-                />
-                <h5 class="card-title">Wasabi<br />Search</h5>
-              </div>
-              <p class="card-text">
-                Search files in your own Wasabi S3-compatible cloud storage straight from your
-                iPhone or iPad. Add a credential profile, pick a bucket and type part of a filename
-                — results come in progressively while the bucket is scanned, and nothing in the
-                bucket is ever modified.
-              </p>
-              <a
-                href="https://apps.apple.com/us/app/wasabisearch/id6811981622?ppid=04bda9b9-29dd-4198-b0d5-6952b8e8d8ae"
-                class="btn btn-primary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                App Store
-              </a>
-              <a href="wasabisearch/index.html" class="btn btn-primary">
-                Support page
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">iOS</label>
-            <div class="card-body">
-              <div class="app-heading">
-                <img
-                  src="filosofem/img/app-icon.png"
-                  class="app-icon"
-                  alt="Filosofem app icon"
-                  width="56"
-                  height="56"
-                />
-                <h5 class="card-title">Filosofem</h5>
-              </div>
-              <p class="card-text">
-                Philosophy. Share. Inspire. A daily philosophical thought with explanation — in
-                English, Bulgarian, and Vietnamese — plus favourites, sharing, and optional Premium
-                exploration by topic, era, and tradition.
-              </p>
-              <button
-                type="button"
-                class="btn btn-secondary"
-                data-pending-approval
-                title="Pending App Store approval"
-              >
-                App Store
-              </button>
-              <a href="filosofem/index.html" class="btn btn-primary">
-                Support page
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">iOS</label>
-            <div class="card-body">
-              <div class="app-heading">
-                <img
-                  src="moneytracker/img/app-icon.png"
-                  class="app-icon"
-                  alt="MoneyTracker app icon"
-                  width="56"
-                  height="56"
-                />
-                <h5 class="card-title">Money<br />Tracker</h5>
-              </div>
-              <p class="card-text">
-                Track daily expenses with amounts, categories, and dates. Record spending in
-                multiple currencies using exchange rates you set yourself, copy summaries, and keep
-                your records in sync across Apple devices with the same iCloud account.
-              </p>
-              <button
-                type="button"
-                class="btn btn-secondary"
-                data-pending-approval
-                title="Pending App Store approval"
-              >
-                App Store
-              </button>
-              <a href="moneytracker/index.html" class="btn btn-primary">
-                Support page
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <h2 class="mt-4">Android</h2>
-      <div class="row">
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">Android</label>
-            <div class="card-body">
-              <div class="app-heading">
-                <img
-                  src="wasabisearch/img/app-icon.png"
-                  class="app-icon"
-                  alt="WasabiSearch app icon"
-                  width="56"
-                  height="56"
-                />
-                <h5 class="card-title">Wasabi<br />Search</h5>
-              </div>
-              <p class="card-text">
-                Search files in your own Wasabi or other S3-compatible cloud storage from Android.
-                Add a connection profile, set the endpoint, region and bucket, then type part of a
-                filename. Matching paths appear as they are found.
-              </p>
-              <a
-                class="btn btn-primary"
-                href="https://ko-fi.com/s/3d2d20e952"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Download
-              </a>
-              <a href="wasabisearch/android/index.html" class="btn btn-primary">
-                Support page
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">Android</label>
-            <div class="card-body">
-              <div class="app-heading">
-                <img
-                  src="filosofem/img/app-icon.png"
-                  class="app-icon"
-                  alt="Filosofem app icon"
-                  width="56"
-                  height="56"
-                />
-                <h5 class="card-title">Filosofem</h5>
-              </div>
-              <p class="card-text">
-                A moment of philosophy, every day. Discover thoughts from history’s most
-                influential thinkers, with explanations in English, Bulgarian, and Vietnamese.
-                Available now as a free Android Beta.
-              </p>
-              <a href="filosofem/android/index.html" class="btn btn-primary">
-                Android Beta
-              </a>
-              <a href="filosofem/android/support/index.html" class="btn btn-primary">
-                Support page
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">Android</label>
-            <div class="card-body">
-              <div class="app-heading">
-                <img
-                  src="photocleaner/img/app-icon.png"
-                  class="app-icon"
-                  alt="PhotoCleaner app icon"
-                  width="56"
-                  height="56"
-                />
-                <h5 class="card-title">Photo<br />Cleaner</h5>
-              </div>
-              <p class="card-text">
-                Find old photos, review what matters, and free up space. PhotoCleaner groups your
-                photos by year, month, and day so you can select what you no longer need. Your
-                photos stay on your device.
-              </p>
-              <a href="photocleaner/index.html#download" class="btn btn-primary">
-                Download
-              </a>
-              <a href="photocleaner/index.html" class="btn btn-primary">
-                Support page
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">Android</label>
-            <div class="card-body">
-              <div class="app-heading app-heading-stack">
-                <div class="app-icon-pair">
-                  <img
-                    src="localdrop/img/app-icon.png"
-                    class="app-icon"
-                    alt="LocalDrop app icon"
-                    width="56"
-                    height="56"
-                  />
-                  <img
-                    src="localdrop/img/app-icon-pro.png"
-                    class="app-icon"
-                    alt="LocalDrop Premium app icon"
-                    width="56"
-                    height="56"
-                  />
+          <article class="card project-card h-100">
+          <div class="card-body">
+            <div class="app-heading">
+              <img src="filosofem/img/app-icon.png" class="app-icon" alt="" width="56" height="56" />
+              <div>
+                <h2 class="card-title">Filosofem</h2>
+                <div class="platform-icons">
+                  <span class="platform-icon platform-icon-apple" title="iOS">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                    <span class="sr-only">iOS</span>
+                  </span>
+                  <span class="platform-icon platform-icon-android" title="Android">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-android"></use></svg>
+                    <span class="sr-only">Android</span>
+                  </span>
+                  <span class="platform-icon platform-icon-web" title="Web">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-web"></use></svg>
+                    <span class="sr-only">Web</span>
+                  </span>
                 </div>
-                <h5 class="card-title">LocalDrop<br />Lite and Pro</h5>
               </div>
-              <p class="card-text">
-                Share files, photos, text and links between your own devices. No accounts, no
-                cloud, and no internet.
-              </p>
-              <a href="localdrop/index.html#download" class="btn btn-primary">
-                Download
-              </a>
-              <a href="localdrop/index.html" class="btn btn-primary">
-                Support page
-              </a>
+            </div>
+            <p class="card-text">
+              A daily philosophical thought with an explanation — in English, Bulgarian, and
+              Vietnamese — plus favourites, sharing, and optional Premium exploration by topic,
+              era, and tradition. Android is a free beta. The browser version can be installed
+              to open offline.
+            </p>
+            <div class="card-actions">
+              <details class="project-menu">
+                <summary class="btn btn-sm btn-primary project-menu-toggle">
+                  Get the app
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <button type="button" class="project-menu-item is-disabled" disabled>
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-apple" width="16" height="16" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                      App Store
+                    </span>
+                    <span class="pending-tag">Pending</span>
+                  </button>
+                  <button type="button" class="project-menu-item is-disabled" disabled>
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-android" width="16" height="16" aria-hidden="true"><use href="#icon-android"></use></svg>
+                      Google Play
+                    </span>
+                    <span class="pending-tag">Pending</span>
+                  </button>
+                  <a class="project-menu-item" href="filosofem/android/index.html">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-download" width="16" height="16" aria-hidden="true"><use href="#icon-download"></use></svg>
+                      Download APK
+                    </span>
+                  </a>
+                  <a class="project-menu-item" href="filosofem-pwa/">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-web" width="16" height="16" aria-hidden="true"><use href="#icon-web"></use></svg>
+                      Web
+                    </span>
+                  </a>
+                </div>
+              </details>
+              <details class="project-menu project-menu-support">
+                <summary class="btn btn-sm btn-outline-primary project-menu-toggle">
+                  Support
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="filosofem/index.html">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-apple" width="16" height="16" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                      iOS support
+                    </span>
+                  </a>
+                  <a class="project-menu-item" href="filosofem/android/support/index.html">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-android" width="16" height="16" aria-hidden="true"><use href="#icon-android"></use></svg>
+                      Android support
+                    </span>
+                  </a>
+                </div>
+              </details>
             </div>
           </div>
-        </div>
-      </div>
-
-      <h2 class="mt-4">JS</h2>
-      <div class="row">
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">JavaScript</label>
-            <div class="card-body">
-              <h5 class="card-title">Artool</h5>
-              <p class="card-text">
-                Simplify a photo into paintable value shapes. Set how far the tones merge,
-                switch between black and white and color, and overlay a composition grid.
-                Measure a reference line, then compare the next ones with it.
-              </p>
-              <a href="artool/index.html" class="btn btn-primary">Open app</a>
-            </div>
-          </div>
+          </article>
         </div>
 
         <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">JavaScript</label>
-            <div class="card-body">
-              <h5 class="card-title">Clipnote</h5>
-              <p class="card-text">
-                Paste a note, leave a blank line between blocks, then lock it and tap a block to
-                copy it. Save a copy as an HTML page. The note stays in this browser.
-              </p>
-              <a href="clipnote/index.html" class="btn btn-primary">Open app</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">JavaScript</label>
-            <div class="card-body">
-              <div class="app-heading">
-                <img
-                  src="filosofem-pwa/icons/icon-192.png"
-                  class="app-icon"
-                  alt="Filosofem app icon"
-                  width="56"
-                  height="56"
-                />
-                <h5 class="card-title">Filosofem</h5>
+          <article class="card project-card h-100">
+          <div class="card-body">
+            <div class="app-heading">
+              <img src="wasabisearch/img/app-icon.png" class="app-icon" alt="" width="56" height="56" />
+              <div>
+                <h2 class="card-title">Wasabi Search</h2>
+                <div class="platform-icons">
+                  <span class="platform-icon platform-icon-apple" title="iOS">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                    <span class="sr-only">iOS</span>
+                  </span>
+                  <span class="platform-icon platform-icon-android" title="Android">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-android"></use></svg>
+                    <span class="sr-only">Android</span>
+                  </span>
+                </div>
               </div>
-              <p class="card-text">
-                A daily philosophical thought with its explanation, in English, Bulgarian, and
-                Vietnamese. It runs in the browser and can be installed to open offline. Premium
-                is added to the iPhone Home Screen from its own page.
-              </p>
-              <a href="filosofem-pwa/" class="btn btn-primary">Open app</a>
+            </div>
+            <p class="card-text">
+              Search files in your own Wasabi or other S3-compatible storage from iPhone, iPad, or
+              Android. Add a connection, pick a bucket, and type part of a filename. Matches appear
+              while the bucket is scanned, and nothing in the bucket is modified.
+            </p>
+            <div class="card-actions">
+              <details class="project-menu">
+                <summary class="btn btn-sm btn-primary project-menu-toggle">
+                  Get the app
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="https://apps.apple.com/us/app/wasabisearch/id6811981622?ppid=04bda9b9-29dd-4198-b0d5-6952b8e8d8ae" target="_blank" rel="noopener noreferrer">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-apple" width="16" height="16" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                      App Store
+                    </span>
+                    <span class="sr-only">Opens in a new tab</span>
+                  </a>
+                  <button type="button" class="project-menu-item is-disabled" disabled>
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-android" width="16" height="16" aria-hidden="true"><use href="#icon-android"></use></svg>
+                      Google Play
+                    </span>
+                    <span class="pending-tag">Pending</span>
+                  </button>
+                  <a class="project-menu-item" href="https://ko-fi.com/s/3d2d20e952" target="_blank" rel="noopener noreferrer">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-download" width="16" height="16" aria-hidden="true"><use href="#icon-download"></use></svg>
+                      Download APK
+                    </span>
+                    <span class="sr-only">Opens in a new tab</span>
+                  </a>
+                </div>
+              </details>
+              <details class="project-menu project-menu-support">
+                <summary class="btn btn-sm btn-outline-primary project-menu-toggle">
+                  Support
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="wasabisearch/index.html">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-apple" width="16" height="16" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                      iOS support
+                    </span>
+                  </a>
+                  <a class="project-menu-item" href="wasabisearch/android/index.html">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-android" width="16" height="16" aria-hidden="true"><use href="#icon-android"></use></svg>
+                      Android support
+                    </span>
+                  </a>
+                </div>
+              </details>
             </div>
           </div>
+          </article>
         </div>
 
         <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">JavaScript</label>
-            <div class="card-body">
-              <h5 class="card-title">CSV Tables Editor</h5>
-              <p class="card-text">
-                Upload a CSV file or start a new table, edit the cells, and export it again.
-              </p>
-              <a
-                href="csv/index.html"
-                class="btn btn-primary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open app
-              </a>
+          <article class="card project-card h-100">
+          <div class="card-body">
+            <div class="app-heading">
+              <img src="moneytracker/img/app-icon.png" class="app-icon" alt="" width="56" height="56" />
+              <div>
+                <h2 class="card-title">Money Tracker</h2>
+                <div class="platform-icons">
+                  <span class="platform-icon platform-icon-apple" title="iOS">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                    <span class="sr-only">iOS</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="card-text">
+              Track daily expenses with amounts, categories, and dates. Record spending in
+              multiple currencies using exchange rates you set yourself, copy summaries, and keep
+              your records in sync across Apple devices with the same iCloud account.
+            </p>
+            <div class="card-actions">
+              <details class="project-menu">
+                <summary class="btn btn-sm btn-primary project-menu-toggle">
+                  Get the app
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <button type="button" class="project-menu-item is-disabled" disabled>
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-apple" width="16" height="16" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                      App Store
+                    </span>
+                    <span class="pending-tag">Pending</span>
+                  </button>
+                </div>
+              </details>
+              <details class="project-menu project-menu-support">
+                <summary class="btn btn-sm btn-outline-primary project-menu-toggle">
+                  Support
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="moneytracker/index.html">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-apple" width="16" height="16" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                      iOS support
+                    </span>
+                  </a>
+                </div>
+              </details>
             </div>
           </div>
+          </article>
         </div>
 
         <div class="col-md-4 mb-4">
-          <div class="card">
-            <label class="card-label">JavaScript</label>
-            <div class="card-body">
-              <h5 class="card-title">Drawix — Construction Drawing Measurement Tool</h5>
-              <p class="card-text">
-                Upload a construction drawing (JPG, PNG or PDF), calibrate it with a reference line of
-                known length, then trace lines, pipes and points over it. Closed shapes are measured
-                automatically, so you get areas in square metres straight from the drawing.
-              </p>
-              <a
-                href="https://thexcoder.com/drawix/"
-                class="btn btn-primary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open app
-              </a>
+          <article class="card project-card h-100">
+          <div class="card-body">
+            <div class="app-heading">
+              <img src="zonify/img/zonify-icon-light-256.png" class="app-icon" alt="" width="56" height="56" />
+              <div>
+                <h2 class="card-title">Zonify</h2>
+                <div class="platform-icons">
+                  <span class="platform-icon platform-icon-apple" title="iOS">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                    <span class="sr-only">iOS</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="card-text">
+              Recipe ideas for iPhone and iPad. Scale portions from 1 to 4 blocks, keep your own
+              recipes on the device, and work offline. Optional private iCloud sync. In
+              development, and not on the App Store.
+            </p>
+            <div class="card-actions">
+              <details class="project-menu">
+                <summary class="btn btn-sm btn-primary project-menu-toggle">
+                  Get the app
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <button type="button" class="project-menu-item is-disabled" disabled>
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-apple" width="16" height="16" aria-hidden="true"><use href="#icon-apple"></use></svg>
+                      App Store
+                    </span>
+                    <span class="pending-tag">Pending</span>
+                  </button>
+                </div>
+              </details>
+              <details class="project-menu project-menu-support">
+                <summary class="btn btn-sm btn-outline-primary project-menu-toggle">
+                  Support
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="zonify/">Product page</a>
+                </div>
+              </details>
             </div>
           </div>
+          </article>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <article class="card project-card h-100">
+          <div class="card-body">
+            <div class="app-heading">
+              <img src="photocleaner/img/app-icon.png" class="app-icon" alt="" width="56" height="56" />
+              <div>
+                <h2 class="card-title">Photo Cleaner</h2>
+                <div class="platform-icons">
+                  <span class="platform-icon platform-icon-android" title="Android">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-android"></use></svg>
+                    <span class="sr-only">Android</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="card-text">
+              Find old photos, review what matters, and free up space. PhotoCleaner groups your
+              photos by year, month, and day so you can select what you no longer need. Your
+              photos stay on your device.
+            </p>
+            <div class="card-actions">
+              <details class="project-menu">
+                <summary class="btn btn-sm btn-primary project-menu-toggle">
+                  Get the app
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <button type="button" class="project-menu-item is-disabled" disabled>
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-android" width="16" height="16" aria-hidden="true"><use href="#icon-android"></use></svg>
+                      Google Play
+                    </span>
+                    <span class="pending-tag">Pending</span>
+                  </button>
+                  <a class="project-menu-item" href="photocleaner/index.html#download">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-download" width="16" height="16" aria-hidden="true"><use href="#icon-download"></use></svg>
+                      Download APK
+                    </span>
+                  </a>
+                </div>
+              </details>
+              <details class="project-menu project-menu-support">
+                <summary class="btn btn-sm btn-outline-primary project-menu-toggle">
+                  Support
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="photocleaner/index.html">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-android" width="16" height="16" aria-hidden="true"><use href="#icon-android"></use></svg>
+                      Android support
+                    </span>
+                  </a>
+                </div>
+              </details>
+            </div>
+          </div>
+          </article>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <article class="card project-card h-100">
+          <div class="card-body">
+            <div class="app-heading app-heading-stack">
+              <div class="app-icon-pair">
+                <img src="localdrop/img/app-icon.png" class="app-icon" alt="" width="56" height="56" />
+                <img src="localdrop/img/app-icon-pro.png" class="app-icon" alt="" width="56" height="56" />
+              </div>
+              <div>
+                <h2 class="card-title">LocalDrop Lite and Pro</h2>
+                <div class="platform-icons">
+                  <span class="platform-icon platform-icon-android" title="Android">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-android"></use></svg>
+                    <span class="sr-only">Android</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="card-text">
+              Share files, photos, text, and links between your own devices. No accounts, no
+              cloud, and no internet.
+            </p>
+            <div class="card-actions">
+              <details class="project-menu">
+                <summary class="btn btn-sm btn-primary project-menu-toggle">
+                  Get the app
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <button type="button" class="project-menu-item is-disabled" disabled>
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-android" width="16" height="16" aria-hidden="true"><use href="#icon-android"></use></svg>
+                      Google Play
+                    </span>
+                    <span class="pending-tag">Pending</span>
+                  </button>
+                  <a class="project-menu-item" href="localdrop/index.html#download">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-download" width="16" height="16" aria-hidden="true"><use href="#icon-download"></use></svg>
+                      Download APK
+                    </span>
+                  </a>
+                </div>
+              </details>
+              <details class="project-menu project-menu-support">
+                <summary class="btn btn-sm btn-outline-primary project-menu-toggle">
+                  Support
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="localdrop/index.html">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-android" width="16" height="16" aria-hidden="true"><use href="#icon-android"></use></svg>
+                      Android support
+                    </span>
+                  </a>
+                </div>
+              </details>
+            </div>
+          </div>
+          </article>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <article class="card project-card h-100">
+          <div class="card-body">
+            <div class="app-heading">
+              <div>
+                <h2 class="card-title">Artool</h2>
+                <div class="platform-icons">
+                  <span class="platform-icon platform-icon-web" title="Web">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-web"></use></svg>
+                    <span class="sr-only">Web</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="card-text">
+              Simplify a photo into paintable value shapes. Set how far the tones merge, switch
+              between black and white and color, and overlay a composition grid. Measure a
+              reference line, then compare the next ones with it.
+            </p>
+            <div class="card-actions">
+              <details class="project-menu">
+                <summary class="btn btn-sm btn-primary project-menu-toggle">
+                  Get the app
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="artool/index.html">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-web" width="16" height="16" aria-hidden="true"><use href="#icon-web"></use></svg>
+                      Web
+                    </span>
+                  </a>
+                </div>
+              </details>
+            </div>
+          </div>
+          </article>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <article class="card project-card h-100">
+          <div class="card-body">
+            <div class="app-heading">
+              <div>
+                <h2 class="card-title">Clipnote</h2>
+                <div class="platform-icons">
+                  <span class="platform-icon platform-icon-web" title="Web">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-web"></use></svg>
+                    <span class="sr-only">Web</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="card-text">
+              Paste a note, leave a blank line between blocks, then lock it and tap a block to
+              copy it. Save a copy as an HTML page. The note stays in this browser.
+            </p>
+            <div class="card-actions">
+              <details class="project-menu">
+                <summary class="btn btn-sm btn-primary project-menu-toggle">
+                  Get the app
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="clipnote/index.html">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-web" width="16" height="16" aria-hidden="true"><use href="#icon-web"></use></svg>
+                      Web
+                    </span>
+                  </a>
+                </div>
+              </details>
+            </div>
+          </div>
+          </article>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <article class="card project-card h-100">
+          <div class="card-body">
+            <div class="app-heading">
+              <div>
+                <h2 class="card-title">CSV Tables Editor</h2>
+                <div class="platform-icons">
+                  <span class="platform-icon platform-icon-web" title="Web">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-web"></use></svg>
+                    <span class="sr-only">Web</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="card-text">
+              Upload a CSV file or start a new table, edit the cells, and export it again.
+            </p>
+            <div class="card-actions">
+              <details class="project-menu">
+                <summary class="btn btn-sm btn-primary project-menu-toggle">
+                  Get the app
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="csv/index.html" target="_blank" rel="noopener noreferrer">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-web" width="16" height="16" aria-hidden="true"><use href="#icon-web"></use></svg>
+                      Web
+                    </span>
+                    <span class="sr-only">Opens in a new tab</span>
+                  </a>
+                </div>
+              </details>
+            </div>
+          </div>
+          </article>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <article class="card project-card h-100">
+          <div class="card-body">
+            <div class="app-heading">
+              <div>
+                <h2 class="card-title">Drawix</h2>
+                <div class="platform-icons">
+                  <span class="platform-icon platform-icon-web" title="Web">
+                    <svg class="platform-glyph" width="15" height="15" aria-hidden="true"><use href="#icon-web"></use></svg>
+                    <span class="sr-only">Web</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="card-text">
+              Construction drawing measurement tool. Upload a drawing (JPG, PNG, or PDF), calibrate
+              it with a reference line of known length, then trace lines, pipes, and points. Closed
+              shapes are measured automatically, so you get areas in square metres straight from
+              the drawing.
+            </p>
+            <div class="card-actions">
+              <details class="project-menu">
+                <summary class="btn btn-sm btn-primary project-menu-toggle">
+                  Get the app
+                  <svg class="menu-chevron" width="12" height="12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </summary>
+                <div class="project-menu-panel">
+                  <a class="project-menu-item" href="https://thexcoder.com/drawix/" target="_blank" rel="noopener noreferrer">
+                    <span class="project-menu-label">
+                      <svg class="menu-item-icon platform-icon-web" width="16" height="16" aria-hidden="true"><use href="#icon-web"></use></svg>
+                      Web
+                    </span>
+                    <span class="sr-only">Opens in a new tab</span>
+                  </a>
+                </div>
+              </details>
+            </div>
+          </div>
+          </article>
         </div>
       </div>
     </section>

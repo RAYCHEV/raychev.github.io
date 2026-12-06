@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "quick-meals",
+      "title": {
+        "en": "Quick Meals",
+        "bg": "Бързи ястия"
+      }
+    },
+    {
+      "id": "breakfast",
+      "title": {
+        "en": "Breakfast",
+        "bg": "Закуска"
+      }
+    },
+    {
+      "id": "toasts",
+      "title": {
+        "en": "Toasts and Sandwiches",
+        "bg": "Филии и сандвичи"
+      }
+    },
+    {
+      "id": "salads",
+      "title": {
+        "en": "Salads",
+        "bg": "Салати"
+      }
+    },
+    {
+      "id": "soups",
+      "title": {
+        "en": "Soups",
+        "bg": "Супи"
+      }
+    },
+    {
+      "id": "meat",
+      "title": {
+        "en": "Meat",
+        "bg": "Месо"
+      }
+    },
+    {
+      "id": "fish",
+      "title": {
+        "en": "Fish",
+        "bg": "Риба"
+      }
+    },
+    {
+      "id": "vegetarian",
+      "title": {
+        "en": "Vegetarian",
+        "bg": "Вегетариански"
+      }
+    },
+    {
+      "id": "desserts",
+      "title": {
+        "en": "Desserts",
+        "bg": "Десерти"
+      }
+    },
+    {
+      "id": "baking",
+      "title": {
+        "en": "Baking",
+        "bg": "Печива"
+      }
+    },
+    {
+      "id": "snacks",
+      "title": {
+        "en": "Snacks",
+        "bg": "Междинни закуски"
+      }
+    },
+    {
+      "id": "drinks",
+      "title": {
+        "en": "Drinks",
+        "bg": "Напитки"
+      }
+    },
+    {
+      "id": "other",
+      "title": {
+        "en": "Other",
+        "bg": "Други"
+      }
+    }
+  ]
+}

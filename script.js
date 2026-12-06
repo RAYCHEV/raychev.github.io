@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   document.querySelectorAll('.card-body').forEach(function (body) {
+    if (body.closest('.project-card')) return;
+
     var text = body.querySelector(':scope > .card-text');
     var buttons = body.querySelectorAll(':scope > a.btn, :scope > button.btn');
     var toggle = null;
@@ -48,6 +50,80 @@ document.addEventListener('DOMContentLoaded', function () {
       actions.appendChild(button);
     });
     if (toggle) actions.appendChild(toggle);
+  });
+
+  document.querySelectorAll('#live-projects .project-card').forEach(function (card) {
+    var text = card.querySelector('.card-body > .card-text');
+    if (!text) return;
+
+    text.classList.add('card-text-clamp');
+    var clampedHeight = text.clientHeight;
+    text.classList.remove('card-text-clamp');
+    if (text.scrollHeight <= clampedHeight + 1) return;
+
+    text.classList.add('card-text-clamp');
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'card-text-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<svg class="menu-chevron" width="14" height="14" aria-hidden="true"><use href="#icon-chevron"></use></svg><span>Show more</span>';
+    toggle.addEventListener('click', function () {
+      var collapsed = text.classList.toggle('card-text-clamp');
+      var label = toggle.querySelector('span');
+      if (label) label.textContent = collapsed ? 'Show more' : 'Show less';
+      toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    });
+    text.insertAdjacentElement('afterend', toggle);
+  });
+
+  function placeProjectPanel(menu) {
+    var panel = menu.querySelector('.project-menu-panel');
+    if (!panel || !menu.open) return;
+    panel.classList.remove('is-up');
+    var rect = panel.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight - 12) panel.classList.add('is-up');
+  }
+
+  document.querySelectorAll('.project-menu').forEach(function (menu) {
+    menu.addEventListener('toggle', function () {
+      if (menu.open) {
+        document.querySelectorAll('.project-menu[open]').forEach(function (other) {
+          if (other !== menu) other.open = false;
+        });
+      }
+      document.querySelectorAll('.project-card').forEach(function (card) {
+        card.classList.toggle('is-menu-open', Boolean(card.querySelector('.project-menu[open]')));
+      });
+      placeProjectPanel(menu);
+    });
+  });
+
+  document.addEventListener('click', function (event) {
+    if (event.target.closest && event.target.closest('.project-menu')) return;
+    document.querySelectorAll('.project-menu[open]').forEach(function (menu) {
+      menu.open = false;
+    });
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.project-menu[open]').forEach(function (menu) {
+      menu.open = false;
+    });
+  });
+
+  window.addEventListener('resize', function () {
+    document.querySelectorAll('.project-menu[open]').forEach(placeProjectPanel);
+  });
+
+  document.querySelectorAll('.zonify-lang a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var lang = link.getAttribute('hreflang');
+      if (lang !== 'en' && lang !== 'bg') return;
+      try {
+        localStorage.setItem('zonify-lang', lang);
+      } catch (e) {}
+    });
   });
 
   document.querySelectorAll('[data-pending-approval]').forEach(function (button) {

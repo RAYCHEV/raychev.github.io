@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://thexcoder.com/</loc>
+  </url>
+  <url>
+    <loc>https://thexcoder.com/contact.html</loc>
+  </url>
+  <url>
+    <loc>https://thexcoder.com/zonify/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/"/>
+  </url>
+  <url>
+    <loc>https://thexcoder.com/zonify/bg/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/"/>
+  </url>
+  <url>
+    <loc>https://thexcoder.com/zonify/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/support/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/support/"/>
+  </url>
+  <url>
+    <loc>https://thexcoder.com/zonify/bg/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/support/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/support/"/>
+  </url>
+  <url>
+    <loc>https://thexcoder.com/zonify/disclaimer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/disclaimer/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/disclaimer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/disclaimer/"/>
+  </url>
+  <url>
+    <loc>https://thexcoder.com/zonify/bg/disclaimer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/disclaimer/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/disclaimer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/disclaimer/"/>
+  </url>
+  <url>
+    <loc>https://thexcoder.com/zonify/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/guide/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/guide/"/>
+  </url>
+  <url>
+    <loc>https://thexcoder.com/zonify/bg/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/guide/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/guide/"/>
+  </url>
+</urlset>

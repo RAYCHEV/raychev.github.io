@@ -1,0 +1,420 @@
+/* Zonify product pages. Scoped to body.zonify so the rest of the site is unchanged.
+   Colours follow Branding/BRANDING_GUIDE.md. Terracotta is a graphic bar only. */
+
+body.zonify {
+  --z-sage: #577a5e;
+  --z-sage-dark: #8db394;
+  --z-cream: #fff8ec;
+  --z-forest: #1f3d2b;
+  --z-ink: #1c241e;
+  --z-page: #fff8ec;
+  --z-card: #ffffff;
+  --z-line: #eadfc8;
+  --z-hero: #1f3d2b;
+  --z-hero-text: #fff8ec;
+  --z-muted: #24382c;
+  --z-symbol: #4c6d54;
+  --z-draft-bg: #dee8d6;
+  --z-draft-ink: #1f3d2b;
+  --z-focus: #1f3d2b;
+  padding-top: 4.75rem;
+  padding-bottom: 2.5rem;
+  background: var(--z-page);
+  color: var(--z-ink);
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.zonify {
+    --z-page: #13221a;
+    --z-ink: #fff8ec;
+    --z-card: #1b3124;
+    --z-line: #34513f;
+    --z-muted: #d7e3d8;
+    --z-symbol: #24382c;
+    --z-draft-bg: #1f3d2b;
+    --z-draft-ink: #fff8ec;
+    --z-focus: #fff8ec;
+    color-scheme: dark;
+  }
+}
+
+body.zonify h1,
+body.zonify h2,
+body.zonify h3 {
+  color: var(--z-forest);
+  line-height: 1.25;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.zonify h1,
+  body.zonify h2,
+  body.zonify h3 {
+    color: var(--z-cream);
+  }
+}
+
+.zonify-skip {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 1100;
+  transform: translateY(-200%);
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--z-cream);
+  color: var(--z-forest);
+}
+
+.zonify-skip:focus {
+  transform: none;
+}
+
+body.zonify :focus-visible {
+  outline: 3px solid var(--z-focus);
+  outline-offset: 2px;
+}
+
+.zonify-main {
+  padding-bottom: 1rem;
+}
+
+.zonify-main a,
+.zonify-footer a,
+.zonify-bar a {
+  color: var(--z-sage);
+  text-underline-offset: 0.15em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .zonify-main a,
+  .zonify-footer a,
+  .zonify-bar a {
+    color: var(--z-sage-dark);
+  }
+}
+
+.zonify-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.zonify-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  color: var(--z-forest);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .zonify-brand {
+    color: var(--z-cream);
+  }
+}
+
+.zonify-brand:hover,
+.zonify-brand:focus {
+  text-decoration: none;
+}
+
+.zonify-symbol {
+  display: inline-flex;
+  line-height: 0;
+  background: var(--z-symbol);
+  border-radius: 10px;
+}
+
+.zonify-symbol img {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+.zonify-nav,
+.zonify-lang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zonify-lang {
+  margin-left: auto;
+}
+
+.zonify-nav a,
+.zonify-lang a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.zonify-nav a[aria-current="page"],
+.zonify-lang a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.zonify-hero,
+.zonify-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.zonify-hero {
+  padding: 1.35rem 1.4rem;
+  border-radius: 20px;
+  background: var(--z-hero);
+  color: var(--z-hero-text);
+}
+
+.zonify-hero h1,
+.zonify-hero p,
+.zonify-hero a {
+  color: var(--z-hero-text);
+}
+
+.zonify-hero h1 {
+  margin-bottom: 0.2rem;
+}
+
+.zonify-hero img,
+.zonify-page-head img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 24px;
+}
+
+.zonify-page-head img {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+}
+
+.zonify-slogan {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.zonify-status {
+  display: inline-block;
+  margin: 0 0 0.45rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--z-cream);
+  color: var(--z-forest);
+  font-weight: 700;
+}
+
+.zonify-hero .zonify-status {
+  color: var(--z-forest);
+}
+
+.zonify-hero :focus-visible {
+  outline-color: var(--z-cream);
+}
+
+.zonify-rule {
+  width: 4.5rem;
+  height: 4px;
+  margin: 0.25rem 0 1.4rem;
+  border: 0;
+  background: #c8643c;
+}
+
+@media (prefers-color-scheme: dark) {
+  .zonify-rule {
+    background: #d9774c;
+  }
+}
+
+.zonify-prose {
+  max-width: 42rem;
+}
+
+.zonify-prose > * + * ,
+.zonify-feature > * + * {
+  margin-top: 0.75rem;
+}
+
+.zonify-main h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.zonify-features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .zonify-features {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .zonify-features {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.zonify-feature,
+.zonify-open,
+.zonify-shot-slot,
+.zonify-draft {
+  border: 1px solid var(--z-line);
+  border-radius: 14px;
+  background: var(--z-card);
+  padding: 1rem 1.05rem;
+}
+
+.zonify-feature h3,
+.zonify-open h2,
+.zonify-draft p {
+  margin-top: 0;
+}
+
+.zonify-shot-slot {
+  max-width: 42rem;
+  border-style: dashed;
+}
+
+.zonify-draft {
+  max-width: 42rem;
+  margin-bottom: 1.25rem;
+  background: var(--z-draft-bg);
+  color: var(--z-draft-ink);
+  border-color: var(--z-sage);
+}
+
+.zonify-draft a {
+  color: var(--z-draft-ink);
+  font-weight: 700;
+}
+
+@media (prefers-color-scheme: dark) {
+  .zonify-draft {
+    border-color: var(--z-sage-dark);
+  }
+
+  .zonify-draft a {
+    color: var(--z-cream);
+  }
+}
+
+.zonify-main .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.zonify-main .btn-primary {
+  background: var(--z-sage);
+  border-color: var(--z-sage);
+  color: var(--z-cream);
+}
+
+.zonify-main .btn-primary:hover,
+.zonify-main .btn-primary:focus {
+  background: var(--z-forest);
+  border-color: var(--z-forest);
+  color: var(--z-cream);
+}
+
+@media (prefers-color-scheme: dark) {
+  .zonify-main .btn-primary {
+    background: var(--z-sage-dark);
+    border-color: var(--z-sage-dark);
+    color: #13221a;
+  }
+
+  .zonify-main .btn-primary:hover,
+  .zonify-main .btn-primary:focus {
+    background: var(--z-cream);
+    border-color: var(--z-cream);
+    color: #13221a;
+  }
+}
+
+.zonify-footer {
+  margin-top: 2.5rem;
+  border-top: 4px solid #c8643c;
+  padding-top: 1.15rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .zonify-footer {
+    border-top-color: #d9774c;
+  }
+}
+
+.zonify-footer p {
+  max-width: 42rem;
+}
+
+.zonify-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.8rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zonify-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.zonify-meta {
+  color: var(--z-muted);
+}
+
+.zonify-main li + li {
+  margin-top: 0.35rem;
+}
+
+.zonify-quote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid var(--z-sage);
+}
+
+@media (max-width: 640px) {
+  .zonify-hero,
+  .zonify-page-head {
+    align-items: flex-start;
+  }
+
+  .zonify-lang {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.zonify * {
+    scroll-behavior: auto;
+  }
+}

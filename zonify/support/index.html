@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var key = "zonify-lang";
+        var path = location.pathname;
+        var current = /^\/zonify\/bg(\/|$)/.test(path) ? "bg" : "en";
+        var stored;
+        try {
+          stored = localStorage.getItem(key);
+        } catch (e) {
+          return;
+        }
+        if (stored !== "en" && stored !== "bg" || stored === current) return;
+        var next = stored === "bg"
+          ? path.replace(/^\/zonify(?!\/bg)(\/|$)/, "/zonify/bg$1")
+          : path.replace(/^\/zonify\/bg(?=\/|$)/, "/zonify");
+        if (next !== path) location.replace(next + location.search + location.hash);
+      })();
+    </script>
+    <title>Zonify support</title>
+    <meta name="description" content="Help for Zonify on iPhone and iPad: recipes, portion scaling, photos, sharing, Random Recipe and optional iCloud sync." />
+    <link rel="canonical" href="https://thexcoder.com/zonify/support/" />
+    <link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/support/" />
+    <link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/support/" />
+    <link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/support/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="theXcoder.com" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="bg_BG" />
+    <meta property="og:title" content="Zonify support" />
+    <meta property="og:description" content="Help for Zonify on iPhone and iPad: recipes, portion scaling, photos, sharing, Random Recipe and optional iCloud sync." />
+    <meta property="og:url" content="https://thexcoder.com/zonify/support/" />
+    <meta property="og:image" content="https://thexcoder.com/zonify/img/og-zonify.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zonify icon: a plate divided into four portions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-light.svg" type="image/svg+xml" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/zonify/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/zonify/zonify.css" />
+  </head>
+  <body class="zonify">
+    <a class="zonify-skip" href="#content">Skip to content</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Site">
+      <a class="navbar-brand" href="/">TheXcoder.com</a>
+      <button class="navbar-toggler" type="button" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Live Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="/discontinued/">Discontinued</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="content" class="zonify-main container">
+      <div class="zonify-bar">
+        <a class="zonify-brand" href="/zonify/">
+          <span class="zonify-symbol"><img src="/zonify/img/symbol/zonify-symbol-portions-light.svg" width="36" height="36" alt="" /></span>
+          <span>Zonify</span>
+        </a>
+        <nav class="zonify-nav" aria-label="Zonify"><a href="/zonify/">Overview</a><a href="/zonify/guide/">Guide</a><a href="/zonify/support/" aria-current="page">Support</a><a href="/zonify/privacy/">Privacy</a><a href="/zonify/disclaimer/">Disclaimer</a><a href="/zonify/terms/">Terms</a></nav>
+        <nav class="zonify-lang" aria-label="Language">
+          <a href="/zonify/support/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/zonify/bg/support/" hreflang="bg" lang="bg">Български</a>
+        </nav>
+      </div>
+      
+      <header class="zonify-page-head">
+        <img src="/zonify/img/zonify-icon-light-256.png" width="72" height="72" alt="" />
+        <div>
+          <h1>Zonify support</h1>
+          <p class="zonify-slogan">Balanced-ish systems &amp; recipes.</p>
+          <p>The app is in development and is not on the App Store. A dedicated support email has not been set. Use the <a href="/contact.html">contact form</a>. No response time is promised.</p>
+        </div>
+      </header>
+      <div class="zonify-prose">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#getting-started">Getting started</a></li>
+          <li><a href="#browsing">Browsing recipes</a></li>
+          <li><a href="#portions">Portion scaling</a></li>
+          <li><a href="#personal">Personal recipes</a></li>
+          <li><a href="#quick">Quick Recipes</a></li>
+          <li><a href="#photos">Photos</a></li>
+          <li><a href="#sharing">Sharing</a></li>
+          <li><a href="#random">Random Recipe</a></li>
+          <li><a href="#icloud">iCloud</a></li>
+          <li><a href="#icloud-trouble">If sync does not run</a></li>
+          <li><a href="#deletion">Local data and deletion</a></li>
+          <li><a href="#catalog">Catalog updates</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <h2 id="getting-started">Getting started</h2>
+        <p>Zonify runs on iPhone and iPad with iOS 18 or iPadOS 18 or later, and on Apple Silicon Macs with macOS 15 or later. On iPhone the tabs are <strong>Recipes</strong>, <strong>Random</strong>, <strong>My Recipes</strong> and <strong>Settings</strong>. On iPad and Mac the same sections are in a sidebar. In <strong>Settings → General</strong> you can choose Automatic, English or Bulgarian, and the default number of blocks. The recipe features work offline.</p>
+        <h2 id="browsing">Browsing recipes</h2>
+        <p>Open <strong>Recipes</strong>. The search field looks through titles and ingredients in both languages. Sort and filter from the sort-and-filter control, including a manual order you can drag. You can rate a recipe from 1 to 5, pin it, or hide an official recipe. Hidden recipes are listed under <strong>Hidden Recipes</strong> in My Recipes and can be restored.</p>
+        <p>There is no approved official catalog yet. A Release build does not ship a public set of official recipes. Search, filters, ratings and pins apply to the recipes that are actually on the device, including ones you write.</p>
+        <h2 id="portions">Portion scaling</h2>
+        <p>Open a recipe and change <strong>Blocks</strong> from 1 to 4. Quantities are recalculated. The saved recipe is not changed. Ingredients that are fixed or “to taste” do not scale. Scaling only multiplies quantities. It is not a nutritional assessment, and Zonify does not tell you how many blocks to eat. Quantities are shown with up to three decimal places. The app does not convert volume to weight.</p>
+        <h2 id="personal">Personal recipes</h2>
+        <p>Open <strong>My Recipes</strong>, tap <strong>Add Recipe</strong> and choose <strong>Structured Recipe</strong>. Enter a title, category, ingredients with quantities and units, steps, and optional notes, times, source and photo, then save. To change an official recipe, edit it. Your version is kept as a personal modification, and <strong>Restore Original</strong> brings the official text back after you confirm. That replaces your changes. Deleting a personal recipe asks for confirmation and also deletes its rating and history. It cannot be undone.</p>
+        <h2 id="quick">Quick Recipes</h2>
+        <p><strong>Add Recipe → Quick Recipe</strong> gives one text field. Line breaks are kept, and <strong>Paste</strong> inserts text from the clipboard. You can add a category, notes and an optional photo. Quick Recipes can be searched, rated, pinned and shared. They are not scaled.</p>
+        <h2 id="photos">Photos</h2>
+        <p>Each recipe can have one photo. <strong>Take Photo</strong> uses the camera only when you tap it. If access is off, allow it in the system Settings, or choose an existing image. You can also use <strong>Choose from Library</strong>, choose from Files, or drop an image on the editor. You can crop and adjust it. Photos are reduced so the longest side is 1600 pixels, and location data is removed. <strong>Settings → Photos</strong> shows how many personal photos you have and how much space they use. <strong>Clear Thumbnail Cache</strong> does not delete photos. <strong>Review Personal Photos</strong> is where you remove them.</p>
+        <p>Camera capture and photo import have not been tested on a physical device.</p>
+        <h2 id="sharing">Sharing</h2>
+        <p>Open a recipe and tap <strong>Share</strong>. Choose the block count, what to show, the language, a background, a font, the format (Full Recipe, Portrait, Square or Story), JPEG or PNG, and high resolution if you want it. Then share the image. On Mac, <strong>Save Image</strong> is part of the app. It has not been checked on every Mac. The image is created on your device. It always includes the Zonify footer and a QR code to theXcode.com/zonify. If a recipe is too long for a fixed format, nothing is cut off. The app offers <strong>Use Full Recipe</strong>.</p>
+        <h2 id="random">Random Recipe</h2>
+        <p>Open <strong>Random</strong> and tap <strong>Spin</strong>. <strong>Filters</strong> limit the wheel by category, type, collection, minimum rating, whether a recipe has been opened, and pinned only. The repeat option avoids recent picks. Hidden recipes are never picked. Reduce Motion is respected in the app. A VoiceOver check on a device has not been done.</p>
+        <h2 id="icloud">iCloud</h2>
+        <p><strong>Settings → iCloud → Sync</strong> is off by default. You need to be signed in to iCloud. When sync is on, personal recipes, photos, ratings, pins, hidden recipes, history, order and some preferences are kept in your private iCloud storage and on your other devices with the same Apple ID. Official recipes are not synced. <strong>Sync Now</strong> runs a sync immediately. Turning Sync off keeps everything on the device and does not delete the iCloud copy.</p>
+        <p>Production sync, as used by an App Store build, has not been verified. iPad sync has not been verified. Recipes larger than 25 MB are not synced.</p>
+        <h2 id="icloud-trouble">If sync does not run</h2>
+        <p>The status line in Settings → iCloud describes the situation. The English labels are: <strong>No iCloud account</strong>, <strong>iCloud is restricted on this device</strong>, <strong>iCloud temporarily unavailable</strong>, <strong>Offline</strong>, <strong>Changes waiting</strong>, <strong>iCloud is busy, will retry</strong>, <strong>iCloud storage is full</strong>, <strong>iCloud access denied</strong>, <strong>Some recipes are too large to sync</strong>, <strong>iCloud data was removed</strong>, <strong>Paused: account changed</strong>, and <strong>Could not sync, will retry</strong>.</p>
+        <p>Sign in to iCloud, free iCloud storage, or reconnect, as that line says, then tap <strong>Sync Now</strong>. If the iCloud account changed, Zonify pauses and asks you to merge this device’s recipes into the new account or to stop syncing. Nothing is erased by that question. If you edit the same recipe on two devices, both versions are kept. One is marked as a conflict copy. No further troubleshooting steps have been verified, so none are added here.</p>
+        <h2 id="deletion">Local data and deletion</h2>
+        <p>Recipes and photos are stored in the app’s own storage on the device. You can delete personal recipes, remove photos, clear the thumbnail cache, and hide official recipes. Deleting the app removes the data on that device.</p>
+        <p>The app has no command that erases the iCloud copy. A verified way to remove Zonify data from iCloud settings has not been confirmed. This page does not give those steps.</p>
+        <h2 id="catalog">Catalog updates</h2>
+        <p>Online recipe-catalog updates are not available. Zonify is not downloading recipes from theXcode.com. There is no approved official catalog. This page does not describe how to check for catalog updates, because that service is not on.</p>
+        <h2 id="contact">Contact</h2>
+        <p>Write through the <a href="/contact.html">contact form</a>. A separate support email is not published, because the project does not contain one. Please include the Zonify version from <strong>Settings → About → Version</strong>, the device model, the iOS, iPadOS or macOS version, the language you used, what you did and what happened. If the question is about iCloud, include the status line. Do not send recipes or photos you do not want another person to read.</p>
+      </div>
+
+    </main>
+    <footer class="zonify-footer">
+      <div class="container">
+        <p>Zonify is an independent app for recipe ideas and flexible portion scaling. It is not a diet and is not affiliated with, endorsed by or sponsored by Zone Diet, Zone Living or any other dietary organisation. Recipes are for inspiration; nutritional accuracy and health outcomes are not guaranteed. For personalised dietary advice, consult a registered dietitian or qualified healthcare professional.</p>
+        <ul class="zonify-footer-links">
+          <li><a href="/zonify/disclaimer/">Full independence statement</a></li>
+          <li><a href="/zonify/support/">Support</a></li>
+          <li><a href="/zonify/guide/">Guide</a></li>
+          <li><a href="/zonify/privacy/">Privacy draft</a></li>
+          <li><a href="/zonify/terms/">Terms draft</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <p class="zonify-meta">Zonify · <a href="/">theXcoder.com</a></p>
+      </div>
+    </footer>
+    <script src="/script.js"></script>
+  </body>
+</html>

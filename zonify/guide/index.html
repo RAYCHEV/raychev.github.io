@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var key = "zonify-lang";
+        var path = location.pathname;
+        var current = /^\/zonify\/bg(\/|$)/.test(path) ? "bg" : "en";
+        var stored;
+        try {
+          stored = localStorage.getItem(key);
+        } catch (e) {
+          return;
+        }
+        if (stored !== "en" && stored !== "bg" || stored === current) return;
+        var next = stored === "bg"
+          ? path.replace(/^\/zonify(?!\/bg)(\/|$)/, "/zonify/bg$1")
+          : path.replace(/^\/zonify\/bg(?=\/|$)/, "/zonify");
+        if (next !== path) location.replace(next + location.search + location.hash);
+      })();
+    </script>
+    <title>Understanding Zonify</title>
+    <meta name="description" content="Approved notes for Zonify. The only published article is Important Information, the independence and nutritional disclaimer." />
+    <link rel="canonical" href="https://thexcoder.com/zonify/guide/" />
+    <link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/guide/" />
+    <link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/guide/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="theXcoder.com" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="bg_BG" />
+    <meta property="og:title" content="Understanding Zonify" />
+    <meta property="og:description" content="Approved notes for Zonify. The only published article is Important Information, the independence and nutritional disclaimer." />
+    <meta property="og:url" content="https://thexcoder.com/zonify/guide/" />
+    <meta property="og:image" content="https://thexcoder.com/zonify/img/og-zonify.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zonify icon: a plate divided into four portions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-light.svg" type="image/svg+xml" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/zonify/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/zonify/zonify.css" />
+  </head>
+  <body class="zonify">
+    <a class="zonify-skip" href="#content">Skip to content</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Site">
+      <a class="navbar-brand" href="/">TheXcoder.com</a>
+      <button class="navbar-toggler" type="button" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Live Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="/discontinued/">Discontinued</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="content" class="zonify-main container">
+      <div class="zonify-bar">
+        <a class="zonify-brand" href="/zonify/">
+          <span class="zonify-symbol"><img src="/zonify/img/symbol/zonify-symbol-portions-light.svg" width="36" height="36" alt="" /></span>
+          <span>Zonify</span>
+        </a>
+        <nav class="zonify-nav" aria-label="Zonify"><a href="/zonify/">Overview</a><a href="/zonify/guide/" aria-current="page">Guide</a><a href="/zonify/support/">Support</a><a href="/zonify/privacy/">Privacy</a><a href="/zonify/disclaimer/">Disclaimer</a><a href="/zonify/terms/">Terms</a></nav>
+        <nav class="zonify-lang" aria-label="Language">
+          <a href="/zonify/guide/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/zonify/bg/guide/" hreflang="bg" lang="bg">Български</a>
+        </nav>
+      </div>
+      
+      <header class="zonify-page-head">
+        <img src="/zonify/img/zonify-icon-light-256.png" width="72" height="72" alt="" />
+        <div>
+          <h1>Understanding Zonify</h1>
+          <p class="zonify-slogan">Balanced-ish systems &amp; recipes.</p>
+        </div>
+      </header>
+      <div class="zonify-prose">
+        <p>These are the approved notes from the app. Only approved articles are shown. Nothing else is published from this section yet.</p>
+        <nav aria-label="Understanding Zonify">
+          <ol>
+            <li><a href="#important-information">Important Information</a></li>
+          </ol>
+        </nav>
+        <p>Important Information was last reviewed on <time datetime="2026-12-03">3 December 2026</time>.</p>
+        <!-- Approved articles only. When education.json gains another approved article, add a section with the same id on both language pages. Do not add unfinished article ids or titles. -->
+        <article id="important-information">
+          <h2>Important Information</h2>
+          <p>Zonify is an independent application providing recipe ideas and flexible portion scaling.</p>
+<p>Zonify is not a diet and is not affiliated with, endorsed by or sponsored by Zone Diet, Zone Living or any other dietary organisation.</p>
+<p>References to external nutritional concepts and resources are provided for general educational purposes only.</p>
+<p>Recipes are intended for inspiration. Zonify does not guarantee nutritional accuracy, nutritional balance, compliance with any particular diet or specific health outcomes.</p>
+<p>For personalised dietary advice, please consult a registered dietitian or qualified healthcare professional.</p>
+        </article>
+      </div>
+
+    </main>
+    <footer class="zonify-footer">
+      <div class="container">
+        <p>Zonify is an independent app for recipe ideas and flexible portion scaling. It is not a diet and is not affiliated with, endorsed by or sponsored by Zone Diet, Zone Living or any other dietary organisation. Recipes are for inspiration; nutritional accuracy and health outcomes are not guaranteed. For personalised dietary advice, consult a registered dietitian or qualified healthcare professional.</p>
+        <ul class="zonify-footer-links">
+          <li><a href="/zonify/disclaimer/">Full independence statement</a></li>
+          <li><a href="/zonify/support/">Support</a></li>
+          <li><a href="/zonify/guide/">Guide</a></li>
+          <li><a href="/zonify/privacy/">Privacy draft</a></li>
+          <li><a href="/zonify/terms/">Terms draft</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <p class="zonify-meta">Zonify · <a href="/">theXcoder.com</a></p>
+      </div>
+    </footer>
+    <script src="/script.js"></script>
+  </body>
+</html>

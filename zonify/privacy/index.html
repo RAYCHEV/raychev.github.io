@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var key = "zonify-lang";
+        var path = location.pathname;
+        var current = /^\/zonify\/bg(\/|$)/.test(path) ? "bg" : "en";
+        var stored;
+        try {
+          stored = localStorage.getItem(key);
+        } catch (e) {
+          return;
+        }
+        if (stored !== "en" && stored !== "bg" || stored === current) return;
+        var next = stored === "bg"
+          ? path.replace(/^\/zonify(?!\/bg)(\/|$)/, "/zonify/bg$1")
+          : path.replace(/^\/zonify\/bg(?=\/|$)/, "/zonify");
+        if (next !== path) location.replace(next + location.search + location.hash);
+      })();
+    </script>
+    <title>Zonify privacy policy (draft for review)</title>
+    <meta name="description" content="Draft privacy notes for the Zonify app and its pages on theXcoder.com. Not an approved privacy policy. No effective date is set." />
+    <link rel="canonical" href="https://thexcoder.com/zonify/privacy/" />
+    <link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/privacy/" />
+    <link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/privacy/" />
+    <link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/privacy/" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="theXcoder.com" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="bg_BG" />
+    <meta property="og:title" content="Zonify privacy policy (draft for review)" />
+    <meta property="og:description" content="Draft privacy notes for the Zonify app and its pages on theXcoder.com. Not an approved privacy policy. No effective date is set." />
+    <meta property="og:url" content="https://thexcoder.com/zonify/privacy/" />
+    <meta property="og:image" content="https://thexcoder.com/zonify/img/og-zonify.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zonify icon: a plate divided into four portions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-light.svg" type="image/svg+xml" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/zonify/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/zonify/zonify.css" />
+  </head>
+  <body class="zonify">
+    <a class="zonify-skip" href="#content">Skip to content</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Site">
+      <a class="navbar-brand" href="/">TheXcoder.com</a>
+      <button class="navbar-toggler" type="button" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Live Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="/discontinued/">Discontinued</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="content" class="zonify-main container">
+      <div class="zonify-bar">
+        <a class="zonify-brand" href="/zonify/">
+          <span class="zonify-symbol"><img src="/zonify/img/symbol/zonify-symbol-portions-light.svg" width="36" height="36" alt="" /></span>
+          <span>Zonify</span>
+        </a>
+        <nav class="zonify-nav" aria-label="Zonify"><a href="/zonify/">Overview</a><a href="/zonify/guide/">Guide</a><a href="/zonify/support/">Support</a><a href="/zonify/privacy/" aria-current="page">Privacy</a><a href="/zonify/disclaimer/">Disclaimer</a><a href="/zonify/terms/">Terms</a></nav>
+        <nav class="zonify-lang" aria-label="Language">
+          <a href="/zonify/privacy/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/zonify/bg/privacy/" hreflang="bg" lang="bg">Български</a>
+        </nav>
+      </div>
+      
+      <header class="zonify-page-head">
+        <img src="/zonify/img/zonify-icon-light-256.png" width="72" height="72" alt="" />
+        <div>
+          <h1>Privacy policy for Zonify</h1>
+          <p class="zonify-slogan">Balanced-ish systems &amp; recipes.</p>
+          <p class="zonify-meta">Prepared for review on 4 December 2026. Effective date: not set.</p>
+        </div>
+      </header>
+      <div class="zonify-draft" role="note">
+        <p><strong>Draft for owner review.</strong> This page is not an approved privacy policy and it is not legal advice. It is hidden from search indexing until the owner approves a final text. Gaps are listed at the end and are not filled in with guesses.</p>
+      </div>
+      <div class="zonify-prose">
+        <h2>In short</h2>
+        <p>Zonify has no accounts, no advertising, no analytics and no tracking. Recipes, photos and settings are stored on the device. If you turn on iCloud sync, those personal items are also stored in your private iCloud database. The developer cannot read that database. Turning sync on means the data is not only on the device.</p>
+        <h2>Zonify application data</h2>
+        <p>The app stores recipes you create or change, ratings, pins, hidden recipes, opening history, manual order, update indicators, photos and preferences. Preferences include language, the default number of blocks, sort and filter choices, share settings and random-recipe filters. Official recipe files, when a catalog exists, are part of the app or of a downloaded catalog, not something you type in.</p>
+        <p>The app does not ask you to register. It does not include an advertising or analytics SDK, and it does not request App Tracking Transparency permission.</p>
+        <h2>Local device storage</h2>
+        <p>Personal recipes, photos and the related records above are stored in the app’s own storage on the device. Preferences use the app’s standard preference storage. Thumbnail images are kept in a cache and can be rebuilt. Share images are written to a temporary folder on the device and removed after use. The app does not upload them. They leave the device only if you send or save them.</p>
+        <p>Deleting a personal recipe removes it and its rating and history. Removing a photo deletes that photo file. Clearing the thumbnail cache does not delete photos. Deleting the app removes its local data from that device. Official recipes can be hidden and restored. They are not deleted from inside the app.</p>
+        <h2>Optional private iCloud synchronization</h2>
+        <p>iCloud sync is off by default. You turn it on in Settings. When it is on, personal recipes, including Quick Recipes and personal modifications, photos, ratings, pins, hidden state, history, order, update indicators and a fixed list of preferences are stored in your private CloudKit database under your Apple ID. No public or shared database is used. Official recipes, catalogs, thumbnails and generated share images are not synchronized.</p>
+        <p>The developer does not have access to the content of that private database. Apple’s terms and privacy policy apply to iCloud. The app registers for a silent CloudKit notification so it can learn that data changed. It does not show notifications, and it does not send a push token to the developer.</p>
+        <p>Turning sync off keeps the data on the device and does not erase the copy in iCloud. Deleting a recipe while sync is on sends a deletion marker to iCloud. The app has no command that erases all Zonify data from iCloud. A checked procedure for removing that copy in Apple’s iCloud settings has not been confirmed, so this page does not give those steps. Very large recipes, above 25 MB, are not synced. If the same recipe is edited on two devices, both versions are kept, and the second is marked as a conflict copy.</p>
+        <p>Sync has been exercised against CloudKit in Apple’s development environment. Production synchronization, the kind used by an App Store build, has not been verified.</p>
+        <h2>Camera and photos</h2>
+        <p>The camera permission is requested only when you choose Take Photo. Pictures you take or choose are re-encoded to JPEG, limited to a longest side of 1600 pixels, stripped of location and other metadata, and stored with the recipe. The app does not declare access to the whole photo library. It receives the pictures you select.</p>
+        <h2>Recipe catalog requests</h2>
+        <p>The app can be built to download official recipe files over HTTPS from theXcode.com/zonify/api/v1/. That feature is switched off, and this website does not serve a catalog there. When it is off, the app does not make those requests.</p>
+        <p>If the owner later turns it on, a request would be a plain HTTPS download. It would not include your recipes, an account identifier, a cookie or a custom header. As with any HTTPS download, the server can see the IP address, the time and the file name. Whether those connections are logged, and for how long, is not stated in this project.</p>
+        <h2>This website</h2>
+        <p>The Zonify pages are static files. They do not ask you to create an account, and they do not set an analytics cookie for Zonify. No analytics, advertising or tracking script was added for these pages.</p>
+        <p>If you choose English or Bulgarian on these pages, that choice is saved in this browser’s local storage under the name zonify-lang. The next visit to a Zonify page opens the same language. The value stays on this device and is not sent to the server.</p>
+        <p>Like the other pages on this site, they load layout CSS from stackpath.bootstrapcdn.com. That request is visible to the operator of that CDN. The site icon and images are served with the pages themselves.</p>
+        <p>External links, including links from a future educational article, open in your browser. Their privacy practices are their own. The app does not record which link you open.</p>
+        <h2>Hosting and network logs</h2>
+        <p>This site is hosted on GitHub Pages. The domain set in the project is thexcoder.com, which is the same site as theXcode.com. A hosting provider can see ordinary connection data, including IP address and the requested path. How long GitHub Pages keeps access logs is not documented in this project, so no retention period is stated here.</p>
+        <h2>Contact form</h2>
+        <p>These Zonify pages do not contain a form. The existing contact page at theXcoder.com/contact.html sends the email address and message you type to Formspree (formspree.io). That is the contact path already used by this website. A dedicated privacy or support email address is not published, because none is recorded in the project. How long Formspree, or the person who receives the message, keeps that correspondence is not stated in this project.</p>
+        <h2>Diagnostics</h2>
+        <p>The app contains no crash-reporting or analytics code of its own. Whether Apple later provides the developer with aggregated, opt-in diagnostics from TestFlight or the App Store is not confirmed. Nothing on this page claims that such reports are or are not received.</p>
+        <h2>Children</h2>
+        <p>The app has no age gate and no child-specific design. A children’s privacy statement has not been decided. This draft does not invent one.</p>
+        <h2>Changes</h2>
+        <p>How a future change to this policy will be announced has not been decided. Until a final text is approved, this page stays marked as a draft.</p>
+        <p>The independence statement is separate and is already approved. It is on the <a href="/zonify/disclaimer/">disclaimer page</a>.</p>
+        <h2>Confirmed on this website</h2>
+        <ul>
+          <li>The public developer name used on the site is theXcoder.</li>
+          <li>The contact path is the form on the contact page, which posts to Formspree.</li>
+          <li>Hosting is GitHub Pages, with the domain thexcoder.com.</li>
+          <li>No analytics or advertising script is included on the Zonify pages.</li>
+          <li>A language choice is stored only in this browser, as zonify-lang, and is not sent to the server.</li>
+          <li>Bootstrap’s CSS is loaded from stackpath.bootstrapcdn.com, as on the rest of the site.</li>
+        </ul>
+        <h2>Still needs a decision</h2>
+        <ul>
+          <li>Legal entity or person who is the controller, and a postal address.</li>
+          <li>Privacy email and support email.</li>
+          <li>Effective date.</li>
+          <li>Governing law, supervisory authority and legal bases.</li>
+          <li>Retention periods, including how long iCloud deletion markers are kept.</li>
+          <li>GitHub Pages access-log retention.</li>
+          <li>How long contact-form messages are kept.</li>
+          <li>Children’s privacy wording.</li>
+          <li>A statement about Apple diagnostics.</li>
+          <li>Verified steps for deleting Zonify data from iCloud.</li>
+          <li>How policy changes will be announced.</li>
+          <li>Answers for the App Store privacy label. The app also does not yet have a privacy manifest file. That is an app task, not a page on this site.</li>
+        </ul>
+      </div>
+
+    </main>
+    <footer class="zonify-footer">
+      <div class="container">
+        <p>Zonify is an independent app for recipe ideas and flexible portion scaling. It is not a diet and is not affiliated with, endorsed by or sponsored by Zone Diet, Zone Living or any other dietary organisation. Recipes are for inspiration; nutritional accuracy and health outcomes are not guaranteed. For personalised dietary advice, consult a registered dietitian or qualified healthcare professional.</p>
+        <ul class="zonify-footer-links">
+          <li><a href="/zonify/disclaimer/">Full independence statement</a></li>
+          <li><a href="/zonify/support/">Support</a></li>
+          <li><a href="/zonify/guide/">Guide</a></li>
+          <li><a href="/zonify/privacy/">Privacy draft</a></li>
+          <li><a href="/zonify/terms/">Terms draft</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <p class="zonify-meta">Zonify · <a href="/">theXcoder.com</a></p>
+      </div>
+    </footer>
+    <script src="/script.js"></script>
+  </body>
+</html>

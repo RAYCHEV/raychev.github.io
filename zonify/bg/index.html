@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var key = "zonify-lang";
+        var path = location.pathname;
+        var current = /^\/zonify\/bg(\/|$)/.test(path) ? "bg" : "en";
+        var stored;
+        try {
+          stored = localStorage.getItem(key);
+        } catch (e) {
+          return;
+        }
+        if (stored !== "en" && stored !== "bg" || stored === current) return;
+        var next = stored === "bg"
+          ? path.replace(/^\/zonify(?!\/bg)(\/|$)/, "/zonify/bg$1")
+          : path.replace(/^\/zonify\/bg(?=\/|$)/, "/zonify");
+        if (next !== path) location.replace(next + location.search + location.hash);
+      })();
+    </script>
+    <title>Zonify — Почти балансирани схеми и рецепти.</title>
+    <meta name="description" content="Zonify е независимо приложение за рецепти за iPhone и iPad. Адаптира порции и пази вашите рецепти на устройството. В разработка е и все още не е в App Store." />
+    <link rel="canonical" href="https://thexcoder.com/zonify/bg/" />
+    <link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/" />
+    <link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/" />
+    <link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="theXcoder.com" />
+    <meta property="og:locale" content="bg_BG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Zonify — Почти балансирани схеми и рецепти." />
+    <meta property="og:description" content="Zonify е независимо приложение за рецепти за iPhone и iPad. Адаптира порции и пази вашите рецепти на устройството. В разработка е и все още не е в App Store." />
+    <meta property="og:url" content="https://thexcoder.com/zonify/bg/" />
+    <meta property="og:image" content="https://thexcoder.com/zonify/img/og-zonify.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zonify icon: a plate divided into four portions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-light.svg" type="image/svg+xml" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/zonify/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/zonify/zonify.css" />
+  </head>
+  <body class="zonify">
+    <a class="zonify-skip" href="#content">Към съдържанието</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Сайт">
+      <a class="navbar-brand" href="/">TheXcoder.com</a>
+      <button class="navbar-toggler" type="button" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Текущи проекти</a></li>
+          <li class="nav-item"><a class="nav-link" href="/discontinued/">По-ранни проекти</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html">Контакт</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="content" class="zonify-main container">
+      <div class="zonify-bar">
+        <a class="zonify-brand" href="/zonify/bg/">
+          <span class="zonify-symbol"><img src="/zonify/img/symbol/zonify-symbol-portions-light.svg" width="36" height="36" alt="" /></span>
+          <span>Zonify</span>
+        </a>
+        <nav class="zonify-nav" aria-label="Zonify"><a href="/zonify/bg/" aria-current="page">Начало</a><a href="/zonify/bg/guide/">Ръководство</a><a href="/zonify/bg/support/">Поддръжка</a><a href="/zonify/bg/privacy/">Поверителност</a><a href="/zonify/bg/disclaimer/">Отказ от отговорност</a><a href="/zonify/bg/terms/">Условия</a></nav>
+        <nav class="zonify-lang" aria-label="Език">
+          <a href="/zonify/" hreflang="en" lang="en">English</a>
+          <a href="/zonify/bg/" hreflang="bg" lang="bg" aria-current="page">Български</a>
+        </nav>
+      </div>
+      
+      <header class="zonify-hero">
+        <img src="/zonify/img/zonify-icon-light-256.png" width="112" height="112" alt="" />
+        <div>
+          <p class="zonify-status">В разработка</p>
+          <h1>Zonify</h1>
+          <p class="zonify-slogan">Почти балансирани схеми и рецепти.</p>
+          <p>Не е в App Store. Няма публично изтегляне, цена или дата на издаване.</p>
+        </div>
+      </header>
+      <div class="zonify-prose">
+        <h2>Независимо приложение за рецепти за iPhone и iPad</h2>
+        <p>С Zonify разглеждате идеи за рецепти, избирате от 1 до 4 блока и приложението преизчислява количествата на съставките. Можете да записвате и свои рецепти. Основните функции за рецепти работят без интернет. Няма потребителски профил, реклами, статистика за използването или проследяване.</p>
+        <p>Тази страница представя Zonify като приложение за iOS. Същото приложение има и версия за Mac с Apple Silicon. Тя е описана при платформите, заедно с това, което още не е проверено.</p>
+      </div>
+      <hr class="zonify-rule" />
+      <h2>Какво може да правите</h2>
+      <div class="zonify-features">
+        <section class="zonify-feature" id="offline">
+          <h3>Без интернет</h3>
+          <p>Разглеждането, адаптирането на порциите, личните рецепти, снимките, споделянето и случайната рецепта работят без връзка. Интернет се ползва, ако включите синхронизация през iCloud. Изтегляне на официален каталог с рецепти не е включено.</p>
+        </section>
+        <section class="zonify-feature" id="browsing">
+          <h3>Разглеждане на рецепти</h3>
+          <p>Приложението търси в заглавия и съставки на български и английски, филтрира по категория, подрежда, дава лична оценка от 1 до 5, закача и скрива рецепта. Скритата рецепта може да се върне. Одобрен официален каталог все още няма, затова изданието Release не носи публичен набор от официални рецепти. Личните рецепти са налични и без него.</p>
+        </section>
+        <section class="zonify-feature" id="scaling">
+          <h3>Адаптиране на порциите</h3>
+          <p>Избирате 1, 2, 3 или 4 блока. Количествата се преизчисляват за този изглед, а запазената рецепта не се променя. Съставките с фиксирано количество или „по вкус“ не се променят. Адаптирането само умножава количествата. То не е оценка на хранителните стойности и Zonify не казва колко блока да приемате.</p>
+        </section>
+        <section class="zonify-feature" id="personal">
+          <h3>Лични рецепти</h3>
+          <p>Създавате структурирана рецепта със заглавие, категория, съставки, стъпки и по желание бележки, времена, източник и снимка. Можете да я редактирате или изтриете. Изтриването иска потвърждение и маха и оценката, и историята на рецептата. Не може да се отмени. Ако на устройството има официална рецепта, редакцията пази вашата версия като лична промяна, а „Върни оригинала“ връща официалния текст.</p>
+        </section>
+        <section class="zonify-feature" id="quick">
+          <h3>Бързи рецепти</h3>
+          <p>Бързата рецепта е едно поле за свободен текст, с запазени редове, плюс категория, бележки и по желание снимка. Може да се търси, оценява, закача и споделя. Количествата в нея не се преизчисляват.</p>
+        </section>
+        <section class="zonify-feature" id="photos">
+          <h3>Снимки към рецептите</h3>
+          <p>Всяка рецепта може да има една снимка. Камерата се използва само когато изберете „Направи снимка“. Можете и да изберете снимка от библиотеката или от Файлове, или да я пуснете върху редактора, след което да я изрежете и коригирате. Zonify пази по-малък JPEG и маха местоположението и другите метаданни. Не преглежда фотобиблиотеката. Изчистването на кеша с миниатюри не изтрива снимките.</p>
+        </section>
+        <section class="zonify-feature" id="sharing">
+          <h3>Споделяне на рецепта</h3>
+          <p>„Споделяне“ прави картина на рецептата на устройството. Вие избирате формата, езика, фона и какво да влезе в картината. Тя винаги носи долния колонтитул на Zonify и QR код само към theXcode.com/zonify. Приложението не я качва. Ако избраният формат е твърде къс, нищо не се отрязва, а приложението предлага цялата рецепта. Предаването през листа за споделяне и запазването на изображение на Mac не са проверени на всяко устройство.</p>
+        </section>
+        <section class="zonify-feature" id="random">
+          <h3>Случайна рецепта</h3>
+          <p>Колело избира рецепта. Изборът се прави преди завъртането, а скритите рецепти не участват. Филтрите могат да ограничат колелото, включително да се избегнат скорошни избори. Кодът на приложението спазва настройката за намалено движение. Проверка с VoiceOver на физическо устройство не е правена.</p>
+        </section>
+        <section class="zonify-feature" id="icloud">
+          <h3>Незадължителна лична синхронизация през iCloud</h3>
+          <p>Синхронизацията е изключена, докато не я включите. Тогава личните рецепти, снимките, оценките, закаченото, скритите рецепти, историята, редът и част от предпочитанията се пазят в личната ви база в iCloud, с вашия Apple ID. Разработчикът няма достъп до тази база. Официалните рецепти и готовите изображения за споделяне не се синхронизират. Това е пробвано в развойната среда на Apple, не в производствена версия от App Store. Изключването пази данните на устройството и не трие копието в iCloud.</p>
+        </section>
+      </div>
+      <div class="zonify-prose">
+        <h2>Което още не е публично достъпно</h2>
+        <ul>
+          <li>Одобрен официален каталог с рецепти и всякакъв публичен брой официални рецепти.</li>
+          <li>Онлайн актуализации на каталога. Адресът theXcode.com/zonify/api/v1/ е запазен и не предлага каталог.</li>
+          <li>Калкулатор за дневен брой блокове или личен хранителен план.</li>
+          <li>Хранителни стойности, твърдение за хранителен баланс или здравословен резултат.</li>
+          <li>Връзка със Zone Diet или Zone Living.</li>
+          <li>Издание в App Store или TestFlight.</li>
+          <li>Профили, общност, списъци за пазаруване, планове за хранене, уиджети, Siri, Apple Watch, Android или уеб версия на приложението.</li>
+        </ul>
+        <p>Незадължителната синхронизация през iCloud използва мрежата. Когато е включена, данните за рецептите не са само на устройството.</p>
+        <h2>Платформи</h2>
+        <ul>
+          <li>iPhone и iPad: iOS 18 или iPadOS 18 или по-нова версия. На iPhone разделите са Рецепти, Случайна, Моите рецепти и Настройки. На iPad същите раздели са в странична лента.</li>
+          <li>Mac с Apple Silicon: macOS 15 или по-нова. Mac с Intel не се поддържа. Екранът на Mac не е преглеждан визуално. На Mac разделите са в странична лента, с отделен прозорец за настройки.</li>
+        </ul>
+        <p>Няма версия за Apple Watch, Apple TV, visionOS, Android, Windows или браузър.</p>
+        <h2>Екранни снимки</h2>
+      </div>
+      <div class="zonify-shot-slot">
+        <p>Одобрени екранни снимки още няма. Тук могат да се добавят изображения от Release или TestFlight, след като собственикът ги прегледа. Снимки от Debug издания не се публикуват.</p>
+      </div>
+      <div class="zonify-prose">
+        <h2>За храненето със Zonify</h2>
+        <p>Ръководството показва само одобрен текст. В момента това е една статия, <a href="/zonify/bg/guide/">Важна информация</a>, последно прегледана на 3 декември 2026 г. Други статии не се показват, докато не бъдат одобрени.</p>
+        <h2>Още на този сайт</h2>
+        <ul>
+          <li><a href="/zonify/bg/support/">Помощ и въпроси</a></li>
+          <li><a href="/zonify/bg/disclaimer/">Независимост и отказ от отговорност</a></li>
+          <li><a href="/zonify/bg/privacy/">Политика за поверителност, проект за преглед</a></li>
+          <li><a href="/zonify/bg/terms/">Условия за ползване, проект за преглед</a></li>
+          <li><a href="/contact.html">Форма за контакт</a></li>
+        </ul>
+      </div>
+
+    </main>
+    <footer class="zonify-footer">
+      <div class="container">
+        <p>Zonify е независимо приложение за идеи за рецепти и адаптиране на порциите. То не е диета и не е свързано, одобрено или спонсорирано от Zone Diet, Zone Living или друга организация, предлагаща хранителни режими. Рецептите са за вдъхновение; точност на хранителните стойности и здравословни резултати не се гарантират. За индивидуални хранителни препоръки се обърнете към квалифициран диетолог или медицински специалист.</p>
+        <ul class="zonify-footer-links">
+          <li><a href="/zonify/bg/disclaimer/">Пълно изявление за независимост</a></li>
+          <li><a href="/zonify/bg/support/">Поддръжка</a></li>
+          <li><a href="/zonify/bg/guide/">Ръководство</a></li>
+          <li><a href="/zonify/bg/privacy/">Проект за поверителност</a></li>
+          <li><a href="/zonify/bg/terms/">Проект за условия</a></li>
+          <li><a href="/contact.html">Контакт</a></li>
+        </ul>
+        <p class="zonify-meta">Zonify · <a href="/">theXcoder.com</a></p>
+      </div>
+    </footer>
+    <script src="/script.js"></script>
+  </body>
+</html>

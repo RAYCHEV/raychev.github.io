@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var key = "zonify-lang";
+        var path = location.pathname;
+        var current = /^\/zonify\/bg(\/|$)/.test(path) ? "bg" : "en";
+        var stored;
+        try {
+          stored = localStorage.getItem(key);
+        } catch (e) {
+          return;
+        }
+        if (stored !== "en" && stored !== "bg" || stored === current) return;
+        var next = stored === "bg"
+          ? path.replace(/^\/zonify(?!\/bg)(\/|$)/, "/zonify/bg$1")
+          : path.replace(/^\/zonify\/bg(?=\/|$)/, "/zonify");
+        if (next !== path) location.replace(next + location.search + location.hash);
+      })();
+    </script>
+    <title>Zonify terms of use (draft for review)</title>
+    <meta name="description" content="Draft terms for the Zonify app and its website pages. Not approved legal text. No effective date is set." />
+    <link rel="canonical" href="https://thexcoder.com/zonify/terms/" />
+    <link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/terms/" />
+    <link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/terms/" />
+    <link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/terms/" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="theXcoder.com" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="bg_BG" />
+    <meta property="og:title" content="Zonify terms of use (draft for review)" />
+    <meta property="og:description" content="Draft terms for the Zonify app and its website pages. Not approved legal text. No effective date is set." />
+    <meta property="og:url" content="https://thexcoder.com/zonify/terms/" />
+    <meta property="og:image" content="https://thexcoder.com/zonify/img/og-zonify.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zonify icon: a plate divided into four portions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-light.svg" type="image/svg+xml" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/zonify/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/zonify/zonify.css" />
+  </head>
+  <body class="zonify">
+    <a class="zonify-skip" href="#content">Skip to content</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Site">
+      <a class="navbar-brand" href="/">TheXcoder.com</a>
+      <button class="navbar-toggler" type="button" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Live Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="/discontinued/">Discontinued</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="content" class="zonify-main container">
+      <div class="zonify-bar">
+        <a class="zonify-brand" href="/zonify/">
+          <span class="zonify-symbol"><img src="/zonify/img/symbol/zonify-symbol-portions-light.svg" width="36" height="36" alt="" /></span>
+          <span>Zonify</span>
+        </a>
+        <nav class="zonify-nav" aria-label="Zonify"><a href="/zonify/">Overview</a><a href="/zonify/guide/">Guide</a><a href="/zonify/support/">Support</a><a href="/zonify/privacy/">Privacy</a><a href="/zonify/disclaimer/">Disclaimer</a><a href="/zonify/terms/" aria-current="page">Terms</a></nav>
+        <nav class="zonify-lang" aria-label="Language">
+          <a href="/zonify/terms/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/zonify/bg/terms/" hreflang="bg" lang="bg">Български</a>
+        </nav>
+      </div>
+      
+      <header class="zonify-page-head">
+        <img src="/zonify/img/zonify-icon-light-256.png" width="72" height="72" alt="" />
+        <div>
+          <h1>Terms of use for Zonify</h1>
+          <p class="zonify-slogan">Balanced-ish systems &amp; recipes.</p>
+          <p class="zonify-meta">Prepared for review on 4 December 2026. Effective date: not set.</p>
+        </div>
+      </header>
+      <div class="zonify-draft" role="note">
+        <p><strong>Draft for owner review.</strong> This is not an approved contract and it is not legal advice. The page is hidden from search indexing until a lawyer and the owner approve a final text.</p>
+      </div>
+      <div class="zonify-prose">
+        <h2>Decisions still open</h2>
+        <ul>
+          <li>Who the contracting party is, and the contact details.</li>
+          <li>Governing law, jurisdiction and consumer-law requirements.</li>
+          <li>Whether Zonify uses <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple’s standard Licensed Application End User License Agreement</a> or a custom EULA. Other apps on this website link to Apple’s standard agreement. That is not a decision for Zonify.</li>
+          <li>Who owns the name, the icon and any future official recipes or educational text, and the licence for that official content.</li>
+          <li>Trademark review of the name Zonify and of the names Zone Diet and Zone Living, which appear only in the independence statement.</li>
+          <li>Liability limits, warranty wording and the mandatory consumer rules for a food-related app.</li>
+          <li>Whether any medical-advice sentence is required beyond the approved disclaimer. None is added here.</li>
+          <li>Minimum age.</li>
+          <li>Terms for recipes and photos a person types or adds, including text copied from someone else.</li>
+        </ul>
+        <p>There is no price, subscription or other paid feature. This draft does not create one.</p>
+        <h2>1. About Zonify</h2>
+        <p>Zonify is an independent application for recipe ideas and flexible portion scaling on iPhone, iPad and Mac. The provider’s legal name and address are not set. Distribution through the App Store has not started. Which licence Apple’s store will use is not decided.</p>
+        <h2>2. Not a diet</h2>
+        <p>The approved independence statement is part of these draft terms. It is repeated here without changes.</p>
+        <blockquote class="zonify-quote">
+          <p>Zonify is an independent application providing recipe ideas and flexible portion scaling.</p>
+<p>Zonify is not a diet and is not affiliated with, endorsed by or sponsored by Zone Diet, Zone Living or any other dietary organisation.</p>
+<p>References to external nutritional concepts and resources are provided for general educational purposes only.</p>
+<p>Recipes are intended for inspiration. Zonify does not guarantee nutritional accuracy, nutritional balance, compliance with any particular diet or specific health outcomes.</p>
+<p>For personalised dietary advice, please consult a registered dietitian or qualified healthcare professional.</p>
+        </blockquote>
+        <h2>3. Appropriate use</h2>
+        <p>The draft intends personal, non-commercial cooking and recipe keeping. Misuse of the app or the website is not allowed. The exact scope of permitted copying, including use of a future catalog or of the educational text to build another product, needs legal review.</p>
+        <h2>4. Limits of the app</h2>
+        <p>Recipes and portion scaling are for inspiration. Scaling changes quantities only and is not a nutritional assessment. Quantities are rounded for display. Zonify does not guarantee nutritional accuracy, nutritional balance, suitability for a diet, an allergy or a health condition, or a particular result. The draft asks people to check ingredients for allergens and to follow ordinary food-safety practice. That sentence is a limit, not a promise that the app checks either one.</p>
+        <h2>5. Your content</h2>
+        <p>Recipes, notes and photos you create are stored on your device and, if you turn sync on, in your private iCloud storage. You are responsible for having the right to use text or pictures you add. Share images include a Zonify footer and QR code, and you decide where to send them. Whether you “own” that content in a legal sense needs review. This draft does not decide it.</p>
+        <h2>6. Updates and availability</h2>
+        <p>The app may offer official-recipe updates over the internet later. It does not do so now. Features may change. Any “as is” wording, and what the law still requires, needs legal review. iCloud is Apple’s service.</p>
+        <h2>7. External resources</h2>
+        <p>Zonify and its guide may link to other websites. Those references are for general education. Zonify is not affiliated with, endorsed by or sponsored by them, and it is not responsible for their content.</p>
+        <h2>8. Intellectual property</h2>
+        <p>The name Zonify, the icon and future official content need an owner and a licence statement. Neither is decided. Names and marks of other parties stay theirs. No third-party logo is used.</p>
+        <h2>9. Liability</h2>
+        <p>A limitation of liability, within the rules that cannot be waived, has not been written. This draft does not invent one.</p>
+        <h2>10. Changes and ending</h2>
+        <p>How these terms can change, and how use of the app can end, is not decided.</p>
+        <h2>11. Law and contact</h2>
+        <p>Governing law and a legal contact are not set. Until they are, questions can go through the <a href="/contact.html">contact form</a>. That form is not a choice of court.</p>
+      </div>
+
+    </main>
+    <footer class="zonify-footer">
+      <div class="container">
+        <p>Zonify is an independent app for recipe ideas and flexible portion scaling. It is not a diet and is not affiliated with, endorsed by or sponsored by Zone Diet, Zone Living or any other dietary organisation. Recipes are for inspiration; nutritional accuracy and health outcomes are not guaranteed. For personalised dietary advice, consult a registered dietitian or qualified healthcare professional.</p>
+        <ul class="zonify-footer-links">
+          <li><a href="/zonify/disclaimer/">Full independence statement</a></li>
+          <li><a href="/zonify/support/">Support</a></li>
+          <li><a href="/zonify/guide/">Guide</a></li>
+          <li><a href="/zonify/privacy/">Privacy draft</a></li>
+          <li><a href="/zonify/terms/">Terms draft</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <p class="zonify-meta">Zonify · <a href="/">theXcoder.com</a></p>
+      </div>
+    </footer>
+    <script src="/script.js"></script>
+  </body>
+</html>

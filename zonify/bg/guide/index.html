@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var key = "zonify-lang";
+        var path = location.pathname;
+        var current = /^\/zonify\/bg(\/|$)/.test(path) ? "bg" : "en";
+        var stored;
+        try {
+          stored = localStorage.getItem(key);
+        } catch (e) {
+          return;
+        }
+        if (stored !== "en" && stored !== "bg" || stored === current) return;
+        var next = stored === "bg"
+          ? path.replace(/^\/zonify(?!\/bg)(\/|$)/, "/zonify/bg$1")
+          : path.replace(/^\/zonify\/bg(?=\/|$)/, "/zonify");
+        if (next !== path) location.replace(next + location.search + location.hash);
+      })();
+    </script>
+    <title>За храненето със Zonify</title>
+    <meta name="description" content="Одобрени бележки за Zonify. Единствената публикувана статия е „Важна информация“ — изявлението за независимост." />
+    <link rel="canonical" href="https://thexcoder.com/zonify/bg/guide/" />
+    <link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/guide/" />
+    <link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/guide/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="theXcoder.com" />
+    <meta property="og:locale" content="bg_BG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="За храненето със Zonify" />
+    <meta property="og:description" content="Одобрени бележки за Zonify. Единствената публикувана статия е „Важна информация“ — изявлението за независимост." />
+    <meta property="og:url" content="https://thexcoder.com/zonify/bg/guide/" />
+    <meta property="og:image" content="https://thexcoder.com/zonify/img/og-zonify.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zonify icon: a plate divided into four portions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-light.svg" type="image/svg+xml" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/zonify/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/zonify/zonify.css" />
+  </head>
+  <body class="zonify">
+    <a class="zonify-skip" href="#content">Към съдържанието</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Сайт">
+      <a class="navbar-brand" href="/">TheXcoder.com</a>
+      <button class="navbar-toggler" type="button" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Текущи проекти</a></li>
+          <li class="nav-item"><a class="nav-link" href="/discontinued/">По-ранни проекти</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html">Контакт</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="content" class="zonify-main container">
+      <div class="zonify-bar">
+        <a class="zonify-brand" href="/zonify/bg/">
+          <span class="zonify-symbol"><img src="/zonify/img/symbol/zonify-symbol-portions-light.svg" width="36" height="36" alt="" /></span>
+          <span>Zonify</span>
+        </a>
+        <nav class="zonify-nav" aria-label="Zonify"><a href="/zonify/bg/">Начало</a><a href="/zonify/bg/guide/" aria-current="page">Ръководство</a><a href="/zonify/bg/support/">Поддръжка</a><a href="/zonify/bg/privacy/">Поверителност</a><a href="/zonify/bg/disclaimer/">Отказ от отговорност</a><a href="/zonify/bg/terms/">Условия</a></nav>
+        <nav class="zonify-lang" aria-label="Език">
+          <a href="/zonify/guide/" hreflang="en" lang="en">English</a>
+          <a href="/zonify/bg/guide/" hreflang="bg" lang="bg" aria-current="page">Български</a>
+        </nav>
+      </div>
+      
+      <header class="zonify-page-head">
+        <img src="/zonify/img/zonify-icon-light-256.png" width="72" height="72" alt="" />
+        <div>
+          <h1>За храненето със Zonify</h1>
+          <p class="zonify-slogan">Почти балансирани схеми и рецепти.</p>
+        </div>
+      </header>
+      <div class="zonify-prose">
+        <p>Това са одобрените бележки от приложението. Показват се само одобрени статии. От този раздел засега не е публикувано нищо друго.</p>
+        <nav aria-label="За храненето със Zonify">
+          <ol>
+            <li><a href="#important-information">Важна информация</a></li>
+          </ol>
+        </nav>
+        <p>„Важна информация“ е прегледана за последно на <time datetime="2026-12-03">3 декември 2026 г.</time></p>
+        <!-- Approved articles only. When education.json gains another approved article, add a section with the same id on both language pages. Do not add unfinished article ids or titles. -->
+        <article id="important-information">
+          <h2>Важна информация</h2>
+          <p>Zonify е независимо приложение, предоставящо идеи за рецепти и възможност за адаптиране на порциите.</p>
+<p>Zonify не е диета и не е свързано, одобрено или спонсорирано от Zone Diet, Zone Living или друга организация, предлагаща хранителни режими.</p>
+<p>Позоваванията на външни хранителни концепции и ресурси са предоставени единствено с общообразователна цел.</p>
+<p>Рецептите са предназначени за вдъхновение. Zonify не гарантира точност на хранителните стойности, хранителен баланс, съответствие с конкретна диета или определени здравословни резултати.</p>
+<p>За индивидуални хранителни препоръки се обърнете към квалифициран диетолог или медицински специалист.</p>
+        </article>
+      </div>
+
+    </main>
+    <footer class="zonify-footer">
+      <div class="container">
+        <p>Zonify е независимо приложение за идеи за рецепти и адаптиране на порциите. То не е диета и не е свързано, одобрено или спонсорирано от Zone Diet, Zone Living или друга организация, предлагаща хранителни режими. Рецептите са за вдъхновение; точност на хранителните стойности и здравословни резултати не се гарантират. За индивидуални хранителни препоръки се обърнете към квалифициран диетолог или медицински специалист.</p>
+        <ul class="zonify-footer-links">
+          <li><a href="/zonify/bg/disclaimer/">Пълно изявление за независимост</a></li>
+          <li><a href="/zonify/bg/support/">Поддръжка</a></li>
+          <li><a href="/zonify/bg/guide/">Ръководство</a></li>
+          <li><a href="/zonify/bg/privacy/">Проект за поверителност</a></li>
+          <li><a href="/zonify/bg/terms/">Проект за условия</a></li>
+          <li><a href="/contact.html">Контакт</a></li>
+        </ul>
+        <p class="zonify-meta">Zonify · <a href="/">theXcoder.com</a></p>
+      </div>
+    </footer>
+    <script src="/script.js"></script>
+  </body>
+</html>

@@ -17,6 +17,7 @@ Pages:
 - `/cv/` — CV
 - `/csv/` — CSV Tables Editor
 - `/contact/` — Contact
+- `/zonify/` — Zonify, an iOS recipe app in development (Bulgarian: `/zonify/bg/`)
 
 ## Deploy
 

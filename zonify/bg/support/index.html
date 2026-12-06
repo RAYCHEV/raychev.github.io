@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var key = "zonify-lang";
+        var path = location.pathname;
+        var current = /^\/zonify\/bg(\/|$)/.test(path) ? "bg" : "en";
+        var stored;
+        try {
+          stored = localStorage.getItem(key);
+        } catch (e) {
+          return;
+        }
+        if (stored !== "en" && stored !== "bg" || stored === current) return;
+        var next = stored === "bg"
+          ? path.replace(/^\/zonify(?!\/bg)(\/|$)/, "/zonify/bg$1")
+          : path.replace(/^\/zonify\/bg(?=\/|$)/, "/zonify");
+        if (next !== path) location.replace(next + location.search + location.hash);
+      })();
+    </script>
+    <title>Поддръжка на Zonify</title>
+    <meta name="description" content="Помощ за Zonify на iPhone и iPad: рецепти, порции, снимки, споделяне, случайна рецепта и незадължителна синхронизация през iCloud." />
+    <link rel="canonical" href="https://thexcoder.com/zonify/bg/support/" />
+    <link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/support/" />
+    <link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/support/" />
+    <link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/support/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="theXcoder.com" />
+    <meta property="og:locale" content="bg_BG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Поддръжка на Zonify" />
+    <meta property="og:description" content="Помощ за Zonify на iPhone и iPad: рецепти, порции, снимки, споделяне, случайна рецепта и незадължителна синхронизация през iCloud." />
+    <meta property="og:url" content="https://thexcoder.com/zonify/bg/support/" />
+    <meta property="og:image" content="https://thexcoder.com/zonify/img/og-zonify.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zonify icon: a plate divided into four portions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-light.svg" type="image/svg+xml" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/zonify/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/zonify/zonify.css" />
+  </head>
+  <body class="zonify">
+    <a class="zonify-skip" href="#content">Към съдържанието</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Сайт">
+      <a class="navbar-brand" href="/">TheXcoder.com</a>
+      <button class="navbar-toggler" type="button" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Текущи проекти</a></li>
+          <li class="nav-item"><a class="nav-link" href="/discontinued/">По-ранни проекти</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html">Контакт</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="content" class="zonify-main container">
+      <div class="zonify-bar">
+        <a class="zonify-brand" href="/zonify/bg/">
+          <span class="zonify-symbol"><img src="/zonify/img/symbol/zonify-symbol-portions-light.svg" width="36" height="36" alt="" /></span>
+          <span>Zonify</span>
+        </a>
+        <nav class="zonify-nav" aria-label="Zonify"><a href="/zonify/bg/">Начало</a><a href="/zonify/bg/guide/">Ръководство</a><a href="/zonify/bg/support/" aria-current="page">Поддръжка</a><a href="/zonify/bg/privacy/">Поверителност</a><a href="/zonify/bg/disclaimer/">Отказ от отговорност</a><a href="/zonify/bg/terms/">Условия</a></nav>
+        <nav class="zonify-lang" aria-label="Език">
+          <a href="/zonify/support/" hreflang="en" lang="en">English</a>
+          <a href="/zonify/bg/support/" hreflang="bg" lang="bg" aria-current="page">Български</a>
+        </nav>
+      </div>
+      
+      <header class="zonify-page-head">
+        <img src="/zonify/img/zonify-icon-light-256.png" width="72" height="72" alt="" />
+        <div>
+          <h1>Поддръжка на Zonify</h1>
+          <p class="zonify-slogan">Почти балансирани схеми и рецепти.</p>
+          <p>Приложението е в разработка и не е в App Store. Отделен имейл за поддръжка не е зададен. Пишете през <a href="/contact.html">формата за контакт</a>. Срок за отговор не се обещава.</p>
+        </div>
+      </header>
+      <div class="zonify-prose">
+        <h2>На тази страница</h2>
+        <ul>
+          <li><a href="#getting-started">Първи стъпки</a></li>
+          <li><a href="#browsing">Разглеждане на рецепти</a></li>
+          <li><a href="#portions">Порции</a></li>
+          <li><a href="#personal">Лични рецепти</a></li>
+          <li><a href="#quick">Бързи рецепти</a></li>
+          <li><a href="#photos">Снимки</a></li>
+          <li><a href="#sharing">Споделяне</a></li>
+          <li><a href="#random">Случайна рецепта</a></li>
+          <li><a href="#icloud">iCloud</a></li>
+          <li><a href="#icloud-trouble">Ако синхронизацията не тръгва</a></li>
+          <li><a href="#deletion">Локални данни и изтриване</a></li>
+          <li><a href="#catalog">Актуализации на каталога</a></li>
+          <li><a href="#contact">Контакт</a></li>
+        </ul>
+        <h2 id="getting-started">Първи стъпки</h2>
+        <p>Zonify работи на iPhone и iPad с iOS 18 или iPadOS 18 или по-нова версия и на Mac с Apple Silicon с macOS 15 или по-нова. На iPhone разделите са <strong>Рецепти</strong>, <strong>Случайна</strong>, <strong>Моите рецепти</strong> и <strong>Настройки</strong>. На iPad и Mac същите раздели са в страничната лента. В <strong>Настройки → Общи</strong> избирате език: Автоматично, English или Български, и броя блокове по подразбиране. Функциите за рецепти работят без интернет.</p>
+        <h2 id="browsing">Разглеждане на рецепти</h2>
+        <p>Отворете <strong>Рецепти</strong>. Полето за търсене търси в заглавията и съставките на двата езика. Подреждате и филтрирате от бутона за сортиране и филтриране, включително в ръчен ред, който можете да подредите с плъзгане. Можете да оцените рецепта от 1 до 5, да я закачите или да скриете официална рецепта. Скритите рецепти са в <strong>Скрити рецепти</strong> в Моите рецепти и могат да се върнат.</p>
+        <p>Одобрен официален каталог още няма. Изданието Release не носи публичен набор от официални рецепти. Търсенето, филтрите, оценките и закачането важат за рецептите, които реално са на устройството, включително написаните от вас.</p>
+        <h2 id="portions">Порции</h2>
+        <p>Отворете рецепта и променете <strong>Блокове</strong> от 1 до 4. Количествата се преизчисляват. Запазената рецепта не се променя. Съставките с фиксирано количество или „по вкус“ не се променят. Адаптирането само умножава количествата. То не е оценка на хранителните стойности и Zonify не казва колко блока да приемате. Количествата се показват с до три знака след десетичната запетая. Приложението не превръща обем в тегло.</p>
+        <h2 id="personal">Лични рецепти</h2>
+        <p>Отворете <strong>Моите рецепти</strong>, натиснете <strong>Добави рецепта</strong> и изберете структурирана рецепта. Въведете заглавие, категория, съставки с количества и мерни единици, стъпки и по желание бележки, времена, източник и снимка, след това запазете. За да промените официална рецепта, редактирайте я. Вашата версия се пази като лична промяна, а <strong>Върни оригинала</strong> връща официалния текст, след като потвърдите. Това заменя промените ви. Изтриването на лична рецепта иска потвърждение и изтрива и оценката, и историята ѝ. Не може да се отмени.</p>
+        <h2 id="quick">Бързи рецепти</h2>
+        <p><strong>Добави рецепта → Бърза рецепта</strong> дава едно текстово поле. Редовете се запазват, а <strong>Постави</strong> вмъква текст от клипборда. Можете да добавите категория, бележки и снимка по желание. Бързите рецепти могат да се търсят, оценяват, закачат и споделят. Количествата в тях не се преизчисляват.</p>
+        <h2 id="photos">Снимки</h2>
+        <p>Всяка рецепта може да има една снимка. <strong>Направи снимка</strong> използва камерата само когато я натиснете. Ако достъпът е изключен, разрешете го в системните настройки или изберете съществуващо изображение. Можете да натиснете <strong>Избери от библиотеката</strong>, да изберете от Файлове или да пуснете изображение върху редактора. Можете да изрежете и коригирате снимката. Снимките се смаляват, така че най-дългата страна да е 1600 пиксела, и данните за местоположение се махат. <strong>Настройки → Снимки</strong> показва колко лични снимки имате и колко място заемат. <strong>Изчисти кеша на миниатюрите</strong> не изтрива снимките. <strong>Прегледай личните снимки</strong> е мястото, откъдето ги премахвате.</p>
+        <p>Снимането с камера и внасянето на снимка не са пробвани на физическо устройство.</p>
+        <h2 id="sharing">Споделяне</h2>
+        <p>Отворете рецепта и натиснете <strong>Споделяне</strong>. Изберете броя блокове, какво да се вижда, езика, фона, шрифта, формата (Цяла рецепта, Портрет, Квадрат или Story), JPEG или PNG и по желание висока разделителна способност. След това споделете изображението. На Mac изображението може да се запази от приложението. Това не е проверено на всеки Mac. Изображението се създава на устройството. Винаги включва долния колонтитул на Zonify и QR код към theXcode.com/zonify. Ако рецептата е твърде дълга за избрания формат, нищо не се отрязва. Приложението предлага <strong>Използване на цяла рецепта</strong>.</p>
+        <h2 id="random">Случайна рецепта</h2>
+        <p>Отворете <strong>Случайна</strong> и натиснете <strong>Завърти</strong>. <strong>Филтри</strong> ограничават колелото по категория, вид, колекция, минимална оценка, дали рецептата е отваряна, и само закачени. Опцията за повторения избягва скорошни избори. Скритите рецепти никога не се избират. Настройката за намалено движение се спазва. Проверка с VoiceOver на устройство не е правена.</p>
+        <h2 id="icloud">iCloud</h2>
+        <p><strong>Настройки → iCloud → Синхронизация</strong> е изключена по подразбиране. Трябва да сте влезли в iCloud. Когато е включена, личните рецепти, снимките, оценките, закаченото, скритите рецепти, историята, редът и част от предпочитанията се пазят в личното ви хранилище в iCloud и на другите ви устройства със същия Apple ID. Официалните рецепти не се синхронизират. <strong>Синхронизирай сега</strong> пуска синхронизация веднага. Изключването пази всичко на устройството и не трие копието в iCloud.</p>
+        <p>Производствената синхронизация, каквато ползва версия от App Store, не е проверена. Синхронизацията на iPad не е проверена. Рецепти над 25 MB не се синхронизират.</p>
+        <h2 id="icloud-trouble">Ако синхронизацията не тръгва</h2>
+        <p>Редът със състоянието в Настройки → iCloud обяснява ситуацията: няма профил в iCloud, iCloud е ограничен на устройството, временно не е достъпен, няма връзка, има чакащи промени, iCloud е зает и ще опита отново, хранилището е пълно, достъпът е отказан, някои рецепти са твърде големи, данните в iCloud са премахнати, профилът е сменен или синхронизацията не е успяла и ще опита отново. Точните английски надписи са на английската страница. Тук не се измислят други етикети.</p>
+        <p>Влезте в iCloud, освободете място или възстановете връзката, както редът подсказва, и натиснете <strong>Синхронизирай сега</strong>. Ако профилът в iCloud е сменен, Zonify спира и пита дали да обедини рецептите от това устройство в новия профил, или да спре синхронизацията. Този въпрос не изтрива нищо. Ако редактирате една рецепта на две устройства, пазят се и двете версии. Едната е означена като копие при конфликт. Други проверени стъпки няма, затова тук не се добавят.</p>
+        <h2 id="deletion">Локални данни и изтриване</h2>
+        <p>Рецептите и снимките се пазят в собственото хранилище на приложението на устройството. Можете да изтривате лични рецепти, да махате снимки, да изчиствате кеша с миниатюри и да скривате официални рецепти. Изтриването на приложението маха данните от това устройство.</p>
+        <p>В приложението няма команда, която да изтрие копието в iCloud. Проверен начин за премахване на данните на Zonify от настройките на iCloud няма. Тук няма такива стъпки.</p>
+        <h2 id="catalog">Актуализации на каталога</h2>
+        <p>Онлайн актуализации на каталог с рецепти няма. Zonify не тегли рецепти от theXcode.com. Одобрен официален каталог няма. Тази страница не описва проверка за актуализации, защото услугата не е включена.</p>
+        <h2 id="contact">Контакт</h2>
+        <p>Пишете през <a href="/contact.html">формата за контакт</a>. Отделен имейл за поддръжка не се публикува, защото в проекта няма такъв. Моля, посочете версията на Zonify от <strong>Настройки → За приложението → Версия</strong>, модела на устройството, версията на iOS, iPadOS или macOS, езика, какво сте направили и какво се е случило. Ако въпросът е за iCloud, включете текста на реда със състоянието. Не изпращайте рецепти или снимки, които не искате друг човек да чете.</p>
+      </div>
+
+    </main>
+    <footer class="zonify-footer">
+      <div class="container">
+        <p>Zonify е независимо приложение за идеи за рецепти и адаптиране на порциите. То не е диета и не е свързано, одобрено или спонсорирано от Zone Diet, Zone Living или друга организация, предлагаща хранителни режими. Рецептите са за вдъхновение; точност на хранителните стойности и здравословни резултати не се гарантират. За индивидуални хранителни препоръки се обърнете към квалифициран диетолог или медицински специалист.</p>
+        <ul class="zonify-footer-links">
+          <li><a href="/zonify/bg/disclaimer/">Пълно изявление за независимост</a></li>
+          <li><a href="/zonify/bg/support/">Поддръжка</a></li>
+          <li><a href="/zonify/bg/guide/">Ръководство</a></li>
+          <li><a href="/zonify/bg/privacy/">Проект за поверителност</a></li>
+          <li><a href="/zonify/bg/terms/">Проект за условия</a></li>
+          <li><a href="/contact.html">Контакт</a></li>
+        </ul>
+        <p class="zonify-meta">Zonify · <a href="/">theXcoder.com</a></p>
+      </div>
+    </footer>
+    <script src="/script.js"></script>
+  </body>
+</html>

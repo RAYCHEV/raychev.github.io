@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var key = "zonify-lang";
+        var path = location.pathname;
+        var current = /^\/zonify\/bg(\/|$)/.test(path) ? "bg" : "en";
+        var stored;
+        try {
+          stored = localStorage.getItem(key);
+        } catch (e) {
+          return;
+        }
+        if (stored !== "en" && stored !== "bg" || stored === current) return;
+        var next = stored === "bg"
+          ? path.replace(/^\/zonify(?!\/bg)(\/|$)/, "/zonify/bg$1")
+          : path.replace(/^\/zonify\/bg(?=\/|$)/, "/zonify");
+        if (next !== path) location.replace(next + location.search + location.hash);
+      })();
+    </script>
+    <title>Условия за ползване на Zonify (проект за преглед)</title>
+    <meta name="description" content="Проект на условия за приложението Zonify и страниците му. Не е одобрен правен текст. Няма дата на влизане в сила." />
+    <link rel="canonical" href="https://thexcoder.com/zonify/bg/terms/" />
+    <link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/terms/" />
+    <link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/terms/" />
+    <link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/terms/" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="theXcoder.com" />
+    <meta property="og:locale" content="bg_BG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Условия за ползване на Zonify (проект за преглед)" />
+    <meta property="og:description" content="Проект на условия за приложението Zonify и страниците му. Не е одобрен правен текст. Няма дата на влизане в сила." />
+    <meta property="og:url" content="https://thexcoder.com/zonify/bg/terms/" />
+    <meta property="og:image" content="https://thexcoder.com/zonify/img/og-zonify.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zonify icon: a plate divided into four portions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-light.svg" type="image/svg+xml" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/zonify/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/zonify/zonify.css" />
+  </head>
+  <body class="zonify">
+    <a class="zonify-skip" href="#content">Към съдържанието</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Сайт">
+      <a class="navbar-brand" href="/">TheXcoder.com</a>
+      <button class="navbar-toggler" type="button" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Текущи проекти</a></li>
+          <li class="nav-item"><a class="nav-link" href="/discontinued/">По-ранни проекти</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html">Контакт</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="content" class="zonify-main container">
+      <div class="zonify-bar">
+        <a class="zonify-brand" href="/zonify/bg/">
+          <span class="zonify-symbol"><img src="/zonify/img/symbol/zonify-symbol-portions-light.svg" width="36" height="36" alt="" /></span>
+          <span>Zonify</span>
+        </a>
+        <nav class="zonify-nav" aria-label="Zonify"><a href="/zonify/bg/">Начало</a><a href="/zonify/bg/guide/">Ръководство</a><a href="/zonify/bg/support/">Поддръжка</a><a href="/zonify/bg/privacy/">Поверителност</a><a href="/zonify/bg/disclaimer/">Отказ от отговорност</a><a href="/zonify/bg/terms/" aria-current="page">Условия</a></nav>
+        <nav class="zonify-lang" aria-label="Език">
+          <a href="/zonify/terms/" hreflang="en" lang="en">English</a>
+          <a href="/zonify/bg/terms/" hreflang="bg" lang="bg" aria-current="page">Български</a>
+        </nav>
+      </div>
+      
+      <header class="zonify-page-head">
+        <img src="/zonify/img/zonify-icon-light-256.png" width="72" height="72" alt="" />
+        <div>
+          <h1>Условия за ползване на Zonify</h1>
+          <p class="zonify-slogan">Почти балансирани схеми и рецепти.</p>
+          <p class="zonify-meta">Подготвено за преглед на 4 декември 2026 г. Дата на влизане в сила: не е определена.</p>
+        </div>
+      </header>
+      <div class="zonify-draft" role="note">
+        <p><strong>Проект за преглед от собственика.</strong> Това не е одобрен договор и не е правен съвет. Страницата не се предлага за индексиране, докато юрист и собственикът не одобрят окончателен текст.</p>
+      </div>
+      <div class="zonify-prose">
+        <h2>Отворени решения</h2>
+        <ul>
+          <li>Кой е договоръщата страна и какви са данните за контакт.</li>
+          <li>Приложимо право, компетентен съд и изискванията за защита на потребителите.</li>
+          <li>Дали Zonify ползва <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">стандартното лицензионно споразумение на Apple</a>, или отделен EULA. Други приложения в този сайт сочат към стандартното споразумение на Apple. Това не е решение за Zonify.</li>
+          <li>Кой притежава името, иконата и бъдещите официални рецепти или образователни текстове и при какъв лиценз се дават.</li>
+          <li>Проверка на марките за името Zonify и за имената Zone Diet и Zone Living, които се появяват само в изявлението за независимост.</li>
+          <li>Ограничаване на отговорността, гаранциите и повелителните потребителски правила за приложение, свързано с храна.</li>
+          <li>Дали освен одобрения отказ от отговорност трябва отделно изречение, че това не е медицински съвет. Тук не се добавя.</li>
+          <li>Минимална възраст.</li>
+          <li>Условия за рецепти и снимки, които човек въвежда, включително текст, копиран от друг.</li>
+        </ul>
+        <p>Няма цена, абонамент или друга платена функция. Този проект не създава такава.</p>
+        <h2>1. За Zonify</h2>
+        <p>Zonify е независимо приложение за идеи за рецепти и адаптиране на порциите за iPhone, iPad и Mac. Юридическото име и адресът на доставчика не са определени. Разпространение през App Store не е започнало. Кой лиценз ще ползва магазинът на Apple, не е решено.</p>
+        <h2>2. Не е диета</h2>
+        <p>Одобреното изявление за независимост е част от този проект на условия. Повторено е тук без промени.</p>
+        <blockquote class="zonify-quote">
+          <p>Zonify е независимо приложение, предоставящо идеи за рецепти и възможност за адаптиране на порциите.</p>
+<p>Zonify не е диета и не е свързано, одобрено или спонсорирано от Zone Diet, Zone Living или друга организация, предлагаща хранителни режими.</p>
+<p>Позоваванията на външни хранителни концепции и ресурси са предоставени единствено с общообразователна цел.</p>
+<p>Рецептите са предназначени за вдъхновение. Zonify не гарантира точност на хранителните стойности, хранителен баланс, съответствие с конкретна диета или определени здравословни резултати.</p>
+<p>За индивидуални хранителни препоръки се обърнете към квалифициран диетолог или медицински специалист.</p>
+        </blockquote>
+        <h2>3. Подходящо използване</h2>
+        <p>Проектът цели лично, некомерсиално готвене и водене на рецепти. Злоупотреба с приложението или със сайта не се допуска. Точният обхват на разрешеното копиране, включително ползване на бъдещ каталог или на образователния текст за друго изделие, иска правна проверка.</p>
+        <h2>4. Граници на приложението</h2>
+        <p>Рецептите и адаптирането на порциите са за вдъхновение. Адаптирането променя само количествата и не е оценка на хранителните стойности. Количествата се закръглят при показване. Zonify не гарантира точност на хранителните стойности, хранителен баланс, пригодност за конкретна диета, алергия или здравословно състояние, нито определен резултат. Проектът моли човек сам да проверява съставките за алергени и да спазва обичайните правила за безопасност на храните. Това е граница, не обещание, че приложението проверява кое да е от двете.</p>
+        <h2>5. Вашето съдържание</h2>
+        <p>Рецептите, бележките и снимките, които създавате, се пазят на устройството и, ако включите синхронизация, в личното ви хранилище в iCloud. Вие отговаряте да имате право върху текстовете и снимките, които добавяте. Изображенията за споделяне имат долен колонтитул и QR код на Zonify, а вие решавате къде да ги изпратите. Дали съдържанието е „ваше“ в правен смисъл, трябва проверка. Този проект не го решава.</p>
+        <h2>6. Актуализации и наличност</h2>
+        <p>По-късно приложението може да предлага актуализации на официални рецепти през интернет. Сега не го прави. Функциите могат да се променят. Формулировката „както е“ и това, което законът все пак изисква, искат правна проверка. iCloud е услуга на Apple.</p>
+        <h2>7. Външни ресурси</h2>
+        <p>Zonify и ръководството му могат да сочат към други сайтове. Позоваванията са с общообразователна цел. Zonify не е свързано, одобрено или спонсорирано от тях и не отговаря за съдържанието им.</p>
+        <h2>8. Интелектуална собственост</h2>
+        <p>Името Zonify, иконата и бъдещото официално съдържание искат собственик и текст за лиценза. Нито едното не е решено. Имената и марките на други страни остават техни. Чуждо лого не се използва.</p>
+        <h2>9. Отговорност</h2>
+        <p>Ограничаване на отговорността в рамките на нормите, от които не може да се отстъпи, не е написано. Този проект не измисля такова.</p>
+        <h2>10. Промени и край</h2>
+        <p>Как тези условия могат да се променят и как може да спре ползването на приложението, не е решено.</p>
+        <h2>11. Право и контакт</h2>
+        <p>Приложимото право и юридическият контакт не са определени. Дотогава въпроси могат да минат през <a href="/contact.html">формата за контакт</a>. Формулярът не е избор на съд.</p>
+      </div>
+
+    </main>
+    <footer class="zonify-footer">
+      <div class="container">
+        <p>Zonify е независимо приложение за идеи за рецепти и адаптиране на порциите. То не е диета и не е свързано, одобрено или спонсорирано от Zone Diet, Zone Living или друга организация, предлагаща хранителни режими. Рецептите са за вдъхновение; точност на хранителните стойности и здравословни резултати не се гарантират. За индивидуални хранителни препоръки се обърнете към квалифициран диетолог или медицински специалист.</p>
+        <ul class="zonify-footer-links">
+          <li><a href="/zonify/bg/disclaimer/">Пълно изявление за независимост</a></li>
+          <li><a href="/zonify/bg/support/">Поддръжка</a></li>
+          <li><a href="/zonify/bg/guide/">Ръководство</a></li>
+          <li><a href="/zonify/bg/privacy/">Проект за поверителност</a></li>
+          <li><a href="/zonify/bg/terms/">Проект за условия</a></li>
+          <li><a href="/contact.html">Контакт</a></li>
+        </ul>
+        <p class="zonify-meta">Zonify · <a href="/">theXcoder.com</a></p>
+      </div>
+    </footer>
+    <script src="/script.js"></script>
+  </body>
+</html>

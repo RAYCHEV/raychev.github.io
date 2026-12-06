@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zonify official recipe v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "baseBlocks": {
+      "const": 1
+    },
+    "contentKind": {
+      "enum": [
+        "developmentFixture",
+        "ownerApproved"
+      ]
+    },
+    "title": {
+      "$ref": "#/$defs/LocalizedText"
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+    },
+    "image": {
+      "$ref": "#/$defs/RecipeImageReference"
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RecipeIngredient"
+      },
+      "minItems": 1
+    },
+    "instructions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RecipeInstruction"
+      },
+      "minItems": 1
+    },
+    "nutrition": {
+      "$ref": "#/$defs/RecipeNutrition"
+    },
+    "description": {
+      "$ref": "#/$defs/LocalizedText"
+    },
+    "notes": {
+      "$ref": "#/$defs/LocalizedText"
+    },
+    "servingSuggestions": {
+      "$ref": "#/$defs/LocalizedText"
+    },
+    "preparationMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080
+    },
+    "cookingMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080
+    },
+    "restingMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RecipeTag"
+      }
+    },
+    "searchAliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LocalizedText"
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "modifiedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "baseBlocks",
+    "contentKind",
+    "title",
+    "category",
+    "image",
+    "ingredients",
+    "instructions"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "ID": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+    },
+    "LocalizedText": {
+      "type": "object",
+      "required": [
+        "en",
+        "bg"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "bg": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "ExactDecimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,9})?$"
+    },
+    "MeasurementUnit": {
+      "enum": [
+        "g",
+        "kg",
+        "mg",
+        "ml",
+        "l",
+        "tsp",
+        "tbsp",
+        "piece",
+        "slice",
+        "clove",
+        "pinch",
+        "toTaste"
+      ]
+    },
+    "ScalingMode": {
+      "enum": [
+        "linear",
+        "fixed",
+        "toTaste",
+        "manual"
+      ]
+    },
+    "NutritionalVerificationStatus": {
+      "enum": [
+        "unverified",
+        "userDefined",
+        "verified"
+      ]
+    },
+    "RecipeImageReference": {
+      "type": "object",
+      "properties": {
+        "placeholder": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+        },
+        "assetID": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+        }
+      },
+      "required": [
+        "placeholder"
+      ],
+      "additionalProperties": true
+    },
+    "RecipeCategory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+        },
+        "title": {
+          "$ref": "#/$defs/LocalizedText"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": true
+    },
+    "RecipeTag": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+        },
+        "title": {
+          "$ref": "#/$defs/LocalizedText"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": true
+    },
+    "RecipeInstruction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+        },
+        "text": {
+          "$ref": "#/$defs/LocalizedText"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": true
+    },
+    "IngredientQuantity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/ExactDecimal",
+          "pattern": "^(?!0(?:\\.0+)?$)"
+        },
+        "unit": {
+          "$ref": "#/$defs/MeasurementUnit"
+        },
+        "scalingMode": {
+          "$ref": "#/$defs/ScalingMode"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        }
+      },
+      "required": [
+        "unit",
+        "scalingMode"
+      ],
+      "additionalProperties": true,
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "scalingMode": {
+              "enum": [
+                "linear",
+                "fixed"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/ExactDecimal"
+            },
+            "unit": {
+              "enum": [
+                "g",
+                "kg",
+                "mg",
+                "ml",
+                "l",
+                "tsp",
+                "tbsp",
+                "piece",
+                "slice",
+                "clove",
+                "pinch"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "scalingMode"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "scalingMode": {
+              "const": "toTaste"
+            },
+            "unit": {
+              "const": "toTaste"
+            },
+            "value": false
+          },
+          "required": [
+            "scalingMode",
+            "unit"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "scalingMode": {
+              "const": "manual"
+            },
+            "unit": {
+              "enum": [
+                "g",
+                "kg",
+                "mg",
+                "ml",
+                "l",
+                "tsp",
+                "tbsp",
+                "piece",
+                "slice",
+                "clove",
+                "pinch"
+              ]
+            },
+            "value": false,
+            "description": {
+              "$ref": "#/$defs/LocalizedText"
+            }
+          },
+          "required": [
+            "scalingMode",
+            "unit",
+            "description"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "RecipeNutrition": {
+      "type": "object",
+      "properties": {
+        "verificationStatus": {
+          "$ref": "#/$defs/NutritionalVerificationStatus"
+        },
+        "basis": {
+          "enum": [
+            "ingredientQuantity",
+            "completeRecipe",
+            "canonicalBlock",
+            "scaledRecipe"
+          ]
+        },
+        "blocks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "proteinGrams": {
+          "$ref": "#/$defs/ExactDecimal"
+        },
+        "carbohydrateGrams": {
+          "$ref": "#/$defs/ExactDecimal"
+        },
+        "fatGrams": {
+          "$ref": "#/$defs/ExactDecimal"
+        },
+        "fibreGrams": {
+          "$ref": "#/$defs/ExactDecimal"
+        },
+        "energyKilocalories": {
+          "$ref": "#/$defs/ExactDecimal"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "verificationStatus"
+      ],
+      "additionalProperties": true
+    },
+    "RecipeIngredient": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "quantity": {
+          "$ref": "#/$defs/IngredientQuantity"
+        },
+        "ingredientID": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+        },
+        "preparation": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "notes": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "isOptional": {
+          "type": "boolean"
+        },
+        "searchAliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "nutrition": {
+          "$ref": "#/$defs/RecipeNutrition"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "quantity"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

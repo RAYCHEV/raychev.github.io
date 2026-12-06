@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var key = "zonify-lang";
+        var path = location.pathname;
+        var current = /^\/zonify\/bg(\/|$)/.test(path) ? "bg" : "en";
+        var stored;
+        try {
+          stored = localStorage.getItem(key);
+        } catch (e) {
+          return;
+        }
+        if (stored !== "en" && stored !== "bg" || stored === current) return;
+        var next = stored === "bg"
+          ? path.replace(/^\/zonify(?!\/bg)(\/|$)/, "/zonify/bg$1")
+          : path.replace(/^\/zonify\/bg(?=\/|$)/, "/zonify");
+        if (next !== path) location.replace(next + location.search + location.hash);
+      })();
+    </script>
+    <title>Zonify — Balanced-ish systems &amp; recipes.</title>
+    <meta name="description" content="Zonify is an independent recipe app for iPhone and iPad. Scale portions, keep your own recipes, and work offline. In development, and not yet on the App Store." />
+    <link rel="canonical" href="https://thexcoder.com/zonify/" />
+    <link rel="alternate" hreflang="en" href="https://thexcoder.com/zonify/" />
+    <link rel="alternate" hreflang="bg" href="https://thexcoder.com/zonify/bg/" />
+    <link rel="alternate" hreflang="x-default" href="https://thexcoder.com/zonify/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="theXcoder.com" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="bg_BG" />
+    <meta property="og:title" content="Zonify — Balanced-ish systems &amp; recipes." />
+    <meta property="og:description" content="Zonify is an independent recipe app for iPhone and iPad. Scale portions, keep your own recipes, and work offline. In development, and not yet on the App Store." />
+    <meta property="og:url" content="https://thexcoder.com/zonify/" />
+    <meta property="og:image" content="https://thexcoder.com/zonify/img/og-zonify.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zonify icon: a plate divided into four portions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-light.svg" type="image/svg+xml" />
+    <link rel="icon" href="/zonify/img/vector/zonify-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/zonify/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/zonify/zonify.css" />
+  </head>
+  <body class="zonify">
+    <a class="zonify-skip" href="#content">Skip to content</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Site">
+      <a class="navbar-brand" href="/">TheXcoder.com</a>
+      <button class="navbar-toggler" type="button" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Live Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="/discontinued/">Discontinued</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="content" class="zonify-main container">
+      <div class="zonify-bar">
+        <a class="zonify-brand" href="/zonify/">
+          <span class="zonify-symbol"><img src="/zonify/img/symbol/zonify-symbol-portions-light.svg" width="36" height="36" alt="" /></span>
+          <span>Zonify</span>
+        </a>
+        <nav class="zonify-nav" aria-label="Zonify"><a href="/zonify/" aria-current="page">Overview</a><a href="/zonify/guide/">Guide</a><a href="/zonify/support/">Support</a><a href="/zonify/privacy/">Privacy</a><a href="/zonify/disclaimer/">Disclaimer</a><a href="/zonify/terms/">Terms</a></nav>
+        <nav class="zonify-lang" aria-label="Language">
+          <a href="/zonify/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/zonify/bg/" hreflang="bg" lang="bg">Български</a>
+        </nav>
+      </div>
+      
+      <header class="zonify-hero">
+        <img src="/zonify/img/zonify-icon-light-256.png" width="112" height="112" alt="" />
+        <div>
+          <p class="zonify-status">In development</p>
+          <h1>Zonify</h1>
+          <p class="zonify-slogan">Balanced-ish systems &amp; recipes.</p>
+          <p>Not on the App Store. There is no public download, price or release date.</p>
+        </div>
+      </header>
+      <div class="zonify-prose">
+        <h2>An independent recipe app for iPhone and iPad</h2>
+        <p>Zonify is for looking through recipe ideas, choosing 1 to 4 blocks, and letting the app scale ingredient quantities. You can also write and keep your own recipes. The main recipe features work offline. There is no user account, no advertising, no analytics and no tracking.</p>
+        <p>This page is the iOS introduction. The same application is also built for Apple Silicon Macs. That is described under Platforms, together with what has not been verified yet.</p>
+      </div>
+      <hr class="zonify-rule" />
+      <h2>What you can do</h2>
+      <div class="zonify-features">
+        <section class="zonify-feature" id="offline">
+          <h3>Offline use</h3>
+          <p>Browsing, portion scaling, personal recipes, photos, Share Recipe and Random Recipe work without an internet connection. Internet is used if you turn on iCloud sync. Downloading an official recipe catalog is not active.</p>
+        </section>
+        <section class="zonify-feature" id="browsing">
+          <h3>Recipe browsing</h3>
+          <p>The app can search titles and ingredients in English and Bulgarian, filter by category, sort, rate from 1 to 5, pin, and hide a recipe. Hidden recipes can be brought back. There is no approved official catalog yet, so a Release build does not include a public set of official recipes. Personal recipes are available either way.</p>
+        </section>
+        <section class="zonify-feature" id="scaling">
+          <h3>Flexible portion scaling</h3>
+          <p>Choose 1, 2, 3 or 4 blocks. Quantities are recalculated for that view, and the saved recipe is not changed. Ingredients marked fixed or “to taste” do not scale. Scaling only multiplies quantities. It is not a nutritional assessment, and Zonify does not tell you how many blocks to eat.</p>
+        </section>
+        <section class="zonify-feature" id="personal">
+          <h3>Personal recipes</h3>
+          <p>Create a structured recipe with a title, category, ingredients, steps and optional notes, times, source and photo. You can edit it or delete it. Deletion asks for confirmation and also removes that recipe’s rating and history. It cannot be undone. If an official recipe is on the device, editing it keeps your version as a personal modification, and Restore Original brings the official text back.</p>
+        </section>
+        <section class="zonify-feature" id="quick">
+          <h3>Quick Recipes</h3>
+          <p>A Quick Recipe is one free-text field, with line breaks kept, plus a category, notes and an optional photo. It can be searched, rated, pinned and shared. Its quantities are not scaled.</p>
+        </section>
+        <section class="zonify-feature" id="photos">
+          <h3>Recipe photos</h3>
+          <p>Each recipe can have one photo. The camera is used only when you choose Take Photo. You can also pick a picture from the photo library or Files, or drop one onto the editor, then crop and adjust it. Zonify stores a smaller JPEG and removes location and other metadata. It does not browse your photo library. Clearing the thumbnail cache does not delete photos.</p>
+        </section>
+        <section class="zonify-feature" id="sharing">
+          <h3>Recipe sharing</h3>
+          <p>Share builds a picture of a recipe on the device. You choose the format, language, background and what to include. The picture always carries the Zonify footer and a QR code for theXcode.com/zonify only. The app does not upload it. If a fixed format is too short, nothing is cut off; the app offers the full-recipe format. Hand-off through the share sheet, and Save Image on Mac, has not been checked on every device.</p>
+        </section>
+        <section class="zonify-feature" id="random">
+          <h3>Random Recipe</h3>
+          <p>A wheel picks a recipe. The choice is made before the spin, and hidden recipes are left out. Filters can limit the wheel, including a way to avoid recent picks. The app’s code follows the Reduce Motion setting. A VoiceOver pass on a physical device has not been done.</p>
+        </section>
+        <section class="zonify-feature" id="icloud">
+          <h3>Optional private iCloud sync</h3>
+          <p>Sync is off until you turn it on. It then keeps personal recipes, photos, ratings, pins, hidden recipes, history, order and some preferences in your private iCloud database, under your Apple ID. The developer cannot read that database. Official recipes and generated share images are not synced. This has been tried in Apple’s development environment, not in a production App Store build. Turning sync off keeps the data on the device and does not delete the iCloud copy.</p>
+        </section>
+      </div>
+      <div class="zonify-prose">
+        <h2>Not publicly available</h2>
+        <ul>
+          <li>An approved official recipe catalog, and any public count of official recipes.</li>
+          <li>Online catalog updates. The address theXcode.com/zonify/api/v1/ is reserved and is not serving a catalog.</li>
+          <li>A daily block calculator or a personal eating plan.</li>
+          <li>Nutritional values, a claim of nutritional balance, or a health outcome.</li>
+          <li>Any affiliation with Zone Diet or Zone Living.</li>
+          <li>An App Store or TestFlight release.</li>
+          <li>Accounts, a community, shopping lists, meal plans, widgets, Siri, Apple Watch, Android, or a web version of the app.</li>
+        </ul>
+        <p>Optional iCloud sync uses the network. When it is on, recipe data is not only on the device.</p>
+        <h2>Platforms</h2>
+        <ul>
+          <li>iPhone and iPad: iOS 18 or iPadOS 18 or later. On iPhone the sections are Recipes, Random, My Recipes and Settings. On iPad the same sections are in a sidebar.</li>
+          <li>Mac: the app is also built for Apple Silicon on macOS 15 or later. Intel Macs are not supported. The native Mac screen has not been visually verified. On Mac the sections are in a sidebar, with a Settings window.</li>
+        </ul>
+        <p>There is no Apple Watch, Apple TV, visionOS, Android, Windows or browser version of Zonify.</p>
+        <h2>Screenshots</h2>
+      </div>
+      <div class="zonify-shot-slot">
+        <p>No approved screenshots yet. Images from a Release or TestFlight build can be placed here after the owner reviews them. Pictures from Debug builds are not published.</p>
+      </div>
+      <div class="zonify-prose">
+        <h2>Understanding Zonify</h2>
+        <p>The guide publishes approved educational text only. Today that is one article, <a href="/zonify/guide/">Important Information</a>, last reviewed on 3 December 2026. Other articles are not shown until they are approved.</p>
+        <h2>Also on this site</h2>
+        <ul>
+          <li><a href="/zonify/support/">Support and questions</a></li>
+          <li><a href="/zonify/disclaimer/">Independence and disclaimer</a></li>
+          <li><a href="/zonify/privacy/">Privacy policy, draft for review</a></li>
+          <li><a href="/zonify/terms/">Terms of use, draft for review</a></li>
+          <li><a href="/contact.html">Contact form</a></li>
+        </ul>
+      </div>
+
+    </main>
+    <footer class="zonify-footer">
+      <div class="container">
+        <p>Zonify is an independent app for recipe ideas and flexible portion scaling. It is not a diet and is not affiliated with, endorsed by or sponsored by Zone Diet, Zone Living or any other dietary organisation. Recipes are for inspiration; nutritional accuracy and health outcomes are not guaranteed. For personalised dietary advice, consult a registered dietitian or qualified healthcare professional.</p>
+        <ul class="zonify-footer-links">
+          <li><a href="/zonify/disclaimer/">Full independence statement</a></li>
+          <li><a href="/zonify/support/">Support</a></li>
+          <li><a href="/zonify/guide/">Guide</a></li>
+          <li><a href="/zonify/privacy/">Privacy draft</a></li>
+          <li><a href="/zonify/terms/">Terms draft</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+        <p class="zonify-meta">Zonify · <a href="/">theXcoder.com</a></p>
+      </div>
+    </footer>
+    <script src="/script.js"></script>
+  </body>
+</html>
