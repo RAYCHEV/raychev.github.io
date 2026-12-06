@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="system" data-mode="light" data-density="compact">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ZTable — Хранителни блокове</title>
+    <meta name="description" content="Компактен справочник за количествата на хранителни блокове." />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" id="theme-color" content="#f4f2ec" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ZTable" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('ztable:v1') || 'null');
+        var theme = saved && saved.theme ? saved.theme : 'system';
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = theme === 'dark' || (theme !== 'light' && dark) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-mode', mode);
+        if (saved && saved.density) document.documentElement.setAttribute('data-density', saved.density);
+        if (saved && saved.lang === 'en') document.documentElement.lang = 'en';
+        if (saved && saved.fontSize) document.documentElement.style.setProperty('--font', Number(saved.fontSize) + 'px');
+        var themeMeta = document.getElementById('theme-color');
+        if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#131512' : '#f4f2ec');
+      } catch (error) {}
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand-row">
+          <h1>ZTable</h1>
+          <p class="offline" id="offline" hidden data-i18n="offline">Офлайн</p>
+          <button type="button" class="icon-btn" id="open-settings" aria-haspopup="dialog" data-i18n-label="settings" aria-label="Настройки">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4" />
+              <circle cx="16" cy="7" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="8" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="14" cy="17" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+          </button>
+        </div>
+        <form class="search" id="search-form" role="search">
+          <label class="sr" for="search" data-i18n="searchLabel">Търсене</label>
+          <input
+            id="search"
+            type="search"
+            enterkeyhint="search"
+            autocomplete="off"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            data-i18n-placeholder="search"
+            placeholder="Търсене на български или английски"
+          />
+          <button type="button" class="icon-btn clear" id="clear-search" hidden data-i18n-label="clear" aria-label="Изчисти търсенето">×</button>
+        </form>
+        <div class="filters" role="radiogroup" data-i18n-label="filters" aria-label="Цветова категория">
+          <button type="button" role="radio" data-color="green" aria-checked="false" data-i18n="filter.green" data-i18n-label="status.green">Зелени</button>
+          <button type="button" role="radio" data-color="orange" aria-checked="false" data-i18n="filter.orange" data-i18n-label="status.orange">+ Оранжеви</button>
+          <button type="button" role="radio" data-color="red" aria-checked="true" data-i18n="filter.red" data-i18n-label="status.red">Всички</button>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </header>
+      <div class="table-wrap" id="panel" role="tabpanel" aria-labelledby="tab-protein">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="col-cat" data-i18n-label="col.category">
+                <span class="wide" data-i18n="col.category">Категория</span><span class="narrow" data-i18n="col.categoryShort">Кат.</span>
+              </th>
+              <th scope="col" data-i18n="col.product">Продукт</th>
+              <th scope="col" class="col-grams" data-i18n-label="col.grams">
+                <span class="wide" data-i18n="col.grams">Грамове за 1 блок</span><span class="narrow" data-i18n="col.gramsShort">г</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden></p>
+        <noscript><p class="empty">ZTable се нуждае от JavaScript.</p></noscript>
+      </div>
+      <footer class="foot">
+        <p data-i18n="disclaimer">Информационен справочник. Не е медицинска препоръка и не гарантира хранителен баланс.</p>
+      </footer>
+      <nav class="tabs" role="tablist" data-i18n-label="tabs" aria-label="Хранителни групи">
+        <button type="button" role="tab" id="tab-protein" data-tab="protein" aria-selected="true" aria-controls="panel" data-i18n="tab.protein">Протеини</button>
+        <button type="button" role="tab" id="tab-carbohydrate" data-tab="carbohydrate" aria-selected="false" tabindex="-1" aria-controls="panel" data-i18n="tab.carbohydrate">Въглехидрати</button>
+        <button type="button" role="tab" id="tab-fat" data-tab="fat" aria-selected="false" tabindex="-1" aria-controls="panel" data-i18n="tab.fat">Мазнини</button>
+        <button type="button" role="tab" id="tab-combined" data-tab="combined" aria-selected="false" tabindex="-1" aria-controls="panel" data-i18n="tab.combined">Комбинирани</button>
+      </nav>
+    </div>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <div class="dialog-head">
+        <h2 id="settings-title" data-i18n="settings">Настройки</h2>
+        <button type="button" class="icon-btn" id="close-settings" data-i18n-label="close" aria-label="Затвори">×</button>
+      </div>
+      <div class="dialog-body">
+        <fieldset>
+          <legend id="language-legend" data-i18n="settings.language">Език</legend>
+          <div class="segment" role="group" aria-labelledby="language-legend">
+            <button type="button" data-segment="lang" data-value="bg" aria-pressed="true">Български</button>
+            <button type="button" data-segment="lang" data-value="en" aria-pressed="false">English</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="settings.theme">Тема</legend>
+          <div class="segment">
+            <button type="button" data-segment="theme" data-value="light" data-i18n="theme.light" aria-pressed="false">Светла</button>
+            <button type="button" data-segment="theme" data-value="dark" data-i18n="theme.dark" aria-pressed="false">Тъмна</button>
+            <button type="button" data-segment="theme" data-value="system" data-i18n="theme.system" aria-pressed="true">Системна</button>
+          </div>
+        </fieldset>
+        <fieldset class="range-row">
+          <legend id="font-legend">Размер на шрифта · 15</legend>
+          <input id="font-size" type="range" min="13" max="20" step="1" value="15" aria-labelledby="font-legend" />
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="settings.density">Плътност на редовете</legend>
+          <div class="segment">
+            <button type="button" data-segment="density" data-value="compact" data-i18n="density.compact" aria-pressed="true">Плътно</button>
+            <button type="button" data-segment="density" data-value="normal" data-i18n="density.normal" aria-pressed="false">Нормално</button>
+            <button type="button" data-segment="density" data-value="comfortable" data-i18n="density.comfortable" aria-pressed="false">Свободно</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="settings.sort">Подреждане</legend>
+          <select id="sort">
+            <option value="alpha" data-i18n="sort.alpha">Азбучно</option>
+            <option value="grams" data-i18n="sort.grams">По грамаж</option>
+            <option value="color" data-i18n="sort.color">По цвят</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label class="check">
+            <input id="show-both" type="checkbox" />
+            <span>
+              <span data-i18n="settings.both">Двете наименования</span>
+              <span class="help" data-i18n="settings.bothHelp">Българското и английското име на един ред.</span>
+            </span>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="settings.install">Инсталиране</legend>
+          <div id="install-box"></div>
+        </fieldset>
+        <p class="about" data-i18n="about">Цветовете ориентират в рамките на хранителната система. Не са универсална оценка на продуктите.</p>
+      </div>
+    </dialog>
+
+    <script src="search.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
