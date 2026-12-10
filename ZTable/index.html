@@ -28,6 +28,8 @@
         if (saved && saved.fontSize) document.documentElement.style.setProperty('--font', Number(saved.fontSize) + 'px');
         var themeMeta = document.getElementById('theme-color');
         if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#131512' : '#f4f2ec');
+        var introStatus = saved && saved.intro && saved.intro.status;
+        if (introStatus !== 'done' && introStatus !== 'skipped') document.documentElement.setAttribute('data-intro', 'pending');
       } catch (error) {}
     </script>
     <link rel="stylesheet" href="style.css" />
@@ -37,7 +39,22 @@
       <header class="top">
         <div class="brand-row">
           <h1>ZTable</h1>
+          <button type="button" class="plan-chip" id="open-plan" aria-haspopup="dialog">Моят план</button>
+          <span class="spacer" aria-hidden="true"></span>
           <p class="offline" id="offline" hidden data-i18n="offline">Офлайн</p>
+          <button type="button" class="icon-btn" id="open-share" aria-haspopup="dialog" data-i18n-label="share" aria-label="Споделяне">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15.5V4.5M8.5 8 12 4.5 15.5 8" />
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 11.5V18a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-6.5" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="open-info" aria-haspopup="dialog" data-i18n-label="info" aria-label="Информация">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 11.2V16" />
+              <circle cx="12" cy="8.2" r="0.9" fill="currentColor" />
+            </svg>
+          </button>
           <button type="button" class="icon-btn" id="open-settings" aria-haspopup="dialog" data-i18n-label="settings" aria-label="Настройки">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4" />
@@ -67,7 +84,16 @@
           <button type="button" role="radio" data-color="orange" aria-checked="false" data-i18n="filter.orange" data-i18n-label="status.orange">+ Оранжеви</button>
           <button type="button" role="radio" data-color="red" aria-checked="true" data-i18n="filter.red" data-i18n-label="status.red">Всички</button>
         </div>
-        <p class="status" id="status" aria-live="polite"></p>
+        <div class="status-row">
+          <p class="status" id="status" aria-live="polite"></p>
+          <div class="blocks" id="blocks" role="group" data-i18n-label="blocks.label" aria-label="Блокове">
+            <button type="button" data-blocks="1" aria-pressed="true">1</button>
+            <button type="button" data-blocks="2" aria-pressed="false">2</button>
+            <button type="button" data-blocks="3" aria-pressed="false">3</button>
+            <button type="button" data-blocks="4" aria-pressed="false">4</button>
+            <span class="blocks-label" id="blocks-label">блок</span>
+          </div>
+        </div>
       </header>
       <div class="table-wrap" id="panel" role="tabpanel" aria-labelledby="tab-protein">
         <table>
@@ -78,7 +104,7 @@
               </th>
               <th scope="col" data-i18n="col.product">Продукт</th>
               <th scope="col" class="col-grams" data-i18n-label="col.grams">
-                <span class="wide" data-i18n="col.grams">Грамове за 1 блок</span><span class="narrow" data-i18n="col.gramsShort">г</span>
+                <span class="wide" data-i18n="col.grams">г</span><span class="narrow" data-i18n="col.gramsShort">г</span>
               </th>
             </tr>
           </thead>
@@ -156,7 +182,16 @@
       </div>
     </dialog>
 
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="dialog-head">
+        <h2 id="detail-title">Продукт</h2>
+        <button type="button" class="icon-btn" id="close-detail" data-i18n-label="close" aria-label="Затвори">×</button>
+      </div>
+      <div class="dialog-body" id="detail-body"></div>
+    </dialog>
+
     <script src="search.js"></script>
+    <script src="guide.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

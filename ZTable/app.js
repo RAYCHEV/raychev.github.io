@@ -9,6 +9,8 @@
       searchLabel: 'Търсене',
       search: 'Търсене на български или английски',
       settings: 'Настройки',
+      share: 'Споделяне',
+      info: 'Информация',
       close: 'Затвори',
       clear: 'Изчисти търсенето',
       offline: 'Офлайн',
@@ -27,10 +29,13 @@
       'col.category': 'Категория',
       'col.categoryShort': 'Кат.',
       'col.product': 'Продукт',
-      'col.grams': 'Грамове за 1 блок',
+      'col.grams': 'г',
       'col.gramsShort': 'г',
-      'col.amount': 'За 1 блок',
-      'col.amountShort': 'блок',
+      'col.amount': 'г',
+      'col.amountShort': 'г',
+      'blocks.label': 'Блокове',
+      'blocks.one': 'блок',
+      'blocks.many': 'блока',
       'unit.g': 'г',
       'unit.ml': 'мл',
       'unit.pcs.one': 'бр.',
@@ -84,6 +89,8 @@
       searchLabel: 'Search',
       search: 'Search in Bulgarian or English',
       settings: 'Settings',
+      share: 'Share',
+      info: 'Information',
       close: 'Close',
       clear: 'Clear search',
       offline: 'Offline',
@@ -102,10 +109,13 @@
       'col.category': 'Category',
       'col.categoryShort': 'Cat.',
       'col.product': 'Product',
-      'col.grams': 'Grams per 1 block',
+      'col.grams': 'g',
       'col.gramsShort': 'g',
-      'col.amount': 'Per 1 block',
-      'col.amountShort': 'block',
+      'col.amount': 'g',
+      'col.amountShort': 'g',
+      'blocks.label': 'Blocks',
+      'blocks.one': 'block',
+      'blocks.many': 'blocks',
       'unit.g': 'g',
       'unit.ml': 'ml',
       'unit.pcs.one': 'pc',
@@ -165,6 +175,7 @@
     showBoth: false,
     tab: 'protein',
     color: 'red',
+    blocks: 1,
   };
 
   const els = {
@@ -184,6 +195,9 @@
     sort: document.getElementById('sort'),
     installBox: document.getElementById('install-box'),
     themeColor: document.getElementById('theme-color'),
+    detail: document.getElementById('detail'),
+    detailTitle: document.getElementById('detail-title'),
+    detailBody: document.getElementById('detail-body'),
   };
 
   const state = load();
@@ -196,9 +210,20 @@
     return allowed.includes(value) ? value : fallback;
   }
 
-  function load() {
+  function readStore() {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
+      return saved;
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function load() {
+    try {
+      const saved = readStore();
+      if (!Object.keys(saved).length) return Object.assign({}, DEFAULTS);
       if (!saved || typeof saved !== 'object') return Object.assign({}, DEFAULTS);
       const fontSize = Number(saved.fontSize);
       return {
@@ -210,6 +235,7 @@
         showBoth: Boolean(saved.showBoth),
         tab: oneOf(saved.tab, ['protein', 'carbohydrate', 'fat', 'combined'], DEFAULTS.tab),
         color: oneOf(saved.color, ['green', 'orange', 'red'], DEFAULTS.color),
+        blocks: [1, 2, 3, 4].includes(saved.blocks) ? saved.blocks : DEFAULTS.blocks,
       };
     } catch (error) {
       return Object.assign({}, DEFAULTS);
@@ -217,7 +243,30 @@
   }
 
   function save() {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    try {
+      const next = Object.assign({}, readStore(), {
+        lang: state.lang,
+        theme: state.theme,
+        fontSize: state.fontSize,
+        density: state.density,
+        sort: state.sort,
+        showBoth: state.showBoth,
+        tab: state.tab,
+        color: state.color,
+        blocks: state.blocks,
+      });
+      localStorage.setItem(KEY, JSON.stringify(next));
+    } catch (error) {
+      /* storage can be unavailable; the screen still works for this visit */
+    }
+  }
+
+  function writeGuide(patch) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(Object.assign({}, readStore(), patch)));
+    } catch (error) {
+      /* same as save */
+    }
   }
 
   function t(key) {
@@ -256,6 +305,8 @@
     });
     els.fontLegend.textContent = dict['settings.font'] + ' · ' + state.fontSize;
     updateInstallUI();
+    if (window.ZGuide && ZGuide.refresh) ZGuide.refresh('lang');
+    if (detailMembers && els.detail && els.detail.open) fillDetail(detailMembers);
   }
 
   function locale() {
@@ -293,10 +344,11 @@
     return sign + formatGrams(abs);
   }
 
-  function formatAmount(product) {
+  function formatAmount(product, factor) {
     if (product.notCounted || product.quantity == null) return '–';
-    const number = formatPretty(product.quantity);
-    const unitKey = product.unit === 'pcs' ? (product.quantity === 1 ? 'unit.pcs.one' : 'unit.pcs.many') : 'unit.' + product.unit;
+    const quantity = product.quantity * (factor == null ? 1 : factor);
+    const number = formatPretty(quantity);
+    const unitKey = product.unit === 'pcs' ? (Math.abs(quantity - 1) < 0.02 ? 'unit.pcs.one' : 'unit.pcs.many') : 'unit.' + product.unit;
     return number + ' ' + t(unitKey);
   }
 
@@ -387,9 +439,18 @@
     const shown = rows.reduce((count, row) => count + row.length, 0);
     const fragment = document.createDocumentFragment();
     const amountHead = document.querySelector('.col-grams');
-    amountHead.querySelector('.wide').textContent = t('col.amount');
-    amountHead.querySelector('.narrow').textContent = t('col.amountShort');
-    amountHead.setAttribute('aria-label', t('col.amount'));
+    amountHead.querySelector('.wide').textContent = t('col.grams');
+    amountHead.querySelector('.narrow').textContent = t('col.gramsShort');
+    amountHead.setAttribute('aria-label', t('col.grams'));
+    const blockWord = state.blocks === 1 ? t('blocks.one') : t('blocks.many');
+    document.querySelectorAll('[data-blocks]').forEach((button) => {
+      const count = Number(button.dataset.blocks);
+      const word = count === 1 ? t('blocks.one') : t('blocks.many');
+      button.setAttribute('aria-pressed', count === state.blocks ? 'true' : 'false');
+      button.setAttribute('aria-label', count + ' ' + word);
+    });
+    const blocksLabel = document.getElementById('blocks-label');
+    if (blocksLabel) blocksLabel.textContent = blockWord;
 
     rows.forEach((members) => {
       const sample = members[0];
@@ -439,21 +500,22 @@
       grams.className = 'grams' + (sample.notCounted || sample.quantity == null ? ' pending' : '');
       const amount = document.createElement('span');
       amount.className = 'amount';
-      amount.textContent = formatAmount(sample);
+      amount.textContent = formatAmount(sample, state.blocks);
       grams.append(amount);
 
       row.append(category, nameCell, grams);
+      row.addEventListener('click', () => openDetail(members));
       fragment.appendChild(row);
     });
     els.rows.replaceChildren(fragment);
 
-    document.querySelectorAll('[role="tab"]').forEach((tab) => {
+    document.querySelectorAll('.app [role="tab"]').forEach((tab) => {
       const selected = tab.dataset.tab === state.tab;
       tab.setAttribute('aria-selected', selected ? 'true' : 'false');
       tab.tabIndex = selected ? 0 : -1;
     });
     els.panel.setAttribute('aria-labelledby', 'tab-' + state.tab);
-    document.querySelectorAll('[data-color]').forEach((button) => {
+    document.querySelectorAll('.app [data-color]').forEach((button) => {
       button.setAttribute('aria-checked', button.dataset.color === state.color ? 'true' : 'false');
     });
     document.querySelectorAll('[data-segment]').forEach((button) => {
@@ -470,12 +532,57 @@
     els.panel.setAttribute('aria-busy', loaded ? 'false' : 'true');
   }
 
+  let detailMembers = null;
+
+  function fillDetail(members) {
+    const sample = members[0];
+    els.detailTitle.textContent = rowNames(members, primaryName);
+    const body = els.detailBody;
+    body.replaceChildren();
+    const amount = document.createElement('p');
+    amount.className = 'detail-amount';
+    const blockWord = state.blocks === 1 ? t('blocks.one') : t('blocks.many');
+    amount.textContent = sample.notCounted ? t('notCounted.many') : formatAmount(sample, state.blocks) + ' · ' + state.blocks + ' ' + blockWord;
+    const group = document.createElement('p');
+    group.textContent = t('tab.' + sample.group);
+    body.append(amount, group);
+    if (sample.color) {
+      const color = document.createElement('p');
+      color.textContent = t('color.' + sample.color);
+      body.append(color);
+    }
+    detailTitle(members)
+      .split('\n')
+      .slice(1)
+      .forEach((line) => {
+        const note = document.createElement('p');
+        note.textContent = line;
+        body.append(note);
+      });
+  }
+
+  function openDetail(members) {
+    detailMembers = members;
+    fillDetail(members);
+    if (!els.detail.open) els.detail.showModal();
+  }
+
   function ios() {
     return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
 
   function standalone() {
     return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  }
+
+  function platform() {
+    if (ios()) return 'ios';
+    const ua = navigator.userAgent || '';
+    if (/android/i.test(ua)) return 'android';
+    if (/win/i.test(ua)) return 'windows';
+    if (/mac/i.test(ua)) return 'mac';
+    if (/linux/i.test(ua)) return 'linux';
+    return 'linux';
   }
 
   function updateInstallUI() {
@@ -521,14 +628,14 @@
       els.search.focus();
     });
 
-    document.querySelectorAll('[role="tab"]').forEach((tab) => {
+    document.querySelectorAll('.app [role="tab"]').forEach((tab) => {
       tab.addEventListener('click', () => {
         state.tab = tab.dataset.tab;
         save();
         render();
       });
     });
-    document.querySelector('.tabs').addEventListener('keydown', (event) => {
+    document.querySelector('.app .tabs').addEventListener('keydown', (event) => {
       const buttons = Array.from(document.querySelectorAll('[role="tab"]'));
       const index = buttons.indexOf(document.activeElement);
       if (index < 0) return;
@@ -543,7 +650,7 @@
       buttons[next].click();
     });
 
-    document.querySelectorAll('[data-color]').forEach((button) => {
+    document.querySelectorAll('.app [data-color]').forEach((button) => {
       button.addEventListener('click', () => {
         state.color = button.dataset.color;
         save();
@@ -551,8 +658,19 @@
       });
     });
 
+    document.querySelectorAll('[data-blocks]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const blocks = Number(button.dataset.blocks);
+        if (![1, 2, 3, 4].includes(blocks)) return;
+        state.blocks = blocks;
+        save();
+        render();
+      });
+    });
+
     els.openSettings.addEventListener('click', () => els.dialog.showModal());
     els.closeSettings.addEventListener('click', () => els.dialog.close());
+    document.getElementById('close-detail').addEventListener('click', () => els.detail.close());
 
     document.querySelectorAll('[data-segment]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -607,6 +725,7 @@
       event.preventDefault();
       deferredPrompt = event;
       updateInstallUI();
+      if (window.ZGuide && ZGuide.refresh) ZGuide.refresh('install');
     });
     window.addEventListener('appinstalled', () => {
       deferredPrompt = null;
@@ -628,6 +747,7 @@
     } finally {
       loaded = true;
       render();
+      if (window.ZGuide && ZGuide.refresh) ZGuide.refresh('data');
     }
   }
 
@@ -639,11 +759,53 @@
     navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(() => {});
   }
 
-  applyTheme();
-  applyI18n();
-  bind();
-  render();
-  setOffline();
-  loadFoods();
-  registerWorker();
+  function promptInstall() {
+    if (!deferredPrompt) return Promise.resolve('unavailable');
+    const prompt = deferredPrompt;
+    deferredPrompt = null;
+    updateInstallUI();
+    return Promise.resolve()
+      .then(() => prompt.prompt())
+      .then(() => prompt.userChoice)
+      .then((choice) => (choice && choice.outcome ? choice.outcome : 'dismissed'))
+      .catch(() => 'unavailable');
+  }
+
+  try {
+    applyTheme();
+    applyI18n();
+    bind();
+    render();
+    setOffline();
+    loadFoods();
+    registerWorker();
+    if (window.ZGuide) {
+      ZGuide.start({
+        getLang: () => state.lang,
+        setLang: (code) => {
+          state.lang = oneOf(code, ['bg', 'en'], state.lang);
+          save();
+          applyTheme();
+          applyI18n();
+          render();
+        },
+        read: readStore,
+        write: writeGuide,
+        getProducts: () => products,
+        formatAmount: formatAmount,
+        installState: () => ({
+          canPrompt: !!deferredPrompt,
+          standalone: standalone(),
+          platform: platform(),
+        }),
+        promptInstall: promptInstall,
+        focusSearch: () => {
+          if (els.search) els.search.focus();
+        },
+      });
+    }
+  } catch (error) {
+    /* the table still works if the introduction fails to open */
+  }
+  document.documentElement.removeAttribute('data-intro');
 })();
