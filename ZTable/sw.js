@@ -1,5 +1,5 @@
 /* ZTable shell. Bump CACHE when these files change. foods.json is network-first. */
-const CACHE = 'ztable-v9';
+const CACHE = 'ztable-v17';
 const BASE = new URL('./', self.location).pathname;
 const ROOT = BASE.replace(/\/$/, '');
 

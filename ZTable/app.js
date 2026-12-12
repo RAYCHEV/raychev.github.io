@@ -4,28 +4,39 @@
 
   const I18N = {
     bg: {
-      docTitle: 'ZTable — Хранителни блокове',
-      description: 'Компактен справочник за количествата на хранителни блокове.',
       searchLabel: 'Търсене',
       search: 'Търсене на български или английски',
       settings: 'Настройки',
       share: 'Споделяне',
       info: 'Информация',
+      contact: 'Контакт',
       close: 'Затвори',
+      'lists.menu': 'Списъци',
+      'lists.new': 'Добави нов списък',
+      'lists.nameTitle': 'Име на списъка',
+      'lists.nameLabel': 'Име',
+      'lists.save': 'Запази',
+      'lists.prefix': 'списък',
+      'lists.addHere': '←добави',
+      'lists.listsButton': 'списъци',
+      'lists.remove': 'Премахни списъка',
+      'lists.pick': 'Маркирай',
+      'lists.empty': 'Няма маркирани продукти в този списък.',
+      'info.product': 'Информация за продукта',
       clear: 'Изчисти търсенето',
       offline: 'Офлайн',
       tabs: 'Хранителни групи',
-      filters: 'Цветова категория',
+      filters: 'Кои продукти да се виждат',
       'tab.protein': 'Протеини',
       'tab.carbohydrate': 'Въглехидрати',
       'tab.fat': 'Мазнини',
       'tab.combined': 'Комбинирани',
-      'filter.green': 'Зелени',
-      'filter.orange': '+ Оранжеви',
-      'filter.red': 'Всички',
-      'status.green': 'Само зелени',
-      'status.orange': 'Зелени и оранжеви',
-      'status.red': 'Всички продукти',
+      'filter.green': 'Добри',
+      'filter.orange': '+ Средни',
+      'filter.red': '+ Лоши',
+      'status.green': 'Само добри',
+      'status.orange': 'Добри и средни',
+      'status.red': 'Добри, средни и лоши',
       'col.category': 'Категория',
       'col.categoryShort': 'Кат.',
       'col.product': 'Продукт',
@@ -84,28 +95,39 @@
       about: 'Цветовете ориентират в рамките на хранителната система. Не са универсална оценка на продуктите.',
     },
     en: {
-      docTitle: 'ZTable — Food Blocks',
-      description: 'A compact reference for food-block amounts.',
       searchLabel: 'Search',
       search: 'Search in Bulgarian or English',
       settings: 'Settings',
       share: 'Share',
       info: 'Information',
+      contact: 'Contact',
       close: 'Close',
+      'lists.menu': 'Lists',
+      'lists.new': 'Add a new list',
+      'lists.nameTitle': 'List name',
+      'lists.nameLabel': 'Name',
+      'lists.save': 'Save',
+      'lists.prefix': 'list',
+      'lists.addHere': '←add',
+      'lists.listsButton': 'lists',
+      'lists.remove': 'Remove list',
+      'lists.pick': 'Mark',
+      'lists.empty': 'No products are marked in this list.',
+      'info.product': 'Product information',
       clear: 'Clear search',
       offline: 'Offline',
       tabs: 'Food groups',
-      filters: 'Color category',
+      filters: 'Which foods to show',
       'tab.protein': 'Protein',
       'tab.carbohydrate': 'Carbohydrates',
       'tab.fat': 'Fats',
       'tab.combined': 'Combined',
-      'filter.green': 'Green',
-      'filter.orange': '+ Orange',
-      'filter.red': 'All',
-      'status.green': 'Green only',
-      'status.orange': 'Green and orange',
-      'status.red': 'All products',
+      'filter.green': 'Good',
+      'filter.orange': '+ Fair',
+      'filter.red': '+ Poor',
+      'status.green': 'Good only',
+      'status.orange': 'Good and fair',
+      'status.red': 'Good, fair, and poor',
       'col.category': 'Category',
       'col.categoryShort': 'Cat.',
       'col.product': 'Product',
@@ -198,6 +220,20 @@
     detail: document.getElementById('detail'),
     detailTitle: document.getElementById('detail-title'),
     detailBody: document.getElementById('detail-body'),
+    openLists: document.getElementById('open-lists'),
+    listMenu: document.getElementById('list-menu'),
+    listItems: document.getElementById('list-items'),
+    addList: document.getElementById('add-list'),
+    listDialog: document.getElementById('list-name'),
+    listForm: document.getElementById('list-form'),
+    listNameInput: document.getElementById('list-name-input'),
+    closeListName: document.getElementById('close-list-name'),
+    searchMeta: document.getElementById('search-meta'),
+    activeListButton: document.getElementById('active-list'),
+    addToList: document.getElementById('add-to-list'),
+    showLists: document.getElementById('show-lists'),
+    contact: document.getElementById('open-contact'),
+    table: document.querySelector('.table-wrap table'),
   };
 
   const state = load();
@@ -220,12 +256,28 @@
     }
   }
 
+  function cleanLists(value) {
+    if (!Array.isArray(value)) return [];
+    const lists = [];
+    value.forEach((list) => {
+      if (!list || typeof list !== 'object') return;
+      const name = typeof list.name === 'string' ? list.name.trim().slice(0, 40) : '';
+      const id = typeof list.id === 'string' ? list.id.slice(0, 40) : '';
+      if (!name || !id) return;
+      const ids = Array.isArray(list.ids) ? list.ids.filter((item) => typeof item === 'string' && item.length < 80).slice(0, 500) : [];
+      lists.push({ id: id, name: name, ids: ids });
+    });
+    return lists.slice(0, 30);
+  }
+
   function load() {
     try {
       const saved = readStore();
-      if (!Object.keys(saved).length) return Object.assign({}, DEFAULTS);
+      if (!Object.keys(saved).length) return Object.assign({}, DEFAULTS, { lists: [], activeList: null, listOpen: false });
       if (!saved || typeof saved !== 'object') return Object.assign({}, DEFAULTS);
       const fontSize = Number(saved.fontSize);
+      const lists = cleanLists(saved.lists);
+      const activeList = lists.some((list) => list.id === saved.activeList) ? saved.activeList : null;
       return {
         lang: oneOf(saved.lang, ['bg', 'en'], DEFAULTS.lang),
         theme: oneOf(saved.theme, ['light', 'dark', 'system'], DEFAULTS.theme),
@@ -236,6 +288,9 @@
         tab: oneOf(saved.tab, ['protein', 'carbohydrate', 'fat', 'combined'], DEFAULTS.tab),
         color: oneOf(saved.color, ['green', 'orange', 'red'], DEFAULTS.color),
         blocks: [1, 2, 3, 4].includes(saved.blocks) ? saved.blocks : DEFAULTS.blocks,
+        lists: lists,
+        activeList: activeList,
+        listOpen: Boolean(activeList && saved.listOpen),
       };
     } catch (error) {
       return Object.assign({}, DEFAULTS);
@@ -254,6 +309,9 @@
         tab: state.tab,
         color: state.color,
         blocks: state.blocks,
+        lists: state.lists,
+        activeList: state.activeList,
+        listOpen: state.listOpen,
       });
       localStorage.setItem(KEY, JSON.stringify(next));
     } catch (error) {
@@ -289,9 +347,6 @@
   function applyI18n() {
     const dict = I18N[state.lang];
     document.documentElement.lang = state.lang;
-    document.title = dict.docTitle;
-    const description = document.querySelector('meta[name="description"]');
-    if (description) description.setAttribute('content', dict.description);
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const value = dict[el.getAttribute('data-i18n')];
       if (value != null) el.textContent = value;
@@ -304,6 +359,10 @@
       if (value != null) el.setAttribute('aria-label', value);
     });
     els.fontLegend.textContent = dict['settings.font'] + ' · ' + state.fontSize;
+    if (els.contact) {
+      const about = state.lang === 'en' ? 'About ZTable' : 'Относно ZTable';
+      els.contact.href = '../contact.html?message=' + encodeURIComponent(about) + '&return=ztable';
+    }
     updateInstallUI();
     if (window.ZGuide && ZGuide.refresh) ZGuide.refresh('lang');
     if (detailMembers && els.detail && els.detail.open) fillDetail(detailMembers);
@@ -379,7 +438,105 @@
       if (state.sort === 'grams' && amountRank(a) !== amountRank(b)) return amountRank(a) - amountRank(b);
       return collator.compare(primaryName(a[0]), primaryName(b[0])) || collator.compare(a[0].nameEn, b[0].nameEn);
     });
+    const picked = currentList();
+    if (picked && state.listOpen) return rows.filter((members) => listHas(picked, members));
     return rows;
+  }
+
+  function currentList() {
+    if (!state.activeList) return null;
+    return state.lists.find((list) => list.id === state.activeList) || null;
+  }
+
+  function memberIds(members) {
+    return members.map((product) => product.id);
+  }
+
+  function listHas(list, members) {
+    return memberIds(members).some((id) => list.ids.includes(id));
+  }
+
+  function setMembers(members, on) {
+    const list = currentList();
+    if (!list) return;
+    const ids = new Set(list.ids);
+    memberIds(members).forEach((id) => {
+      if (on) ids.add(id);
+      else ids.delete(id);
+    });
+    list.ids = Array.from(ids);
+    save();
+    render();
+  }
+
+  function setListMenuOpen(open) {
+    els.listMenu.hidden = !open;
+    const expanded = open ? 'true' : 'false';
+    els.openLists.setAttribute('aria-expanded', expanded);
+    els.showLists.setAttribute('aria-expanded', expanded);
+  }
+
+  function closeListMenu() {
+    setListMenuOpen(false);
+  }
+
+  function infoIcon() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '16');
+    svg.setAttribute('height', '16');
+    svg.setAttribute('aria-hidden', 'true');
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', '12');
+    circle.setAttribute('cy', '12');
+    circle.setAttribute('r', '8');
+    circle.setAttribute('fill', 'none');
+    circle.setAttribute('stroke', 'currentColor');
+    circle.setAttribute('stroke-width', '1.8');
+    const stem = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    stem.setAttribute('fill', 'none');
+    stem.setAttribute('stroke', 'currentColor');
+    stem.setAttribute('stroke-width', '1.8');
+    stem.setAttribute('stroke-linecap', 'round');
+    stem.setAttribute('d', 'M12 11.2V16');
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', '12');
+    dot.setAttribute('cy', '8.2');
+    dot.setAttribute('r', '0.9');
+    dot.setAttribute('fill', 'currentColor');
+    svg.append(circle, stem, dot);
+    return svg;
+  }
+
+  function paintLists() {
+    const picked = currentList();
+    els.listItems.replaceChildren();
+    state.lists.forEach((list) => {
+      const row = document.createElement('div');
+      row.className = 'list-row';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'list-pick';
+      button.dataset.pickList = list.id;
+      button.setAttribute('role', 'menuitemradio');
+      button.setAttribute('aria-checked', list.id === state.activeList ? 'true' : 'false');
+      button.textContent = list.name;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'list-remove';
+      remove.dataset.removeList = list.id;
+      remove.setAttribute('aria-label', t('lists.remove') + ': ' + list.name);
+      remove.textContent = '×';
+      row.append(button, remove);
+      els.listItems.appendChild(row);
+    });
+    els.activeListButton.hidden = !picked;
+    if (picked) {
+      els.activeListButton.textContent = t('lists.prefix') + ': ' + picked.name;
+      els.activeListButton.setAttribute('aria-pressed', state.listOpen ? 'true' : 'false');
+    }
+    els.addToList.setAttribute('aria-pressed', picked && !state.listOpen ? 'true' : 'false');
+    if (els.table) els.table.classList.toggle('picking', Boolean(picked));
   }
 
   function macroTitle(product) {
@@ -415,6 +572,11 @@
     return pick(members[0]);
   }
 
+  function productNote(product) {
+    if (state.lang === 'en' && product.noteEn) return product.noteEn;
+    return product.note || '';
+  }
+
   function detailTitle(members) {
     const lines = [rowNames(members, primaryName)];
     const alt = rowNames(members, (product) => (state.lang === 'bg' ? product.nameEn : product.nameBg));
@@ -429,7 +591,7 @@
       const label = t('status.' + sample.status);
       if (label && label !== 'status.' + sample.status) lines.push(label);
     }
-    const notes = [...new Set(members.map((product) => product.note).filter(Boolean))];
+    const notes = [...new Set(members.map(productNote).filter(Boolean))];
     notes.forEach((note) => lines.push(note));
     return lines.join('\n');
   }
@@ -493,18 +655,49 @@
           line.append(separator, alt);
         }
       }
-      nameCell.appendChild(line);
+      const productLine = document.createElement('div');
+      productLine.className = 'product-line';
+      const picked = currentList();
+      if (picked) {
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.className = 'pick';
+        box.checked = listHas(picked, members);
+        box.setAttribute('aria-label', t('lists.pick') + ' ' + primary.textContent);
+        box.addEventListener('click', (event) => event.stopPropagation());
+        box.addEventListener('change', () => setMembers(members, box.checked));
+        productLine.appendChild(box);
+        nameCell.addEventListener('click', (event) => {
+          if (event.target === box) return;
+          const list = currentList();
+          if (!list) return;
+          setMembers(members, !listHas(list, members));
+        });
+      }
+      productLine.appendChild(line);
+      nameCell.appendChild(productLine);
       nameCell.title = detailTitle(members);
 
       const grams = document.createElement('td');
       grams.className = 'grams' + (sample.notCounted || sample.quantity == null ? ' pending' : '');
+      const gramsLine = document.createElement('span');
+      gramsLine.className = 'grams-line';
+      const info = document.createElement('button');
+      info.type = 'button';
+      info.className = 'row-info';
+      info.setAttribute('aria-label', t('info.product'));
+      info.appendChild(infoIcon());
+      info.addEventListener('click', (event) => {
+        event.stopPropagation();
+        openDetail(members);
+      });
       const amount = document.createElement('span');
       amount.className = 'amount';
       amount.textContent = formatAmount(sample, state.blocks);
-      grams.append(amount);
+      gramsLine.append(info, amount);
+      grams.append(gramsLine);
 
       row.append(category, nameCell, grams);
-      row.addEventListener('click', () => openDetail(members));
       fragment.appendChild(row);
     });
     els.rows.replaceChildren(fragment);
@@ -523,11 +716,13 @@
       button.setAttribute('aria-pressed', pressed ? 'true' : 'false');
     });
 
+    paintLists();
     els.clear.hidden = els.search.value.length === 0;
     els.status.textContent = t('status.' + state.color) + ' · ' + (loadError ? 0 : shown);
     els.empty.hidden = !loaded || rows.length > 0;
     if (loadError) els.empty.textContent = t('empty.error');
     else if (products.length === 0) els.empty.textContent = t('empty.none');
+    else if (currentList() && state.listOpen && !els.search.value.trim()) els.empty.textContent = t('lists.empty');
     else els.empty.textContent = t('empty.filter');
     els.panel.setAttribute('aria-busy', loaded ? 'false' : 'true');
   }
@@ -672,6 +867,83 @@
     els.closeSettings.addEventListener('click', () => els.dialog.close());
     document.getElementById('close-detail').addEventListener('click', () => els.detail.close());
 
+    function toggleListMenu(event) {
+      event.stopPropagation();
+      setListMenuOpen(els.listMenu.hidden);
+    }
+    els.openLists.addEventListener('click', toggleListMenu);
+    els.showLists.addEventListener('click', toggleListMenu);
+    els.addToList.addEventListener('click', () => {
+      if (!currentList()) {
+        closeListMenu();
+        els.listNameInput.value = '';
+        els.listDialog.showModal();
+        els.listNameInput.focus();
+        return;
+      }
+      if (!state.listOpen) return;
+      state.listOpen = false;
+      save();
+      render();
+    });
+    document.addEventListener('click', (event) => {
+      if (els.listMenu.hidden) return;
+      if (els.listMenu.contains(event.target) || els.openLists.contains(event.target) || els.showLists.contains(event.target)) return;
+      closeListMenu();
+    });
+    els.listMenu.addEventListener('click', (event) => {
+      const remove = event.target.closest('[data-remove-list]');
+      if (remove) {
+        const id = remove.dataset.removeList;
+        state.lists = state.lists.filter((list) => list.id !== id);
+        if (state.activeList === id) {
+          state.activeList = null;
+          state.listOpen = false;
+        }
+        save();
+        render();
+        return;
+      }
+      const pick = event.target.closest('[data-pick-list]');
+      if (!pick) return;
+      const id = pick.dataset.pickList;
+      if (state.activeList === id) {
+        state.activeList = null;
+        state.listOpen = false;
+      } else {
+        state.activeList = id;
+        state.listOpen = true;
+      }
+      closeListMenu();
+      save();
+      render();
+    });
+    els.addList.addEventListener('click', () => {
+      closeListMenu();
+      els.listNameInput.value = '';
+      els.listDialog.showModal();
+      els.listNameInput.focus();
+    });
+    els.closeListName.addEventListener('click', () => els.listDialog.close());
+    els.listForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = els.listNameInput.value.trim().slice(0, 40);
+      if (!name) return;
+      const id = 'l' + Date.now().toString(36);
+      state.lists.push({ id: id, name: name, ids: [] });
+      state.activeList = id;
+      state.listOpen = false;
+      els.listDialog.close();
+      save();
+      render();
+    });
+    els.activeListButton.addEventListener('click', () => {
+      if (!currentList()) return;
+      state.listOpen = !state.listOpen;
+      save();
+      render();
+    });
+
     document.querySelectorAll('[data-segment]').forEach((button) => {
       button.addEventListener('click', () => {
         state[button.dataset.segment] = button.dataset.value;
@@ -706,10 +978,12 @@
 
     document.addEventListener('keydown', (event) => {
       const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-      if (event.key === '/' && !typing && !els.dialog.open) {
+      const modalOpen = els.dialog.open || els.detail.open || els.listDialog.open;
+      if (event.key === '/' && !typing && !modalOpen) {
         event.preventDefault();
         els.search.focus();
       }
+      if (event.key === 'Escape' && !els.listMenu.hidden) closeListMenu();
       if (event.key === 'Escape' && document.activeElement === els.search && els.search.value) {
         els.search.value = '';
         render();

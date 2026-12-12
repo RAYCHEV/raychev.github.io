@@ -10,7 +10,8 @@
       "unit": "g",
       "line": "fish-42",
       "status": "proposed",
-      "note": "Предложение от предишната таблица; състоянието не е уточнено."
+      "note": "Предложение от предишната таблица; състоянието не е уточнено.",
+      "noteEn": "Carried over from the previous table; the condition is not specified."
     },
     {
       "id": "smoked-salmon",
@@ -77,7 +78,8 @@
       "unit": "g",
       "line": "low-fat-fresh-cheese",
       "status": "proposed",
-      "note": "Предложен грамаж; да се провери за посочената масленост."
+      "note": "Предложен грамаж; да се провери за посочената масленост.",
+      "noteEn": "Suggested amount; check it for the stated fat content."
     },
     {
       "id": "curd-cheese-low-fat",
@@ -140,7 +142,8 @@
       "grams": 28,
       "unit": "g",
       "status": "proposed",
-      "note": "Предварителна демонстрационна стойност, нуждае се от проверка."
+      "note": "Предварителна демонстрационна стойност, нуждае се от проверка.",
+      "noteEn": "Preliminary demonstration value; it needs checking."
     },
     {
       "id": "eggs",
@@ -152,7 +155,8 @@
       "unit": "pcs",
       "status": "proposed",
       "note": "Потребителско правило за показване, не медицинска препоръка. Бройката за блок е предварителна.",
-      "dailyNoteUserConfirmed": true
+      "dailyNoteUserConfirmed": true,
+      "noteEn": "A display rule chosen by the user, not a medical recommendation. The count per block is preliminary."
     },
     {
       "id": "chicken-breast",
@@ -166,7 +170,8 @@
       "quantitySource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
       "quantityMethod": "published_reference",
       "colorSource": "https://zoneliving.com/pages/food-blocks-download",
-      "note": "Сурово тегло по таблицата; близък запис до chicken-breast-raw."
+      "note": "Сурово тегло по таблицата; близък запис до chicken-breast-raw.",
+      "noteEn": "Raw weight from the table; a close entry to chicken-breast-raw."
     },
     {
       "id": "chicken-thigh",
@@ -233,7 +238,8 @@
       "quantityMethod": "published_reference",
       "colorSource": "https://zoneliving.com/pages/food-blocks-download",
       "note": "Използвана е публикуваната стойност за крехко свинско; конкретното филе може да се различава.",
-      "line": "lean-pork-35"
+      "line": "lean-pork-35",
+      "noteEn": "The published value for lean pork is used; a specific fillet may differ."
     },
     {
       "id": "pork-mince",
@@ -274,7 +280,8 @@
       "quantitySource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
       "quantityMethod": "published_reference",
       "colorSource": "https://zoneliving.com/pages/food-blocks-download",
-      "note": "Публикуван ориентир; силно зависи от мазнините и състоянието. Проверявай етикета."
+      "note": "Публикуван ориентир; силно зависи от мазнините и състоянието. Проверявай етикета.",
+      "noteEn": "A published guide; it depends strongly on the fat and the condition. Check the label."
     },
     {
       "id": "egg-whites",
@@ -288,7 +295,8 @@
       "quantitySource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
       "quantityMethod": "published_reference",
       "colorSource": "https://zoneliving.com/pages/food-blocks-download",
-      "note": "Приблизително два големи белтъка; ориентир за течен белтък."
+      "note": "Приблизително два големи белтъка; ориентир за течен белтък.",
+      "noteEn": "About two large egg whites; a guide for liquid egg white."
     },
     {
       "id": "tuna",
@@ -345,7 +353,8 @@
       "note": "Изчислено от 17 г протеин на 100 г; ориентировъчно. Пример от производител; цветът е приложен по аналогия с пълномаслени сирена, не е пряка оценка на продукта.",
       "referencePer100g": {
         "protein": 17
-      }
+      },
+      "noteEn": "Calculated from 17 g of protein per 100 g; approximate. An example from a producer; the color is applied by analogy with full-fat cheeses and is not a direct rating of this product."
     },
     {
       "id": "white-brined-cheese-low-fat",
@@ -372,7 +381,8 @@
       "note": "Публикувана българска класификация за тази масленост; да се провери протеинът на етикета.",
       "quantitySource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
       "quantityMethod": "published_reference",
-      "colorSource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html"
+      "colorSource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
+      "noteEn": "A published Bulgarian classification for this fat content; check the protein on the label."
     },
     {
       "id": "mozzarella",
@@ -402,7 +412,8 @@
       "note": "Изчислено от 8.9 г протеин на 100 г; ориентировъчно. Примерен етикет с 6,3 г мазнини на 100 г; оранжевото е предложение на справочника.",
       "referencePer100g": {
         "protein": 8.9
-      }
+      },
+      "noteEn": "Calculated from 8.9 g of protein per 100 g; approximate. A sample label with 6.3 g of fat per 100 g; orange is a suggestion of this reference."
     },
     {
       "id": "curd-cheese",
@@ -419,7 +430,8 @@
       "note": "Изчислено от 10.6 г протеин на 100 г; ориентировъчно. Примерен етикет; оранжевото е предложение на справочника.",
       "referencePer100g": {
         "protein": 10.6
-      }
+      },
+      "noteEn": "Calculated from 10.6 g of protein per 100 g; approximate. A sample label; orange is a suggestion of this reference."
     },
     {
       "id": "quark",
@@ -436,7 +448,8 @@
       "note": "Изчислено от 12 г протеин на 100 г; ориентировъчно. Примерен етикет; цветът е по аналогия с обезмаслените млечни продукти.",
       "referencePer100g": {
         "protein": 12
-      }
+      },
+      "noteEn": "Calculated from 12 g of protein per 100 g; approximate. A sample label; the color follows low-fat dairy by analogy."
     },
     {
       "id": "tofu",
@@ -450,7 +463,8 @@
       "quantitySource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
       "quantityMethod": "published_reference",
       "colorSource": "https://zoneliving.com/pages/food-blocks-download",
-      "note": "Българска таблица за твърдо тофу; проверявай етикета, тъй като протеинът варира."
+      "note": "Българска таблица за твърдо тофу; проверявай етикета, тъй като протеинът варира.",
+      "noteEn": "A Bulgarian table for firm tofu; check the label, because the protein varies."
     },
     {
       "id": "protein-powder",
@@ -464,7 +478,8 @@
       "quantitySource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
       "quantityMethod": "published_reference",
       "colorSource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
-      "note": "За типичен изолат по таблицата; точната порция зависи от етикета."
+      "note": "За типичен изолат по таблицата; точната порция зависи от етикета.",
+      "noteEn": "For a typical isolate in the table; the exact serving depends on the label."
     },
     {
       "id": "mince-5-percent",
@@ -481,7 +496,8 @@
       "colorSource": "https://zoneliving.com/pages/food-blocks-download",
       "referencePer100g": {
         "protein": 20.7
-      }
+      },
+      "noteEn": "Calculated from 20.7 g of protein per 100 g; approximate. A specific beef version was chosen, not an arbitrary mince. Red follows the original reference category for ground beef under 10% fat."
     },
     {
       "id": "chickpeas-cooked",
@@ -538,7 +554,8 @@
       "colorSource": "https://zoneliving.com/pages/food-blocks-download",
       "quantitySource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
       "quantityMethod": "published_reference",
-      "line": "potatoes-cooked-45"
+      "line": "potatoes-cooked-45",
+      "noteEn": "The original reference classifies a baked potato as Fair; 45 g is a published guide."
     },
     {
       "id": "apples",
@@ -582,7 +599,8 @@
       "unit": "g",
       "line": "apple-orange",
       "status": "proposed",
-      "note": "Предложение; обсъдени са и 95 г."
+      "note": "Предложение; обсъдени са и 95 г.",
+      "noteEn": "A suggestion; 95 g was also discussed."
     },
     {
       "id": "mandarins",
@@ -721,7 +739,8 @@
       "quantitySource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
       "quantityMethod": "published_reference",
       "colorSource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
-      "note": "Публикуван ориентир за сварен зрял боб; цветът следва българската категория."
+      "note": "Публикуван ориентир за сварен зрял боб; цветът следва българската категория.",
+      "noteEn": "A published guide for cooked mature beans; the color follows the Bulgarian category."
     },
     {
       "id": "red-kidney-beans",
@@ -738,7 +757,8 @@
       "note": "Изчислено от 13.2 г усвоими въглехидрати на 100 г; ориентировъчно. Оригиналният справочник дава Best за сварен червен бъбрековиден боб.",
       "referencePer100g": {
         "carbs": 13.2
-      }
+      },
+      "noteEn": "Calculated from 13.2 g of usable carbohydrate per 100 g; approximate. The original reference rates cooked red kidney beans as Best."
     },
     {
       "id": "peas",
@@ -778,7 +798,8 @@
       "quantitySource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
       "quantityMethod": "published_reference",
       "colorSource": "https://zoneliving.com/pages/food-blocks-download",
-      "note": "Сурово тегло; близък запис до broccoli-raw."
+      "note": "Сурово тегло; близък запис до broccoli-raw.",
+      "noteEn": "Raw weight; a close entry to broccoli-raw."
     },
     {
       "id": "cauliflower",
@@ -909,7 +930,8 @@
       "quantitySource": "https://www.vzonata.com/Tablica.htm",
       "quantityMethod": "published_reference",
       "colorSource": "https://www.vzonata.com/Tablica.htm",
-      "note": "Използвана е приемливата категория в българската таблица vZonata; други таблици го поставят в червено."
+      "note": "Използвана е приемливата категория в българската таблица vZonata; други таблици го поставят в червено.",
+      "noteEn": "The acceptable category in the Bulgarian vZonata table is used; other tables place it in red."
     },
     {
       "id": "potatoes",
@@ -950,7 +972,8 @@
       "note": "Публикувана порция за пържени картофи; цветът следва оригиналната класификация, не обща оценка за здравословност.",
       "quantitySource": "https://zoneliving.com/pages/food-blocks-download",
       "quantityMethod": "published_reference",
-      "colorSource": "https://zoneliving.com/pages/food-blocks-download"
+      "colorSource": "https://zoneliving.com/pages/food-blocks-download",
+      "noteEn": "A published serving for French fries; the color follows the original classification, not a general health rating."
     },
     {
       "id": "sweet-potatoes",
@@ -1019,7 +1042,8 @@
       "note": "Изчислено от 9.8 г усвоими въглехидрати на 100 г; ориентировъчно.",
       "referencePer100g": {
         "carbs": 9.8
-      }
+      },
+      "noteEn": "Calculated from 9.8 g of usable carbohydrate per 100 g; approximate."
     },
     {
       "id": "cherries",
@@ -1046,7 +1070,8 @@
       "quantitySource": "https://hranaibalans.com/wp-content/uploads/2024/05/tablica.html",
       "quantityMethod": "published_reference",
       "colorSource": "https://zoneliving.com/pages/food-blocks-download",
-      "note": "Оригиналната таблица класифицира сухата овесена каша като Best; българската отличава фините инстантни ядки."
+      "note": "Оригиналната таблица класифицира сухата овесена каша като Best; българската отличава фините инстантни ядки.",
+      "noteEn": "The original table classifies dry oatmeal as Best; the Bulgarian one treats fine instant oats separately."
     },
     {
       "id": "white-rice",
@@ -1076,7 +1101,8 @@
       "note": "Изчислено от 82 г усвоими въглехидрати на 100 г; ориентировъчно.",
       "referencePer100g": {
         "carbs": 82
-      }
+      },
+      "noteEn": "Calculated from 82 g of usable carbohydrate per 100 g; approximate."
     },
     {
       "id": "bulgur",
@@ -1093,7 +1119,8 @@
       "note": "Изчислено от 78 г усвоими въглехидрати на 100 г; ориентировъчно.",
       "referencePer100g": {
         "carbs": 78
-      }
+      },
+      "noteEn": "Calculated from 78 g of usable carbohydrate per 100 g; approximate."
     },
     {
       "id": "quinoa",
@@ -1149,7 +1176,8 @@
       "note": "Изчислено от 37 г усвоими въглехидрати на 100 г; ориентировъчно.",
       "referencePer100g": {
         "carbs": 37
-      }
+      },
+      "noteEn": "Calculated from 37 g of usable carbohydrate per 100 g; approximate."
     },
     {
       "id": "white-bread",
@@ -1166,7 +1194,8 @@
       "note": "Изчислено от 46 г усвоими въглехидрати на 100 г; ориентировъчно. При различни хлябове проверявай етикета.",
       "referencePer100g": {
         "carbs": 46
-      }
+      },
+      "noteEn": "Calculated from 46 g of usable carbohydrate per 100 g; approximate. For different breads, check the label."
     },
     {
       "id": "wholemeal-bread",
@@ -1183,7 +1212,8 @@
       "note": "Изчислено от 45.4545 г усвоими въглехидрати на 100 г; ориентировъчно. От публикувана порция 44 г с 20 г въглехидрати.",
       "referencePer100g": {
         "carbs": 45.45454545454545
-      }
+      },
+      "noteEn": "Calculated from 45.4545 g of usable carbohydrate per 100 g; approximate. From a published serving of 44 g with 20 g of carbohydrate."
     },
     {
       "id": "rye-bread",
@@ -1200,7 +1230,8 @@
       "note": "Изчислено от 46.6667 г усвоими въглехидрати на 100 г; ориентировъчно. От публикувана порция 30 г с 14 г въглехидрати.",
       "referencePer100g": {
         "carbs": 46.666666666666664
-      }
+      },
+      "noteEn": "Calculated from 46.6667 g of usable carbohydrate per 100 g; approximate. From a published serving of 30 g with 14 g of carbohydrate."
     },
     {
       "id": "tortilla",
@@ -1217,7 +1248,8 @@
       "note": "Изчислено от 53.8462 г усвоими въглехидрати на 100 г; ориентировъчно. От публикувана порция 65 г с 35 г въглехидрати.",
       "referencePer100g": {
         "carbs": 53.84615384615385
-      }
+      },
+      "noteEn": "Calculated from 53.8462 g of usable carbohydrate per 100 g; approximate. From a published serving of 65 g with 35 g of carbohydrate."
     },
     {
       "id": "rice-cakes",
@@ -1247,7 +1279,8 @@
       "note": "Изчислено от 77.7778 г усвоими въглехидрати на 100 г; ориентировъчно. От публикувана порция 18 г с 14 г въглехидрати.",
       "referencePer100g": {
         "carbs": 77.77777777777779
-      }
+      },
+      "noteEn": "Calculated from 77.7778 g of usable carbohydrate per 100 g; approximate. From a published serving of 18 g with 14 g of carbohydrate."
     },
     {
       "id": "sugar",
@@ -1264,7 +1297,8 @@
       "note": "Изчислено от 100 г усвоими въглехидрати на 100 г; ориентировъчно.",
       "referencePer100g": {
         "carbs": 100
-      }
+      },
+      "noteEn": "Calculated from 100 g of usable carbohydrate per 100 g; approximate."
     },
     {
       "id": "white-rice-cooked",
@@ -1282,7 +1316,8 @@
       "referencePer100g": {
         "carbs": 35
       },
-      "line": "rice-cooked-26"
+      "line": "rice-cooked-26",
+      "noteEn": "Calculated from 35 g of usable carbohydrate per 100 g; approximate. A guide for easy-cook rice; the water content changes the weight."
     },
     {
       "id": "brown-rice-cooked",
@@ -1300,7 +1335,8 @@
       "referencePer100g": {
         "carbs": 35
       },
-      "line": "rice-cooked-26"
+      "line": "rice-cooked-26",
+      "noteEn": "Calculated from 35 g of usable carbohydrate per 100 g; approximate. A guide for easy-cook rice; the water content changes the weight."
     },
     {
       "id": "avocado",
@@ -1428,7 +1464,8 @@
       "grams": 1.5,
       "unit": "g",
       "status": "proposed",
-      "note": "Ориентировъчно от 1/3 ч.л.: една чаена лъжичка зехтин е около 4,5 г."
+      "note": "Ориентировъчно от 1/3 ч.л.: една чаена лъжичка зехтин е около 4,5 г.",
+      "noteEn": "Approximate, from 1/3 tsp: one teaspoon of olive oil is about 4.5 g."
     },
     {
       "id": "almonds",
@@ -1455,7 +1492,8 @@
       "note": "Изчислено от 100 г мазнини на 100 г; ориентировъчно. Оранжево е предложена категория поради преобладаващите омега-6 в стандартното олио; не се отнася за high-oleic вариант.",
       "referencePer100g": {
         "fat": 100
-      }
+      },
+      "noteEn": "Calculated from 100 g of fat per 100 g; approximate. Orange is a suggested category because omega-6 predominates in standard oil; it does not apply to a high-oleic version."
     },
     {
       "id": "rapeseed-oil",
@@ -1472,7 +1510,8 @@
       "note": "Изчислено от 100 г мазнини на 100 г; ориентировъчно.",
       "referencePer100g": {
         "fat": 100
-      }
+      },
+      "noteEn": "Calculated from 100 g of fat per 100 g; approximate."
     },
     {
       "id": "coconut-oil",
@@ -1490,7 +1529,8 @@
       "referencePer100g": {
         "fat": 99.06
       },
-      "line": "red-cooking-fats-1-5"
+      "line": "red-cooking-fats-1-5",
+      "noteEn": "Calculated from 99.06 g of fat per 100 g; approximate."
     },
     {
       "id": "butter",
@@ -1507,7 +1547,8 @@
       "note": "Изчислено от 81.11 г мазнини на 100 г; ориентировъчно.",
       "referencePer100g": {
         "fat": 81.11
-      }
+      },
+      "noteEn": "Calculated from 81.11 g of fat per 100 g; approximate."
     },
     {
       "id": "ghee",
@@ -1525,7 +1566,8 @@
       "referencePer100g": {
         "fat": 99.48
       },
-      "line": "red-cooking-fats-1-5"
+      "line": "red-cooking-fats-1-5",
+      "noteEn": "Calculated from 99.48 g of fat per 100 g; approximate."
     },
     {
       "id": "green-olives",
@@ -1555,7 +1597,8 @@
       "note": "Изчислено от 13 г мазнини на 100 г; ориентировъчно.",
       "referencePer100g": {
         "fat": 13
-      }
+      },
+      "noteEn": "Calculated from 13 g of fat per 100 g; approximate."
     },
     {
       "id": "hazelnuts",
@@ -1572,7 +1615,8 @@
       "note": "Изчислено от 60.8 г мазнини на 100 г; ориентировъчно.",
       "referencePer100g": {
         "fat": 60.8
-      }
+      },
+      "noteEn": "Calculated from 60.8 g of fat per 100 g; approximate."
     },
     {
       "id": "cashews",
@@ -1589,7 +1633,8 @@
       "note": "Изчислено от 46.4 г мазнини на 100 г; ориентировъчно. Ориентир за сурови ядки.",
       "referencePer100g": {
         "fat": 46.4
-      }
+      },
+      "noteEn": "Calculated from 46.4 g of fat per 100 g; approximate. A guide for raw nuts."
     },
     {
       "id": "peanuts",
@@ -1619,7 +1664,8 @@
       "note": "Изчислено от 44.4 г мазнини на 100 г; ориентировъчно.",
       "referencePer100g": {
         "fat": 44.4
-      }
+      },
+      "noteEn": "Calculated from 44.4 g of fat per 100 g; approximate."
     },
     {
       "id": "macadamia",
@@ -1636,7 +1682,8 @@
       "note": "Изчислено от 75.8 г мазнини на 100 г; ориентировъчно.",
       "referencePer100g": {
         "fat": 75.8
-      }
+      },
+      "noteEn": "Calculated from 75.8 g of fat per 100 g; approximate."
     },
     {
       "id": "brazil-nuts",
@@ -1653,7 +1700,8 @@
       "note": "Изчислено от 66.4 г мазнини на 100 г; ориентировъчно. Оранжево е предложена оценка поради високия дял на наситените и омега-6 мазнини спрямо другите ядки; не е пряк запис от таблицата.",
       "referencePer100g": {
         "fat": 66.4
-      }
+      },
+      "noteEn": "Calculated from 66.4 g of fat per 100 g; approximate. Orange is a suggested rating because of the high share of saturated and omega-6 fat compared with the other nuts; it is not a direct entry from the table."
     },
     {
       "id": "pecans",
@@ -1670,7 +1718,8 @@
       "note": "Изчислено от 72 г мазнини на 100 г; ориентировъчно. Оранжево е предложена оценка по аналогия с ядките с повече полиненаситени мазнини; не е пряк запис от таблицата.",
       "referencePer100g": {
         "fat": 72.0
-      }
+      },
+      "noteEn": "Calculated from 72 g of fat per 100 g; approximate. Orange is a suggested rating by analogy with nuts that have more polyunsaturated fat; it is not a direct entry from the table."
     },
     {
       "id": "mayonnaise",
@@ -1687,7 +1736,8 @@
       "note": "Изчислено от 75 г мазнини на 100 г; ориентировъчно.",
       "referencePer100g": {
         "fat": 75
-      }
+      },
+      "noteEn": "Calculated from 75 g of fat per 100 g; approximate."
     },
     {
       "id": "milk-1-5",
@@ -1701,7 +1751,8 @@
       "carbs": 9.2,
       "fat": 3,
       "status": "proposed",
-      "note": "Ориентировъчно 200 мл ≈ 200 г. Стойности от предишно обсъждан пример за конкретен продукт; не са универсални и не са проверени повторно."
+      "note": "Ориентировъчно 200 мл ≈ 200 г. Стойности от предишно обсъждан пример за конкретен продукт; не са универсални и не са проверени повторно.",
+      "noteEn": "Approximate: 200 ml ≈ 200 g. Values from a previously discussed example of a specific product; they are not universal and have not been checked again."
     },
     {
       "id": "kefir-1-5",
@@ -1715,7 +1766,8 @@
       "carbs": 9,
       "fat": 3,
       "status": "proposed",
-      "note": "Стойности от предишно обсъждан пример за конкретен продукт; не са универсални и не са проверени повторно."
+      "note": "Стойности от предишно обсъждан пример за конкретен продукт; не са универсални и не са проверени повторно.",
+      "noteEn": "Values from a previously discussed example of a specific product; they are not universal and have not been checked again."
     },
     {
       "id": "goat-milk-kefir-1-5",
@@ -1729,7 +1781,8 @@
       "carbs": 8.4,
       "fat": 2.9,
       "status": "proposed",
-      "note": "Стойности от предишно обсъждан пример за конкретен продукт; не са универсални и не са проверени повторно."
+      "note": "Стойности от предишно обсъждан пример за конкретен продукт; не са универсални и не са проверени повторно.",
+      "noteEn": "Values from a previously discussed example of a specific product; they are not universal and have not been checked again."
     },
     {
       "id": "yogurt-2",
@@ -1743,7 +1796,8 @@
       "carbs": 9,
       "fat": 4.2,
       "status": "candidate",
-      "note": "Стойности от предишно обсъждан пример за конкретен продукт; не са универсални и не са проверени повторно."
+      "note": "Стойности от предишно обсъждан пример за конкретен продукт; не са универсални и не са проверени повторно.",
+      "noteEn": "Values from a previously discussed example of a specific product; they are not universal and have not been checked again."
     },
     {
       "id": "greek-style-yogurt-2-6",
@@ -1757,7 +1811,8 @@
       "carbs": 9.2,
       "fat": 3.6,
       "status": "candidate",
-      "note": "Стойности от предишно обсъждан пример за конкретен продукт; не са универсални и не са проверени повторно."
+      "note": "Стойности от предишно обсъждан пример за конкретен продукт; не са универсални и не са проверени повторно.",
+      "noteEn": "Values from a previously discussed example of a specific product; they are not universal and have not been checked again."
     },
     {
       "id": "spinach",
@@ -1770,7 +1825,8 @@
       "status": "proposed",
       "note": "Правило на справочника за обичайни малки порции; не означава нулеви въглехидрати или неограничен прием. Преместването в Combined е зададено от потребителя; зеленият цвят е предложение.",
       "notCounted": true,
-      "line": "leafy-greens"
+      "line": "leafy-greens",
+      "noteEn": "A reference rule for usual small portions; it does not mean zero carbohydrate or unlimited intake. The move to Combined was set by the user; green is a suggestion."
     },
     {
       "id": "lettuce",
@@ -1783,7 +1839,8 @@
       "status": "proposed",
       "note": "Правило на справочника за обичайни малки порции; не означава нулеви въглехидрати или неограничен прием. Преместването в Combined е зададено от потребителя; зеленият цвят е предложение.",
       "notCounted": true,
-      "line": "salad-greens"
+      "line": "salad-greens",
+      "noteEn": "A reference rule for usual small portions; it does not mean zero carbohydrate or unlimited intake. The move to Combined was set by the user; green is a suggestion."
     },
     {
       "id": "rocket",
@@ -1796,7 +1853,8 @@
       "status": "proposed",
       "note": "Правило на справочника за обичайни малки порции; не означава нулеви въглехидрати или неограничен прием. Преместването в Combined е зададено от потребителя; зеленият цвят е предложение.",
       "notCounted": true,
-      "line": "leafy-greens"
+      "line": "leafy-greens",
+      "noteEn": "A reference rule for usual small portions; it does not mean zero carbohydrate or unlimited intake. The move to Combined was set by the user; green is a suggestion."
     },
     {
       "id": "iceberg",
@@ -1809,7 +1867,8 @@
       "status": "proposed",
       "note": "Правило на справочника за обичайни малки порции; не означава нулеви въглехидрати или неограничен прием. Преместването в Combined е зададено от потребителя; зеленият цвят е предложение.",
       "notCounted": true,
-      "line": "salad-greens"
+      "line": "salad-greens",
+      "noteEn": "A reference rule for usual small portions; it does not mean zero carbohydrate or unlimited intake. The move to Combined was set by the user; green is a suggestion."
     },
     {
       "id": "salad-greens",
@@ -1822,7 +1881,8 @@
       "status": "proposed",
       "note": "Правило на справочника за обичайни малки порции; не означава нулеви въглехидрати или неограничен прием. Преместването в Combined е зададено от потребителя; зеленият цвят е предложение.",
       "notCounted": true,
-      "line": "salad-greens"
+      "line": "salad-greens",
+      "noteEn": "A reference rule for usual small portions; it does not mean zero carbohydrate or unlimited intake. The move to Combined was set by the user; green is a suggestion."
     },
     {
       "id": "parsley",
@@ -1835,7 +1895,8 @@
       "status": "proposed",
       "note": "Правило на справочника за обичайни малки порции; не означава нулеви въглехидрати или неограничен прием. Преместването в Combined е зададено от потребителя; зеленият цвят е предложение.",
       "notCounted": true,
-      "line": "fresh-herbs"
+      "line": "fresh-herbs",
+      "noteEn": "A reference rule for usual small portions; it does not mean zero carbohydrate or unlimited intake. The move to Combined was set by the user; green is a suggestion."
     },
     {
       "id": "dill",
@@ -1848,7 +1909,8 @@
       "status": "proposed",
       "note": "Правило на справочника за обичайни малки порции; не означава нулеви въглехидрати или неограничен прием. Преместването в Combined е зададено от потребителя; зеленият цвят е предложение.",
       "notCounted": true,
-      "line": "fresh-herbs"
+      "line": "fresh-herbs",
+      "noteEn": "A reference rule for usual small portions; it does not mean zero carbohydrate or unlimited intake. The move to Combined was set by the user; green is a suggestion."
     }
   ]
 }

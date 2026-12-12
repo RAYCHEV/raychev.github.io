@@ -60,6 +60,7 @@
   const COPY = {
     bg: {
       skip: 'Пропусни',
+      skipAll: 'Пропусни въведението',
       back: 'Назад',
       next: 'Продължи',
       close: 'Затвори',
@@ -214,9 +215,10 @@
       colorAim: 'Нека по-голямата част от деня е от зелените продукти.',
       colorFine: 'Цветовете са класове в тази методология, не универсална оценка дали храната е здравословна.',
       filterTitle: 'Как работят филтрите?',
-      filterGreen: 'Зелен — само зелени.',
-      filterOrange: 'Оранжев — зелени и оранжеви.',
-      filterRed: 'Червен — всички.',
+      filterGreen: 'Добри — само предпочитаните.',
+      filterOrange: '+ Средни — предпочитаните и умерените.',
+      filterRed: '+ Лоши — и по-редките, тоест всички продукти.',
+      filterName: { green: 'Добри', orange: '+ Средни', red: '+ Лоши' },
       filterTry: 'Превключи филтъра.',
       colorName: { green: 'Зелена', orange: 'Оранжева', red: 'Червена' },
       letter: { green: 'З', orange: 'О', red: 'Ч' },
@@ -345,6 +347,7 @@
     },
     en: {
       skip: 'Skip',
+      skipAll: 'Skip the introduction',
       back: 'Back',
       next: 'Continue',
       close: 'Close',
@@ -499,9 +502,10 @@
       colorAim: 'Let most of the day come from the green foods.',
       colorFine: 'The colors are classes inside this method, not a universal verdict on whether a food is healthy.',
       filterTitle: 'How do the filters work?',
-      filterGreen: 'Green — green foods only.',
-      filterOrange: 'Orange — green and orange.',
-      filterRed: 'Red — everything.',
+      filterGreen: 'Good — preferred foods only.',
+      filterOrange: '+ Fair — preferred and moderate.',
+      filterRed: '+ Poor — the less frequent ones too, so every food.',
+      filterName: { green: 'Good', orange: '+ Fair', red: '+ Poor' },
       filterTry: 'Switch the filter.',
       colorName: { green: 'Green', orange: 'Orange', red: 'Red' },
       letter: { green: 'G', orange: 'O', red: 'R' },
@@ -1384,7 +1388,9 @@
     const en = el('button', { type: 'button', class: 'choice', lang: 'en', text: 'English' });
     bg.addEventListener('click', () => chooseLang('bg'));
     en.addEventListener('click', () => chooseLang('en'));
-    container.append(bg, en, para(pack.langHint, 'fine'));
+    const skipAll = el('button', { type: 'button', class: 'skip-all', text: pack.skipAll });
+    skipAll.addEventListener('click', skipIntro);
+    container.append(bg, en, skipAll, para(pack.langHint, 'fine'));
   }
 
   function chooseLang(code) {
@@ -1847,6 +1853,10 @@
     const pack = L();
     const open = el('button', { type: 'button', class: 'primary', text: pack.openCalc });
     open.addEventListener('click', () => {
+      if (memory.wizard) {
+        go(4);
+        return;
+      }
       memory.stack.push('plan');
       memory.panel = 'calc';
       paintSheet(true);
@@ -1886,7 +1896,7 @@
         role: 'radio',
         'data-swatch': color,
         'aria-checked': memory.swatch === color ? 'true' : 'false',
-        text: pack.colorName[color],
+        text: pack.filterName[color],
       });
       button.addEventListener('click', () => {
         memory.swatch = color;
@@ -2126,7 +2136,7 @@
     if (navigator.share) {
       const share = el('button', { type: 'button', class: 'soft', text: pack.share });
       share.addEventListener('click', () => {
-        navigator.share({ title: 'ZTable', url: url }).catch(() => {});
+        navigator.share({ title: 'ZTable — Food Blocks', url: url }).catch(() => {});
       });
       actions.append(share);
     }
@@ -2322,6 +2332,7 @@
     const pack = L();
     const step = memory.step;
     skipBtn.textContent = pack.skip;
+    skipBtn.setAttribute('aria-label', pack.skipAll);
     skipBtn.hidden = step === 9;
     stepCount.textContent = step + 1 + ' / 10';
     dots.setAttribute('aria-label', pack.progress);
@@ -2333,12 +2344,8 @@
         'aria-label': pack.stepLabel + ' ' + (i + 1),
       };
       if (i === step) attrs['aria-current'] = 'step';
-      if (i > memory.maxStep || (i === 5 && !hasPlan())) attrs.disabled = true;
       const button = el('button', attrs);
-      button.addEventListener('click', () => {
-        if (i === 5 && !hasPlan()) return;
-        if (i <= memory.maxStep) go(i);
-      });
+      button.addEventListener('click', () => go(i));
       dots.append(button);
     }
     guideBody.replaceChildren();
@@ -2391,8 +2398,7 @@
   }
 
   function primaryText(pack) {
-    if (memory.step === 4) return pack.createPlan;
-    if (memory.step === 5) return pack.savePlan;
+    if (memory.step === 5 && hasPlan()) return pack.savePlan;
     if (memory.step === 7) return pack.almost;
     if (memory.step === 9) return pack.openApp;
     return pack.next;
@@ -2410,12 +2416,12 @@
       const custom = num(memory.customBlocks);
       if (memory.result && memory.result.ok) acceptBlocks(memory.result.blocks);
       else if (custom != null) acceptBlocks(custom);
-      else setCalcError(L().needNumber);
+      else go(5);
       return;
     }
     if (step === 5) {
       commitMealFields();
-      writeStore({ plan: clonePlan(memory.plan) });
+      if (hasPlan()) writeStore({ plan: clonePlan(memory.plan) });
       go(6);
       return;
     }
@@ -2435,7 +2441,6 @@
     let next = step;
     if (next < 0) next = 0;
     if (next > 9) next = 9;
-    if (next === 5 && !hasPlan()) next = 4;
     memory.step = next;
     memory.maxStep = Math.max(memory.maxStep, next);
     memory.wizard = true;

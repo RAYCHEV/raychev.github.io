@@ -230,6 +230,7 @@
       notCounted: raw.notCounted === true,
       status: display(raw.status),
       note: display(raw.note),
+      noteEn: display(raw.noteEn),
       protein: optionalNumber(raw.protein),
       carbs: optionalNumber(raw.carbs != null ? raw.carbs : raw.carbohydrates),
       fat: optionalNumber(raw.fat),

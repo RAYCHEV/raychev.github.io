@@ -157,7 +157,18 @@ document.addEventListener('DOMContentLoaded', function () {
   if (contactForm) {
     var emailField = contactForm.querySelector('#email');
     var messageField = contactForm.querySelector('#message');
+    var subjectField = contactForm.querySelector('#contact-subject');
     var minMessageLength = 10;
+    var params = new URLSearchParams(window.location.search);
+    var presetMessage = params.get('message');
+    var returnToTable = params.get('return') === 'ztable';
+    if (presetMessage) {
+      messageField.value = presetMessage;
+      if (subjectField) {
+        subjectField.value = presetMessage;
+        subjectField.defaultValue = presetMessage;
+      }
+    }
 
     function setFieldError(field, message) {
       var feedback = contactForm.querySelector('[data-error-for="' + field.id + '"]');
@@ -231,6 +242,10 @@ document.addEventListener('DOMContentLoaded', function () {
       }).then(function (response) {
         if (submitButton) submitButton.disabled = false;
         if (response.ok) {
+          if (returnToTable) {
+            window.location.replace('ZTable/');
+            return;
+          }
           contactForm.reset();
           setFieldError(emailField, '');
           setFieldError(messageField, '');

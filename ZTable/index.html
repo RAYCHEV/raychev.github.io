@@ -3,8 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>ZTable — Хранителни блокове</title>
-    <meta name="description" content="Компактен справочник за количествата на хранителни блокове." />
+    <title>ZTable — Food Blocks</title>
+    <meta name="description" content="A compact reference for food-block amounts." />
+    <link rel="canonical" href="https://thexcoder.com/ZTable/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="theXcoder.com" />
+    <meta property="og:url" content="https://thexcoder.com/ZTable/" />
+    <meta property="og:title" content="ZTable — Food Blocks" />
+    <meta property="og:description" content="A compact reference for food-block amounts." />
+    <meta property="og:image" content="https://thexcoder.com/ZTable/icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ZTable — Food Blocks" />
+    <meta name="twitter:description" content="A compact reference for food-block amounts." />
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" id="theme-color" content="#f4f2ec" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -42,6 +53,12 @@
           <button type="button" class="plan-chip" id="open-plan" aria-haspopup="dialog">Моят план</button>
           <span class="spacer" aria-hidden="true"></span>
           <p class="offline" id="offline" hidden data-i18n="offline">Офлайн</p>
+          <div class="brand-tools">
+          <button type="button" class="icon-btn" id="open-lists" aria-haspopup="menu" aria-expanded="false" aria-controls="list-menu" data-i18n-label="lists.menu" aria-label="Списъци">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
           <button type="button" class="icon-btn" id="open-share" aria-haspopup="dialog" data-i18n-label="share" aria-label="Споделяне">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15.5V4.5M8.5 8 12 4.5 15.5 8" />
@@ -55,6 +72,12 @@
               <circle cx="12" cy="8.2" r="0.9" fill="currentColor" />
             </svg>
           </button>
+          <a class="icon-btn" id="open-contact" href="../contact.html?message=%D0%9E%D1%82%D0%BD%D0%BE%D1%81%D0%BD%D0%BE%20ZTable&amp;return=ztable" data-i18n-label="contact" aria-label="Контакт">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="12" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m5 8 7 5 7-5" />
+            </svg>
+          </a>
           <button type="button" class="icon-btn" id="open-settings" aria-haspopup="dialog" data-i18n-label="settings" aria-label="Настройки">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4" />
@@ -63,8 +86,26 @@
               <circle cx="14" cy="17" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8" />
             </svg>
           </button>
+          </div>
         </div>
         <form class="search" id="search-form" role="search">
+          <div class="search-meta" id="search-meta">
+            <button type="button" class="list-chip" id="active-list" hidden aria-pressed="false"></button>
+            <button type="button" class="list-hint" id="add-to-list" data-i18n="lists.addHere">←добави</button>
+            <button type="button" class="list-hint" id="show-lists" aria-haspopup="menu" aria-expanded="false" aria-controls="list-menu">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 7h10M9 12h10M9 17h10" />
+                <circle cx="5.2" cy="7" r="1.1" fill="currentColor" />
+                <circle cx="5.2" cy="12" r="1.1" fill="currentColor" />
+                <circle cx="5.2" cy="17" r="1.1" fill="currentColor" />
+              </svg>
+              <span data-i18n="lists.listsButton">списъци</span>
+            </button>
+            <div class="list-menu" id="list-menu" role="menu" hidden>
+              <div id="list-items"></div>
+              <button type="button" class="list-add" id="add-list" data-i18n="lists.new">Добави нов списък</button>
+            </div>
+          </div>
           <label class="sr" for="search" data-i18n="searchLabel">Търсене</label>
           <input
             id="search"
@@ -79,10 +120,10 @@
           />
           <button type="button" class="icon-btn clear" id="clear-search" hidden data-i18n-label="clear" aria-label="Изчисти търсенето">×</button>
         </form>
-        <div class="filters" role="radiogroup" data-i18n-label="filters" aria-label="Цветова категория">
-          <button type="button" role="radio" data-color="green" aria-checked="false" data-i18n="filter.green" data-i18n-label="status.green">Зелени</button>
-          <button type="button" role="radio" data-color="orange" aria-checked="false" data-i18n="filter.orange" data-i18n-label="status.orange">+ Оранжеви</button>
-          <button type="button" role="radio" data-color="red" aria-checked="true" data-i18n="filter.red" data-i18n-label="status.red">Всички</button>
+        <div class="filters" role="radiogroup" data-i18n-label="filters" aria-label="Кои продукти да се виждат">
+          <button type="button" role="radio" data-color="green" aria-checked="false" data-i18n="filter.green" data-i18n-label="status.green">Добри</button>
+          <button type="button" role="radio" data-color="orange" aria-checked="false" data-i18n="filter.orange" data-i18n-label="status.orange">+ Средни</button>
+          <button type="button" role="radio" data-color="red" aria-checked="true" data-i18n="filter.red" data-i18n-label="status.red">+ Лоши</button>
         </div>
         <div class="status-row">
           <p class="status" id="status" aria-live="polite"></p>
@@ -180,6 +221,20 @@
         </fieldset>
         <p class="about" data-i18n="about">Цветовете ориентират в рамките на хранителната система. Не са универсална оценка на продуктите.</p>
       </div>
+    </dialog>
+
+    <dialog id="list-name" aria-labelledby="list-name-title">
+      <form id="list-form">
+        <div class="dialog-head">
+          <h2 id="list-name-title" data-i18n="lists.nameTitle">Име на списъка</h2>
+          <button type="button" class="icon-btn" id="close-list-name" data-i18n-label="close" aria-label="Затвори">×</button>
+        </div>
+        <div class="dialog-body">
+          <label class="field-label" for="list-name-input" data-i18n="lists.nameLabel">Име</label>
+          <input id="list-name-input" type="text" maxlength="40" required autocomplete="off" enterkeyhint="done" />
+          <button type="submit" class="primary" data-i18n="lists.save">Запази</button>
+        </div>
+      </form>
     </dialog>
 
     <dialog id="detail" aria-labelledby="detail-title">
