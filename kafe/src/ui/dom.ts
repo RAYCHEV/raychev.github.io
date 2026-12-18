@@ -1,0 +1,117 @@
+export function clear(node: HTMLElement): void {
+  node.replaceChildren();
+}
+
+export function button(label: string, className = 'ghost'): HTMLButtonElement {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = className;
+  el.textContent = label;
+  return el;
+}
+
+export function shareButton(label: string, className = 'ghost'): HTMLButtonElement {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = `${className} share-btn`.trim();
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '18');
+  svg.setAttribute('height', '18');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('fill', 'currentColor');
+  path.setAttribute(
+    'd',
+    'M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.1c.1-.3.1-.5.1-.8s0-.5-.1-.8L16 7.1c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .3 0 .5.1.8L8 9.8C7.5 9.3 6.8 9 6 9 4.3 9 3 10.3 3 12s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.1c-.1.2-.1.5-.1.7 0 1.7 1.3 3 3 3s3-1.3 3-3-1.3-3-3-3z',
+  );
+  svg.append(path);
+  const text = document.createElement('span');
+  text.textContent = label;
+  el.append(svg, text);
+  return el;
+}
+
+let infoCount = 0;
+
+export function infoToggle(label: string, paragraphs: string[]): { button: HTMLButtonElement; panel: HTMLElement } {
+  infoCount += 1;
+  const panelId = `info-${infoCount}`;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'info-btn';
+  btn.textContent = 'i';
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', panelId);
+  const panel = document.createElement('div');
+  panel.className = 'info-panel';
+  panel.id = panelId;
+  panel.hidden = true;
+  paragraphs.forEach((text) => {
+    const line = document.createElement('p');
+    line.textContent = text;
+    panel.append(line);
+  });
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  });
+  return { button: btn, panel };
+}
+
+export function openModal(title: string, content: HTMLElement, closeLabel: string): { close: () => void; root: HTMLElement } {
+  const backdrop = document.createElement('div');
+  backdrop.className = 'modal-backdrop';
+  const dialog = document.createElement('div');
+  dialog.className = 'modal';
+  dialog.setAttribute('role', 'dialog');
+  dialog.setAttribute('aria-modal', 'true');
+  dialog.setAttribute('aria-label', title);
+  const heading = document.createElement('h2');
+  heading.textContent = title;
+  const closeBtn = button(closeLabel, 'ghost');
+  dialog.append(heading, content, closeBtn);
+  backdrop.append(dialog);
+  document.body.append(backdrop);
+  const previously = document.activeElement as HTMLElement | null;
+  closeBtn.focus();
+
+  const close = () => {
+    backdrop.remove();
+    previously?.focus();
+  };
+  closeBtn.addEventListener('click', close);
+  backdrop.addEventListener('click', (event) => {
+    if (event.target === backdrop) close();
+  });
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    }
+  });
+  return { close, root: dialog };
+}
+
+export function confirmDialog(title: string, body: string, confirmLabel: string, cancelLabel: string, danger = false): Promise<boolean> {
+  return new Promise((resolve) => {
+    const content = document.createElement('div');
+    const text = document.createElement('p');
+    text.textContent = body;
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+    const cancel = button(cancelLabel, 'ghost');
+    const confirm = button(confirmLabel, danger ? 'danger' : 'btn');
+    actions.append(cancel, confirm);
+    content.append(text, actions);
+    const modal = openModal(title, content, cancelLabel);
+    const finish = (value: boolean) => {
+      modal.close();
+      resolve(value);
+    };
+    cancel.addEventListener('click', () => finish(false));
+    confirm.addEventListener('click', () => finish(true));
+  });
+}
