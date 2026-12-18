@@ -39,7 +39,7 @@ export function infoToggle(label: string, paragraphs: string[]): { button: HTMLB
   const panelId = `info-${infoCount}`;
   const btn = document.createElement('button');
   btn.type = 'button';
-  btn.className = 'info-btn';
+  btn.className = `info-btn bauble-${['red', 'gold', 'green'][(infoCount - 1) % 3]}`;
   btn.textContent = 'i';
   btn.setAttribute('aria-label', label);
   btn.setAttribute('aria-expanded', 'false');

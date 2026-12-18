@@ -22,14 +22,16 @@
     <script>
       try {
         var saved = JSON.parse(localStorage.getItem('kafe:settings:v1') || 'null');
-        var theme = saved && saved.theme ? saved.theme : 'system';
-        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var mode = theme === 'dark' || (theme !== 'light' && dark) ? 'dark' : 'light';
+        var known = { christmas: 1, light: 1, dark: 1, system: 1 };
+        var theme = saved && known[saved.theme] ? saved.theme : 'christmas';
+        if (saved && saved.skin !== 'christmas-2025' && (!saved.theme || saved.theme === 'system')) theme = 'christmas';
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var dark = theme === 'dark' || (theme === 'system' && prefersDark);
         document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.setAttribute('data-mode', mode);
+        document.documentElement.setAttribute('data-mode', dark ? 'dark' : 'light');
         if (saved && saved.language === 'bg') document.documentElement.lang = 'bg-BG';
         var themeMeta = document.getElementById('theme-color');
-        if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#14110e' : '#f4efe6');
+        if (themeMeta) themeMeta.setAttribute('content', theme === 'christmas' ? '#1c4d38' : dark ? '#14110e' : '#f4efe6');
         var skip = saved && saved.language === 'bg' ? 'Към съдържанието' : 'Skip to content';
         document.addEventListener('DOMContentLoaded', function () {
           var link = document.querySelector('.skip');
@@ -37,8 +39,8 @@
         });
       } catch (error) {}
     </script>
-    <script type="module" crossorigin src="/kafe/assets/index-BWgjBIws.js"></script>
-    <link rel="stylesheet" crossorigin href="/kafe/assets/index-CAjRjwE2.css">
+    <script type="module" crossorigin src="/kafe/assets/index-BrFw_KV_.js"></script>
+    <link rel="stylesheet" crossorigin href="/kafe/assets/index-BXblDQe-.css">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

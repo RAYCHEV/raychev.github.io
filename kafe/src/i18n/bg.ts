@@ -295,6 +295,7 @@ export const bg: Record<MessageKey, string> = {
   'equip.saved': 'Оборудването е запазено',
   'settings.language': 'Език',
   'settings.theme': 'Тема',
+  'settings.theme.christmas': 'Коледна',
   'settings.theme.light': 'Светла',
   'settings.theme.dark': 'Тъмна',
   'settings.theme.system': 'Системна',

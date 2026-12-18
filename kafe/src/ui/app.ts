@@ -25,7 +25,7 @@ import { decodeShare, encodeShare, payloadFromRecipe, recipeShareUrl } from '../
 import type { DraftState, EquipmentProfile, Recipe, TastingRecord } from '../recipes/types';
 import { deleteKafeDatabase, IndexedDbStore, type KafeStore } from '../storage/db';
 import { defaultDraft, loadDraft, saveDraft } from '../storage/draft';
-import { clearKafeStorage, defaultSettings, loadSettings, saveSettings, type Settings } from '../storage/settings';
+import { appearance, clearKafeStorage, defaultSettings, loadSettings, saveSettings, type Settings } from '../storage/settings';
 import { ClickFeedback } from './audio';
 import { button, clear, confirmDialog, infoToggle, openModal, shareButton } from './dom';
 import { formatDate, formatFlow, formatNumber, formatRatio } from './format';
@@ -113,16 +113,48 @@ export class KafeApp {
   }
 
   private applyChrome(): void {
-    const dark =
-      this.settings.theme === 'dark' ||
-      (this.settings.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const look = appearance(this.settings.theme, window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.dataset.theme = this.settings.theme;
-    document.documentElement.dataset.mode = dark ? 'dark' : 'light';
+    document.documentElement.dataset.mode = look.mode;
     document.documentElement.lang = localeTag(this.settings.language);
     const themeMeta = document.getElementById('theme-color');
-    if (themeMeta) themeMeta.setAttribute('content', dark ? '#14110e' : '#f4efe6');
+    if (themeMeta) themeMeta.setAttribute('content', look.color);
     const skip = document.querySelector('.skip');
     if (skip) skip.textContent = this.t('skip');
+    this.syncSnow();
+  }
+
+  private syncSnow(): void {
+    const current = document.querySelector('.snow');
+    const ground = document.querySelector('.snow-ground');
+    if (this.settings.theme !== 'christmas') {
+      current?.remove();
+      ground?.remove();
+      return;
+    }
+    if (current && ground) return;
+    current?.remove();
+    ground?.remove();
+    const snow = document.createElement('div');
+    snow.className = 'snow';
+    snow.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 36; i += 1) {
+      const flake = document.createElement('span');
+      const crystal = i % 3 === 0;
+      flake.className = crystal ? 'flake crystal' : 'flake';
+      if (crystal) flake.textContent = i % 2 === 0 ? '❄' : '❅';
+      flake.style.setProperty('--x', `${(i * 37) % 100}%`);
+      flake.style.setProperty('--d', `${10 + (i % 8) * 1.6}s`);
+      flake.style.setProperty('--delay', `${-i * 0.85}s`);
+      flake.style.setProperty('--size', `${crystal ? 12 + (i % 5) * 3 : 3 + (i % 4)}px`);
+      flake.style.setProperty('--drift', `${((i % 7) - 3) * 16}px`);
+      flake.style.setProperty('--opacity', `${crystal ? 0.82 : 0.55 + (i % 4) * 0.1}`);
+      snow.append(flake);
+    }
+    const bank = document.createElement('div');
+    bank.className = 'snow-ground';
+    bank.setAttribute('aria-hidden', 'true');
+    document.body.append(snow, bank);
   }
 
   private readView(): ViewId {
@@ -1174,7 +1206,7 @@ export class KafeApp {
 
     const language = this.selectField(this.t('settings.language'), ['bg', 'en'], this.settings.language, 'lang');
     language.input.addEventListener('change', () => this.setLanguage(language.input.value as Settings['language']));
-    const theme = this.selectField(this.t('settings.theme'), ['light', 'dark', 'system'], this.settings.theme, 'settings.theme');
+    const theme = this.selectField(this.t('settings.theme'), ['christmas', 'light', 'dark', 'system'], this.settings.theme, 'settings.theme');
     theme.input.addEventListener('change', () => {
       this.settings.theme = theme.input.value as Settings['theme'];
       saveSettings(this.settings);

@@ -293,6 +293,7 @@ export const en = {
   'equip.saved': 'Equipment saved',
   'settings.language': 'Language',
   'settings.theme': 'Theme',
+  'settings.theme.christmas': 'Christmas',
   'settings.theme.light': 'Light',
   'settings.theme.dark': 'Dark',
   'settings.theme.system': 'System',

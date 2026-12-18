@@ -1,6 +1,6 @@
 /* kafe service worker. Scope is limited to /kafe/. */
-const CACHE = "kafe-f2da5cfd9c98";
-const PRECACHE = ["/kafe/assets/index-BWgjBIws.js","/kafe/assets/index-CAjRjwE2.css","/kafe/assets/noto-sans-cyrillic-400-CHP_ranX.woff2","/kafe/assets/noto-sans-cyrillic-600-KpAl9xZA.woff2","/kafe/assets/noto-sans-latin-400-DBaOTIGl.woff2","/kafe/assets/noto-sans-latin-600-BY4wKf3j.woff2","/kafe/assets/noto-serif-cyrillic-600-BtCiFbSH.woff2","/kafe/assets/noto-serif-latin-600-CLey4LyT.woff2","/kafe/favicon.svg","/kafe/icons/apple-touch-icon.png","/kafe/icons/favicon-32.png","/kafe/icons/icon-192.png","/kafe/icons/icon-512.png","/kafe/icons/maskable-512.png","/kafe/index.html","/kafe/manifest.webmanifest"];
+const CACHE = "kafe-fc80d1a08875";
+const PRECACHE = ["/kafe/assets/index-BXblDQe-.css","/kafe/assets/index-BrFw_KV_.js","/kafe/assets/noto-sans-cyrillic-400-CHP_ranX.woff2","/kafe/assets/noto-sans-cyrillic-600-KpAl9xZA.woff2","/kafe/assets/noto-sans-latin-400-DBaOTIGl.woff2","/kafe/assets/noto-sans-latin-600-BY4wKf3j.woff2","/kafe/assets/noto-serif-cyrillic-600-BtCiFbSH.woff2","/kafe/assets/noto-serif-latin-600-CLey4LyT.woff2","/kafe/favicon.svg","/kafe/icons/apple-touch-icon.png","/kafe/icons/favicon-32.png","/kafe/icons/icon-192.png","/kafe/icons/icon-512.png","/kafe/icons/maskable-512.png","/kafe/index.html","/kafe/manifest.webmanifest"];
 const FALLBACK = '/kafe/index.html';
 
 function owns(url) {

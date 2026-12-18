@@ -5,7 +5,7 @@ import type { EquipmentProfile, Recipe } from './types';
 
 export interface BackupSettings {
   language?: 'bg' | 'en';
-  theme?: 'light' | 'dark' | 'system';
+  theme?: 'christmas' | 'light' | 'dark' | 'system';
   sound?: boolean;
   vibration?: boolean;
   mode?: 'basic' | 'advanced';
@@ -85,7 +85,7 @@ export function parseBackup(value: unknown): { ok: true; preview: ImportPreview 
     const source = raw.settings as Record<string, unknown>;
     settings = {};
     if (source.language === 'bg' || source.language === 'en') settings.language = source.language;
-    if (source.theme === 'light' || source.theme === 'dark' || source.theme === 'system') settings.theme = source.theme;
+    if (source.theme === 'christmas' || source.theme === 'light' || source.theme === 'dark' || source.theme === 'system') settings.theme = source.theme;
     if (typeof source.sound === 'boolean') settings.sound = source.sound;
     if (typeof source.vibration === 'boolean') settings.vibration = source.vibration;
     if (source.mode === 'basic' || source.mode === 'advanced') settings.mode = source.mode;
