@@ -11,13 +11,13 @@ npm test
 npm run build
 ```
 
-The production files are in `kafe/dist/`.
+The production files are in `kafe/dist/`. The same build also copies the pages GitHub Pages serves into `kafe/` itself: `index.html`, `assets/`, `sw.js`, `manifest.webmanifest`, `favicon.svg` and `icons/`.
+
+`kafe/index.html` in the repository is that generated page. The development entry is `kafe/index.template.html`. Do not edit the generated `index.html` by hand.
 
 ## What to upload
 
-Upload the **contents** of `kafe/dist/` so they are served at:
-
-`https://thexcoder.com/kafe/`
+Commit the generated files under `kafe/` and push `main`. GitHub Pages serves the repository root, so `https://thexcoder.com/kafe/` must be the built `kafe/index.html`, not the Vite source page. A push of only the TypeScript source leaves the browser with an unstyled “Skip to content” link and an empty app.
 
 Required paths include:
 
@@ -41,9 +41,7 @@ The service worker is registered with scope `/kafe/`. It must be served from `/k
 
 ## This repository
 
-The surrounding site is published as static files. The Vite source entry in `kafe/index.html` is for development. The files that belong on the live `/kafe/` path are the contents of `kafe/dist/`.
-
-`kafe/dist/` is ignored by the repository `dist` rule, so a normal push of the source tree does not publish the production build by itself. After approval, copy the build output to the live `/kafe/` location.
+The surrounding site is published as static files from the repository root. `npm run build` writes the live `/kafe/` files into the `kafe/` directory so a push of `main` publishes them. `kafe/dist/` remains a local build folder and is ignored by git.
 
 ## Checks after an approved deploy
 

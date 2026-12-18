@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>kafe — espresso simulator</title>
+    <meta
+      name="description"
+      content="An educational espresso brewing simulator. Relative estimates only — not a measured extraction yield."
+    />
+    <meta name="theme-color" id="theme-color" content="#f4efe6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="kafe" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="https://thexcoder.com/kafe/" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="%BASE_URL%icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('kafe:settings:v1') || 'null');
+        var theme = saved && saved.theme ? saved.theme : 'system';
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = theme === 'dark' || (theme !== 'light' && dark) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-mode', mode);
+        if (saved && saved.language === 'bg') document.documentElement.lang = 'bg-BG';
+        var themeMeta = document.getElementById('theme-color');
+        if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#14110e' : '#f4efe6');
+        var skip = saved && saved.language === 'bg' ? 'Към съдържанието' : 'Skip to content';
+        document.addEventListener('DOMContentLoaded', function () {
+          var link = document.querySelector('.skip');
+          if (link) link.textContent = skip;
+        });
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
