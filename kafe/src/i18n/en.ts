@@ -17,7 +17,6 @@ export const en = {
   'lang.bg': 'BG',
   'lang.en': 'EN',
   'install.action': 'Install',
-  'install.installed': 'Installed',
   'install.title': 'Install kafe',
   'install.lead': 'kafe can be installed as an app. Choose the instructions for this device.',
   'install.ios.title': 'iPhone and iPad',

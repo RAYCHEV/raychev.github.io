@@ -57,6 +57,7 @@ const AXES: Array<keyof SimulationResult['flavour']> = [
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
 export class KafeApp {
@@ -71,6 +72,7 @@ export class KafeApp {
   private previousPosition: number | null = null;
   private ghostTimer = 0;
   private installEvent: BeforeInstallPromptEvent | null = null;
+  private installedNow = false;
   private updateReady = false;
   private search = '';
   private sort: 'updated' | 'name' | 'rating' | 'favourites' = 'updated';
@@ -180,6 +182,11 @@ export class KafeApp {
       this.installEvent = event as BeforeInstallPromptEvent;
       this.renderShell();
     });
+    window.addEventListener('appinstalled', () => {
+      this.installEvent = null;
+      this.installedNow = true;
+      this.renderShell();
+    });
   }
 
   private renderShell(): void {
@@ -210,11 +217,14 @@ export class KafeApp {
       btn.addEventListener('click', () => this.setLanguage(language));
       lang.append(btn);
     });
-    const install = button(this.isStandalone() ? this.t('install.installed') : this.t('install.action'), 'install-btn');
-    install.addEventListener('click', () => void this.onInstall());
     const tools = document.createElement('div');
     tools.className = 'header-tools';
-    tools.append(offline, lang, install);
+    tools.append(offline, lang);
+    if (!this.isStandalone()) {
+      const install = button(this.t('install.action'), 'install-btn');
+      install.addEventListener('click', () => void this.onInstall());
+      tools.append(install);
+    }
     header.append(brand, tools);
 
     const nav = document.createElement('nav');
@@ -1607,7 +1617,7 @@ export class KafeApp {
   }
 
   private isStandalone(): boolean {
-    return window.matchMedia('(display-mode: standalone)').matches || Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+    return this.installedNow || window.matchMedia('(display-mode: standalone)').matches || Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
   }
 
   private async onInstall(): Promise<void> {
@@ -1616,8 +1626,14 @@ export class KafeApp {
       return;
     }
     if (this.installEvent) {
-      await this.installEvent.prompt();
+      const event = this.installEvent;
       this.installEvent = null;
+      await event.prompt();
+      const choice = await event.userChoice;
+      if (choice.outcome === 'accepted') {
+        this.installedNow = true;
+        this.renderShell();
+      }
       return;
     }
     this.openInstallHelp();

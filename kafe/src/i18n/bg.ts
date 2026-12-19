@@ -19,7 +19,6 @@ export const bg: Record<MessageKey, string> = {
   'lang.bg': 'BG',
   'lang.en': 'EN',
   'install.action': 'Инсталирай',
-  'install.installed': 'Инсталирано',
   'install.title': 'Инсталиране на kafe',
   'install.lead': 'kafe може да се инсталира като приложение. Изберете указанията за това устройство.',
   'install.ios.title': 'iPhone и iPad',
