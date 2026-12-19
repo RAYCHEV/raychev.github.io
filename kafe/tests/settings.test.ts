@@ -27,6 +27,7 @@ describe('settings', () => {
 
   it('opens on the Christmas skin until a choice is saved', () => {
     expect(loadSettings().theme).toBe('christmas');
+    expect(loadSettings().language).toBe('en');
     localStorage.setItem(STORAGE.settings, JSON.stringify({ theme: 'system', language: 'bg' }));
     expect(loadSettings().theme).toBe('christmas');
     expect(loadSettings().language).toBe('bg');
