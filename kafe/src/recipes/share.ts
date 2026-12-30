@@ -1,7 +1,9 @@
 import { BASE_PATH, SHARE_VERSION } from '../config';
-import { defaultParams } from '../engine/defaults';
+import { hydrateParams } from '../engine/hydrate';
 import { validateParams } from '../engine/validate';
 import type { EspressoParams } from '../engine/types';
+import { isKnownGrinder } from '../grinders/registry';
+import type { BurrId } from '../grinders/types';
 import type { Recipe } from './types';
 
 export interface SharePayload {
@@ -10,7 +12,7 @@ export interface SharePayload {
   n: string;
   c: string;
   r: EspressoParams['roast'];
-  g: EspressoParams['grinderId'];
+  g: string;
   k: number;
   z: number;
   d: number;
@@ -27,6 +29,13 @@ export interface SharePayload {
   w: EspressoParams['water'];
   mn?: string;
   notes?: string;
+  rpm?: number;
+  burr?: string;
+  cb?: string;
+  rev?: string;
+  ref?: number;
+  model?: string;
+  adj?: string;
 }
 
 export interface SharedRecipe {
@@ -35,6 +44,8 @@ export interface SharedRecipe {
   notes: string;
   machineName: string | null;
   params: EspressoParams;
+  grinderUnavailable: boolean;
+  storedGrinderId: string;
 }
 
 function toBase64Url(text: string): string {
@@ -79,6 +90,11 @@ export function payloadFromRecipe(recipe: Pick<Recipe, 'name' | 'coffeeName' | '
   };
   if (recipe.machineName) payload.mn = recipe.machineName.slice(0, 80);
   if (includeNotes && recipe.notes.trim()) payload.notes = recipe.notes.trim().slice(0, 600);
+  if (recipe.params.rpm != null) payload.rpm = recipe.params.rpm;
+  if (recipe.params.burrId) payload.burr = recipe.params.burrId;
+  if (recipe.params.customBurr) payload.cb = recipe.params.customBurr.slice(0, 80);
+  if (recipe.params.hardwareRevision) payload.rev = recipe.params.hardwareRevision.slice(0, 40);
+  if (recipe.params.referenceDial != null) payload.ref = recipe.params.referenceDial;
   return payload;
 }
 
@@ -98,9 +114,46 @@ export function decodeShare(raw: string): { ok: true; value: SharedRecipe } | { 
   const value = parsed as Record<string, unknown>;
   if (value.v !== SHARE_VERSION) return { ok: false, error: 'unsupported share version' };
   if (value.m !== 'espresso') return { ok: false, error: 'unsupported brewing method' };
-  const params = {
-    ...defaultParams(),
-    grinderId: value.g,
+  const grinderId = typeof value.g === 'string' ? value.g : '';
+  const name = typeof value.n === 'string' ? value.n.trim().slice(0, 80) : '';
+  const coffeeName = typeof value.c === 'string' ? value.c.trim().slice(0, 80) : '';
+  const notes = typeof value.notes === 'string' ? value.notes.trim().slice(0, 600) : '';
+  const machineName = typeof value.mn === 'string' && value.mn.trim() ? value.mn.trim().slice(0, 80) : null;
+  if (!isKnownGrinder(grinderId)) {
+    if (typeof value.d !== 'number' || typeof value.y !== 'number' || typeof value.k !== 'number') {
+      return { ok: false, error: 'share payload is incomplete' };
+    }
+    return {
+      ok: true,
+      value: {
+        name,
+        coffeeName,
+        notes,
+        machineName,
+        params: hydrateParams({
+          dose: value.d,
+          yield: value.y,
+          grindClicks: value.k,
+          zeroClicks: value.z,
+          temperature: value.t,
+          time: value.s,
+          roast: value.r,
+          pressure: value.p,
+          preinfusion: value.i,
+          basketCapacity: value.b,
+          basketType: value.bt,
+          puckPrep: value.pk,
+          coffeeAgeDays: value.a,
+          variety: value.va,
+          water: value.w,
+        }),
+        grinderUnavailable: true,
+        storedGrinderId: grinderId || 'unknown',
+      },
+    };
+  }
+  const params = hydrateParams({
+    grinderId,
     dose: value.d,
     yield: value.y,
     grindClicks: value.k,
@@ -116,13 +169,14 @@ export function decodeShare(raw: string): { ok: true; value: SharedRecipe } | { 
     coffeeAgeDays: value.a,
     variety: value.va,
     water: value.w,
-  };
+    rpm: value.rpm,
+    burrId: value.burr as BurrId | undefined,
+    customBurr: value.cb,
+    hardwareRevision: value.rev,
+    referenceDial: value.ref,
+  });
   const checked = validateParams(params);
   if (!checked.ok) return { ok: false, error: checked.issues.join('; ') };
-  const name = typeof value.n === 'string' ? value.n.trim().slice(0, 80) : '';
-  const coffeeName = typeof value.c === 'string' ? value.c.trim().slice(0, 80) : '';
-  const notes = typeof value.notes === 'string' ? value.notes.trim().slice(0, 600) : '';
-  const machineName = typeof value.mn === 'string' && value.mn.trim() ? value.mn.trim().slice(0, 80) : null;
   return {
     ok: true,
     value: {
@@ -131,6 +185,8 @@ export function decodeShare(raw: string): { ok: true; value: SharedRecipe } | { 
       notes,
       machineName,
       params: checked.params,
+      grinderUnavailable: false,
+      storedGrinderId: checked.params.grinderId,
     },
   };
 }

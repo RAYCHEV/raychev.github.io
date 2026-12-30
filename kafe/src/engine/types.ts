@@ -1,3 +1,5 @@
+import type { BurrId, GrinderId } from '../grinders/types';
+
 export type Roast = 'light' | 'medium-light' | 'medium' | 'medium-dark' | 'dark';
 export type BasketType = 'single' | 'double' | 'triple' | 'precision';
 export type PuckPrep = 'poor' | 'average' | 'good' | 'excellent';
@@ -8,11 +10,16 @@ export type StrengthId = 'weak' | 'moderate' | 'strong' | 'very-strong';
 export type ChannelId = 'low' | 'moderate' | 'high' | 'severe';
 
 export interface EspressoParams {
-  grinderId: 'kingrinder-k6';
+  grinderId: GrinderId;
   dose: number;
   yield: number;
   grindClicks: number;
   zeroClicks: number;
+  rpm: number | null;
+  burrId: BurrId | null;
+  customBurr: string;
+  hardwareRevision: string;
+  referenceDial: number | null;
   temperature: number;
   time: number;
   roast: Roast;

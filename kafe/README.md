@@ -10,7 +10,7 @@ kafe does not measure extraction yield, TDS or real flavour. Those need physical
 
 - Espresso simulator with a five-zone extraction scale and a Golden Spot that depends on roast
 - Vertical mechanical wheel controls with click feedback
-- KINGrinder K6 grind settings in clicks, plus a personal zero-point calibration
+- KINGrinder K6 grind settings in clicks, plus DF64 Gen 2 and DF64V Gen 3 dial settings and personal calibration
 - Basic and advanced brewing parameters
 - Local recipes in IndexedDB, including search, favourites, ratings and tasting notes
 - Recipe cards as PNG images and backend-free share links

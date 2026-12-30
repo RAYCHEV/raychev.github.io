@@ -1,4 +1,5 @@
-import { effectiveClicks } from '../grinders/k6';
+import { relativeFineness } from '../grinders/fineness';
+import { getGrinder } from '../grinders/registry';
 import { ROAST_TARGETS } from './coefficients';
 import { RANGES } from './ranges';
 import { simulate } from './simulate';
@@ -17,6 +18,21 @@ function clampStep(value: number, key: keyof typeof RANGES): number {
   return Number((range.min + steps * range.step).toFixed(range.step < 1 ? 1 : 0));
 }
 
+function clampGrind(params: EspressoParams, value: number): number {
+  const grinder = getGrinder(params.grinderId);
+  const range = grinder?.grind ?? RANGES.grindClicks;
+  const clamped = Math.min(range.max, Math.max(range.min, value));
+  const steps = Math.round((clamped - range.min) / range.step);
+  const decimals = range.step < 1 ? 1 : 0;
+  return Number((range.min + steps * range.step).toFixed(decimals));
+}
+
+function grindMove(params: EspressoParams, clicks: number): number {
+  const grinder = getGrinder(params.grinderId);
+  if (!grinder || grinder.adjustment === 'stepped') return clicks;
+  return clicks;
+}
+
 function better(beforeIndex: number, beforeCenter: number, beforeChannel: number, after: ReturnType<typeof simulate>): boolean {
   const beforeDist = Math.abs(beforeIndex - beforeCenter);
   const afterDist = Math.abs(after.index - after.goldenCenter);
@@ -33,7 +49,7 @@ export function suggest(params: EspressoParams): Suggestion | null {
   if (inGolden && current.channeling.value < 40) return null;
 
   const target = ROAST_TARGETS[params.roast];
-  const deltaFine = target.grind - effectiveClicks(params.grindClicks, params.zeroClicks);
+  const deltaFine = target.grind - relativeFineness(params);
   const candidates: Candidate[] = [];
 
   if (current.channeling.value >= 35 && (params.puckPrep === 'poor' || params.puckPrep === 'average')) {
@@ -45,9 +61,9 @@ export function suggest(params: EspressoParams): Suggestion | null {
     });
   }
   if (current.channeling.value >= 35 && deltaFine > 8) {
-    const to = clampStep(params.grindClicks + 2, 'grindClicks');
+    const to = clampGrind(params, params.grindClicks + grindMove(params, 2));
     candidates.push({
-      reasonKey: 'suggest.grind.coarser',
+      reasonKey: getGrinder(params.grinderId)?.grindUnit === 'dial' ? 'suggest.grind.coarser.dial' : 'suggest.grind.coarser',
       patch: { grindClicks: to },
       vars: { from: params.grindClicks, to },
     });
@@ -55,8 +71,12 @@ export function suggest(params: EspressoParams): Suggestion | null {
 
   if (current.zone === 'under' || current.zone === 'severe-under') {
     if (deltaFine < 0) {
-      const to = clampStep(params.grindClicks - 2, 'grindClicks');
-      candidates.push({ reasonKey: 'suggest.grind.finer', patch: { grindClicks: to }, vars: { from: params.grindClicks, to } });
+      const to = clampGrind(params, params.grindClicks - grindMove(params, 2));
+      candidates.push({
+        reasonKey: getGrinder(params.grinderId)?.grindUnit === 'dial' ? 'suggest.grind.finer.dial' : 'suggest.grind.finer',
+        patch: { grindClicks: to },
+        vars: { from: params.grindClicks, to },
+      });
     }
     if (params.temperature < target.temp) {
       const to = clampStep(params.temperature + 1, 'temperature');
@@ -70,14 +90,22 @@ export function suggest(params: EspressoParams): Suggestion | null {
       const to = clampStep(params.time + 2, 'time');
       candidates.push({ reasonKey: 'suggest.time.up', patch: { time: to }, vars: { from: params.time, to } });
     }
-    const finer = clampStep(params.grindClicks - 1, 'grindClicks');
-    candidates.push({ reasonKey: 'suggest.grind.finer', patch: { grindClicks: finer }, vars: { from: params.grindClicks, to: finer } });
+    const finer = clampGrind(params, params.grindClicks - grindMove(params, 1));
+    candidates.push({
+      reasonKey: getGrinder(params.grinderId)?.grindUnit === 'dial' ? 'suggest.grind.finer.dial' : 'suggest.grind.finer',
+      patch: { grindClicks: finer },
+      vars: { from: params.grindClicks, to: finer },
+    });
   }
 
   if (current.zone === 'over' || current.zone === 'severe-over') {
     if (deltaFine > 0) {
-      const to = clampStep(params.grindClicks + 2, 'grindClicks');
-      candidates.push({ reasonKey: 'suggest.grind.coarser', patch: { grindClicks: to }, vars: { from: params.grindClicks, to } });
+      const to = clampGrind(params, params.grindClicks + grindMove(params, 2));
+      candidates.push({
+        reasonKey: getGrinder(params.grinderId)?.grindUnit === 'dial' ? 'suggest.grind.coarser.dial' : 'suggest.grind.coarser',
+        patch: { grindClicks: to },
+        vars: { from: params.grindClicks, to },
+      });
     }
     if (params.temperature > target.temp) {
       const to = clampStep(params.temperature - 1, 'temperature');
@@ -95,8 +123,12 @@ export function suggest(params: EspressoParams): Suggestion | null {
       const to = clampStep(params.pressure - 0.5, 'pressure');
       candidates.push({ reasonKey: 'suggest.pressure.down', patch: { pressure: to }, vars: { from: params.pressure, to } });
     }
-    const coarser = clampStep(params.grindClicks + 1, 'grindClicks');
-    candidates.push({ reasonKey: 'suggest.grind.coarser', patch: { grindClicks: coarser }, vars: { from: params.grindClicks, to: coarser } });
+    const coarser = clampGrind(params, params.grindClicks + grindMove(params, 1));
+    candidates.push({
+      reasonKey: getGrinder(params.grinderId)?.grindUnit === 'dial' ? 'suggest.grind.coarser.dial' : 'suggest.grind.coarser',
+      patch: { grindClicks: coarser },
+      vars: { from: params.grindClicks, to: coarser },
+    });
   }
 
   for (const candidate of candidates) {

@@ -9,7 +9,7 @@ describe('KINGrinder K6 profile', () => {
     expect(KINGRINDER_K6.clicksPerRotation).toBe(60);
     expect(KINGRINDER_K6.micronsPerClick).toBe(16);
     expect(KINGRINDER_K6.step).toBe(1);
-    expect(GRINDERS).toHaveLength(1);
+    expect(GRINDERS).toHaveLength(3);
     expect(getGrinder('kingrinder-k6')?.name).toBe('KINGrinder K6');
     expect(getGrinder('other')).toBeUndefined();
   });

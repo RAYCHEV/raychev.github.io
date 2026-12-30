@@ -12,6 +12,7 @@ export const SHARE_VERSION = 1;
 export const STORAGE = {
   settings: 'kafe:settings:v1',
   draft: 'kafe:draft:v1',
+  grinders: 'kafe:grinders:v1',
   dbName: 'kafe-db',
   dbVersion: 1,
 } as const;

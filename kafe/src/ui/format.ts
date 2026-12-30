@@ -12,6 +12,13 @@ export function formatNumber(value: number, language: Language, digits = 1): str
   }).format(value);
 }
 
+export function formatDial(value: number, language: Language): string {
+  return new Intl.NumberFormat(localeOf(language), {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
 export function formatRatio(dose: number, yieldGrams: number, language: Language): string {
   const ratio = yieldGrams / dose;
   const text = new Intl.NumberFormat(localeOf(language), {

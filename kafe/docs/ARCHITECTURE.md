@@ -7,7 +7,7 @@ kafe is a static client application. The production files are served from `/kafe
 | Area | Location | Responsibility |
 | --- | --- | --- |
 | Simulation engine | `src/engine/` | Validation, relative extraction index, flavour estimates, explanations and suggestions |
-| Grinder profiles | `src/grinders/` | Grinder registry and click calibration |
+| Grinder profiles | `src/grinders/` | Grinder registry, calibration and relative fineness |
 | Brewing methods | `src/methods/` | Method registry. Only espresso is implemented |
 | Recipes | `src/recipes/` | Schema, backup, share links and recipe-card drawing |
 | Localisation | `src/i18n/` | `bg-BG` and `en-GB` dictionaries |

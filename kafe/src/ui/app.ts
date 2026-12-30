@@ -6,7 +6,9 @@ import { simulate } from '../engine/simulate';
 import { validateParams } from '../engine/validate';
 import { suggest } from '../engine/suggest';
 import type { EspressoParams, SimulationResult, Zone } from '../engine/types';
-import { KINGRINDER_K6 } from '../grinders/k6';
+import { GRINDERS, getGrinder, supportsRpm } from '../grinders/registry';
+import { applyGrinderSwitch, rememberGrinder } from '../grinders/switch';
+import type { BurrId, GrinderId } from '../grinders/types';
 import { localeTag, translate, type MessageKey } from '../i18n';
 import { applyWaitingUpdate, registerServiceWorker } from '../pwa/register';
 import {
@@ -25,10 +27,11 @@ import { decodeShare, encodeShare, payloadFromRecipe, recipeShareUrl } from '../
 import type { DraftState, EquipmentProfile, Recipe, TastingRecord } from '../recipes/types';
 import { deleteKafeDatabase, IndexedDbStore, type KafeStore } from '../storage/db';
 import { defaultDraft, loadDraft, saveDraft } from '../storage/draft';
+import { loadGrinderMemory, saveGrinderMemory } from '../storage/grinders';
 import { appearance, clearKafeStorage, defaultSettings, loadSettings, saveSettings, type Settings } from '../storage/settings';
 import { ClickFeedback } from './audio';
 import { button, clear, confirmDialog, infoToggle, openModal, shareButton } from './dom';
-import { formatDate, formatFlow, formatNumber, formatRatio } from './format';
+import { formatDate, formatDial, formatFlow, formatNumber, formatRatio } from './format';
 import { valuesForRange } from './wheel-math';
 import { WheelControl, type WheelItem } from './wheels';
 
@@ -91,7 +94,6 @@ export class KafeApp {
     this.settings = loadSettings();
     const savedDraft = loadDraft();
     if (savedDraft) this.draft = savedDraft;
-    else this.applyDefaultEquipment(false);
     this.applyChrome();
     try {
       this.recipes = await this.store.listRecipes();
@@ -99,6 +101,7 @@ export class KafeApp {
     } catch {
       this.toast(this.t('error.storage'));
     }
+    if (!savedDraft) this.applyDefaultEquipment(false);
     this.view = this.readView();
     this.renderShell();
     void document.fonts?.ready.then(() => this.syncChromeOffsets());
@@ -326,6 +329,9 @@ export class KafeApp {
   private persistDraft(): void {
     try {
       saveDraft(this.draft);
+      const memory = loadGrinderMemory();
+      memory[this.draft.params.grinderId] = rememberGrinder(this.draft.params);
+      saveGrinderMemory(memory);
     } catch {
       this.toast(this.t('error.storage'));
     }
@@ -333,18 +339,10 @@ export class KafeApp {
 
   private applyDefaultEquipment(persist: boolean): void {
     const equipment = this.equipment.find((item) => item.id === this.settings.defaultEquipmentId);
-    if (!equipment) return;
-    this.draft.params = {
-      ...this.draft.params,
-      zeroClicks: equipment.zeroClicks,
-      basketType: equipment.basketType,
-      basketCapacity: equipment.basketCapacity,
-      pressure: equipment.pressure,
-      temperature: equipment.temperature,
-      grinderId: equipment.grinderId,
-    };
-    this.draft.machineName = equipment.machineName;
-    if (persist) this.persistDraft();
+    if (!equipment || !getGrinder(equipment.grinderId)) return;
+    this.applyEquipment(equipment);
+    if (!persist) return;
+    this.persistDraft();
   }
 
   private renderSimulator(): void {
@@ -443,15 +441,19 @@ export class KafeApp {
       });
       modeRow.append(btn);
     });
+    const grinder = getGrinder(this.draft.params.grinderId);
     const grinderInfo = infoToggle(this.t('aria.info'), [
-      `${this.t('sim.grinder')}: ${KINGRINDER_K6.name}. ${this.t('sim.calibrationHelp')}`,
-      this.t('aria.wheelHelp'),
+      `${this.t('sim.grinder')}: ${grinder?.name ?? this.draft.params.grinderId}. ${this.t('sim.equipmentOnly')}`,
+      grinder?.adjustment === 'stepless' ? this.t('sim.dialHelp') : this.t('sim.grindMin'),
+      grinder?.adjustment === 'stepless' ? this.t('sim.soundHelp') : this.t('aria.wheelHelp'),
+      grinder?.motor.kind === 'variable' ? this.t('sim.rpmHelp') : this.t('aria.wheelHelp'),
     ]);
     modeRow.append(grinderInfo.button);
     const wheels = document.createElement('div');
     wheels.className = 'wheels';
     wheels.id = 'wheels';
     wheels.dataset.mode = this.settings.mode;
+    wheels.dataset.rpm = String(supportsRpm(this.draft.params.grinderId));
     const controls = this.collapsible('controls', this.t('sim.controls'), 'panel', [modeRow, grinderInfo.panel, wheels]);
 
     const metricsInfo = infoToggle(this.t('aria.info'), [
@@ -545,6 +547,85 @@ export class KafeApp {
     return section;
   }
 
+  private applyEquipment(item: EquipmentProfile): void {
+    if (!getGrinder(item.grinderId)) {
+      this.toast(this.t('equip.unavailable'));
+      return;
+    }
+    const memory = loadGrinderMemory();
+    memory[this.draft.params.grinderId] = rememberGrinder(this.draft.params);
+    saveGrinderMemory(memory);
+    this.draft.params = {
+      ...applyGrinderSwitch(this.draft.params, item.grinderId, memory[item.grinderId as GrinderId]),
+      zeroClicks: item.zeroClicks,
+      basketType: item.basketType,
+      basketCapacity: item.basketCapacity,
+      pressure: item.pressure,
+      temperature: item.temperature,
+      rpm: item.rpm,
+      burrId: item.burrId,
+      customBurr: item.customBurr,
+      hardwareRevision: item.hardwareRevision,
+      referenceDial: item.referenceDial,
+    };
+    this.draft.machineName = item.machineName;
+    this.persistDraft();
+  }
+
+  private profileWheel(
+    host: HTMLElement,
+    id: 'grindClicks' | 'zeroClicks' | 'rpm',
+    label: MessageKey,
+    unit: MessageKey,
+    value: number,
+    range: { min: number; max: number; step: number },
+    info: MessageKey,
+    rpmLabels = false,
+  ): void {
+    const dial = range.step < 1;
+    const items = valuesForRange(range.min, range.max, range.step).map((item) => ({
+      value: String(item),
+      label: rpmLabels ? `${item} RPM` : dial ? formatDial(item, this.settings.language) : formatNumber(item, this.settings.language, 0),
+    }));
+    const wheel = new WheelControl({
+      id,
+      label: this.t(label),
+      unit: this.t(unit),
+      items,
+      value: String(value),
+      help: this.t('aria.wheelHelp'),
+      info: this.t(info),
+      numeric: range,
+      onChange: (next) => this.changeParam(id, Number(next)),
+      onFeedback: () => this.feedback.tick(),
+    });
+    this.wheels.set(id, wheel);
+    host.append(wheel.element);
+  }
+
+  private recipeGrindText(recipe: Recipe): string {
+    if (recipe.grinderUnavailable) return this.t('sim.grinderUnavailable');
+    const grinder = getGrinder(recipe.grinderId);
+    if (grinder?.grindUnit === 'dial') return `${this.t('param.grind')}: ${formatDial(recipe.grindClicks, this.settings.language)}`;
+    return `${recipe.grindClicks} ${this.t('unit.clicks')}`;
+  }
+
+  private namedSelect(label: string, options: Array<{ value: string; label: string }>, current: string) {
+    const wrap = document.createElement('label');
+    wrap.className = 'field';
+    wrap.append(document.createTextNode(label));
+    const input = document.createElement('select');
+    options.forEach((option) => {
+      const node = document.createElement('option');
+      node.value = option.value;
+      node.textContent = option.label;
+      node.selected = option.value === current;
+      input.append(node);
+    });
+    wrap.append(input);
+    return { wrap, input };
+  }
+
   private mountWheels(host: HTMLElement): void {
     const numeric = (
       id: keyof typeof RANGES,
@@ -601,10 +682,21 @@ export class KafeApp {
     };
 
     const params = this.draft.params;
+    const grinder = getGrinder(params.grinderId);
     numeric('dose', 'param.dose', 'unit.g', params.dose);
     numeric('yield', 'param.yield', 'unit.g', params.yield);
-    numeric('grindClicks', 'param.grind', 'unit.clicks', params.grindClicks, 'sim.grindMin');
-    numeric('zeroClicks', 'param.zero', 'unit.clicks', params.zeroClicks, 'sim.zeroInfo');
+    this.profileWheel(
+      host,
+      'grindClicks',
+      grinder?.grindUnit === 'dial' ? 'param.dial' : 'param.grind',
+      grinder?.grindUnit === 'dial' ? 'unit.dial' : 'unit.clicks',
+      params.grindClicks,
+      grinder?.grind ?? RANGES.grindClicks,
+      grinder?.grindUnit === 'dial' ? 'sim.dialHelp' : 'sim.grindMin',
+    );
+    if (grinder?.motor.kind === 'variable' && params.rpm != null) {
+      this.profileWheel(host, 'rpm', 'param.rpm', 'unit.rpm', params.rpm, grinder.motor.rpm, 'sim.rpmHelp', true);
+    }
     numeric('temperature', 'param.temperature', 'unit.c', params.temperature);
     numeric('time', 'param.time', 'unit.s', params.time);
     if (this.settings.mode === 'advanced') {
@@ -910,7 +1002,7 @@ export class KafeApp {
     meta.textContent = [
       recipe.coffeeName,
       this.t(`roast.${recipe.roast}` as MessageKey),
-      `${recipe.grindClicks} ${this.t('unit.clicks')}`,
+      this.recipeGrindText(recipe),
       formatRatio(recipe.dose, recipe.yield, this.settings.language),
     ]
       .filter(Boolean)
@@ -954,9 +1046,13 @@ export class KafeApp {
 
   private recipeDetails(recipe: Recipe): HTMLElement {
     const box = document.createElement('div');
-    const result = simulate(recipeToParams(recipe));
     const simulated = document.createElement('p');
-    simulated.textContent = `${this.t('recipes.simulated')}: ${this.t(`zone.${result.zone}` as MessageKey)}`;
+    if (recipe.grinderUnavailable) {
+      simulated.textContent = this.t('sim.grinderUnavailable');
+    } else {
+      const result = simulate(recipeToParams(recipe));
+      simulated.textContent = `${this.t('recipes.simulated')}: ${this.t(`zone.${result.zone}` as MessageKey)}`;
+    }
     const tastingInfo = infoToggle(this.t('aria.info'), [this.t('recipes.tastingHelp')]);
     const help = document.createElement('div');
     help.className = 'info-row';
@@ -1021,6 +1117,10 @@ export class KafeApp {
   private async loadRecipe(recipe: Recipe): Promise<void> {
     const ok = await confirmDialog(this.t('common.load'), this.t('recipes.loadConfirm'), this.t('common.load'), this.t('common.cancel'));
     if (!ok) return;
+    if (recipe.grinderUnavailable) {
+      this.toast(this.t('sim.grinderUnavailable'));
+      return;
+    }
     this.draft = {
       params: recipeToParams(recipe),
       name: recipe.name,
@@ -1058,35 +1158,88 @@ export class KafeApp {
     this.renderView();
   }
 
+  private equipmentGrinder: GrinderId = 'kingrinder-k6';
+
   private renderEquipment(): void {
-    const equipInfo = infoToggle(this.t('aria.info'), [this.t('equip.intro'), this.t('equip.spec'), this.t('equip.zeroHelp')]);
+    const equipInfo = infoToggle(this.t('aria.info'), [
+      this.t('equip.intro'),
+      this.t('equip.spec'),
+      this.t('equip.zeroHelp'),
+      this.t('sim.referenceHelp'),
+    ]);
     const equipHead = document.createElement('div');
     equipHead.className = 'info-row';
     equipHead.append(equipInfo.button, equipInfo.panel);
     const form = document.createElement('form');
     form.className = 'plain-form';
     form.addEventListener('submit', (event) => event.preventDefault());
+    const profile = getGrinder(this.equipmentGrinder) ?? GRINDERS[0];
     const machine = this.field(this.t('equip.machine'), '');
-    const zero = this.numberField(this.t('param.zero'), 0, RANGES.zeroClicks.min, RANGES.zeroClicks.max, 1);
+    const grinder = this.namedSelect(
+      this.t('sim.grinder'),
+      GRINDERS.map((item) => ({ value: item.id, label: item.name })),
+      profile.id,
+    );
+    grinder.input.addEventListener('change', () => {
+      this.equipmentGrinder = grinder.input.value as GrinderId;
+      this.renderView();
+    });
+    const revision = this.field(this.t('param.revision'), '');
+    revision.input.setAttribute('list', 'grinder-revisions');
+    const revisions = document.createElement('datalist');
+    revisions.id = 'grinder-revisions';
+    profile.hardwareRevisions.forEach((item) => {
+      const option = document.createElement('option');
+      option.value = item;
+      revisions.append(option);
+    });
+    const zero = this.numberField(this.t('param.zero'), profile.defaults.zero, profile.zero.min, profile.zero.max, profile.zero.step);
+    const reference =
+      profile.adjustment === 'stepless'
+        ? this.numberField(this.t('param.reference'), profile.defaults.referenceDial ?? profile.defaults.grind, profile.grind.min, profile.grind.max, profile.grind.step)
+        : null;
+    const rpm =
+      profile.motor.kind === 'variable'
+        ? this.numberField(this.t('param.rpm'), profile.defaults.rpm ?? profile.motor.defaultRpm, profile.motor.rpm.min, profile.motor.rpm.max, profile.motor.rpm.step)
+        : null;
+    const burr =
+      profile.burrs.length > 0
+        ? this.namedSelect(
+            this.t('param.burrs'),
+            profile.burrs.map((id) => ({ value: id, label: this.t(`burr.${id}` as MessageKey) })),
+            profile.defaults.burr ?? profile.burrs[0],
+          )
+        : null;
+    const custom = this.field(this.t('param.customBurr'), '');
+    const notes = this.area(this.t('equip.notes'), '');
     const basket = this.selectField(this.t('param.basketType'), BASKET_TYPES, 'double', 'basket');
     const capacity = this.numberField(this.t('param.basketCapacity'), 18, RANGES.basketCapacity.min, RANGES.basketCapacity.max, 1);
     const pressure = this.numberField(this.t('equip.pressure'), 9, RANGES.pressure.min, RANGES.pressure.max, 0.5);
     const temp = this.numberField(this.t('equip.temp'), 93, RANGES.temperature.min, RANGES.temperature.max, 1);
-    const grinder = document.createElement('p');
-    grinder.textContent = `${this.t('sim.grinder')}: ${KINGRINDER_K6.name}`;
     const save = button(this.t('equip.add'), 'btn');
     save.addEventListener('click', () => {
       void this.saveEquipment({
         machineName: machine.input.value,
+        grinderId: profile.id,
+        hardwareRevision: revision.input.value,
+        burrId: (burr?.input.value as BurrId | undefined) ?? null,
+        customBurr: custom.input.value,
         zeroClicks: Number(zero.input.value),
+        referenceDial: reference ? Number(reference.input.value) : null,
+        rpm: rpm ? Number(rpm.input.value) : null,
+        notes: notes.input.value,
         basketType: basket.input.value as EquipmentProfile['basketType'],
         basketCapacity: Number(capacity.input.value),
         pressure: Number(pressure.input.value),
         temperature: Number(temp.input.value),
       });
     });
-    form.append(machine.wrap, grinder, zero.wrap, basket.wrap, capacity.wrap, pressure.wrap, temp.wrap, save);
-    this.main.append(equipHead, this.collapsible('equip-form', this.t('equip.add'), 'panel', [form]));
+    form.append(machine.wrap, grinder.wrap, revision.wrap, revisions, zero.wrap);
+    if (reference) form.append(reference.wrap);
+    if (rpm) form.append(rpm.wrap);
+    if (burr) form.append(burr.wrap, custom.wrap);
+    form.append(notes.wrap, basket.wrap, capacity.wrap, pressure.wrap, temp.wrap, save);
+    this.main.append(equipHead, this.collapsible('equip-form', this.t('equip.calibration'), 'panel', [form]));
     if (this.equipment.length === 0) {
       const empty = document.createElement('p');
       empty.textContent = this.t('equip.empty');
@@ -1096,24 +1249,20 @@ export class KafeApp {
     const list = document.createElement('div');
     list.className = 'equip-list';
     this.equipment.forEach((item) => {
+      const known = getGrinder(item.grinderId);
       const meta = document.createElement('p');
       meta.className = 'muted';
-      meta.textContent = `${KINGRINDER_K6.name} · ${this.t('param.zero')} ${item.zeroClicks} · ${item.basketCapacity} ${this.t('unit.g')} · ${item.temperature} ${this.t('unit.c')} · ${item.pressure} bar`;
+      meta.textContent = known
+        ? `${known.name} · ${this.t('param.zero')} ${item.zeroClicks} · ${item.basketCapacity} ${this.t('unit.g')} · ${item.temperature} ${this.t('unit.c')} · ${item.pressure} bar`
+        : this.t('equip.unavailable');
       const actions = document.createElement('div');
       actions.className = 'actions';
       const use = button(this.t('equip.use'), 'btn');
       use.addEventListener('click', () => {
-        this.draft.params = {
-          ...this.draft.params,
-          zeroClicks: item.zeroClicks,
-          basketType: item.basketType,
-          basketCapacity: item.basketCapacity,
-          pressure: item.pressure,
-          temperature: item.temperature,
-        };
-        this.draft.machineName = item.machineName;
-        this.persistDraft();
+        this.applyEquipment(item);
+        if (!getGrinder(item.grinderId)) return;
         this.toast(this.t('equip.used'));
+        this.navigate('simulator');
       });
       const del = button(this.t('common.delete'), 'danger');
       del.addEventListener('click', () => void this.deleteEquipment(item));
@@ -1150,7 +1299,14 @@ export class KafeApp {
 
   private async saveEquipment(input: {
     machineName: string;
+    grinderId: GrinderId;
+    hardwareRevision: string;
+    burrId: BurrId | null;
+    customBurr: string;
     zeroClicks: number;
+    referenceDial: number | null;
+    rpm: number | null;
+    notes: string;
     basketType: EquipmentProfile['basketType'];
     basketCapacity: number;
     pressure: number;
@@ -1163,11 +1319,18 @@ export class KafeApp {
     }
     const params = {
       ...defaultParams(),
+      grinderId: input.grinderId,
+      grindClicks: getGrinder(input.grinderId)?.defaults.grind ?? 40,
       zeroClicks: input.zeroClicks,
       basketType: input.basketType,
       basketCapacity: input.basketCapacity,
       pressure: input.pressure,
       temperature: input.temperature,
+      rpm: input.rpm,
+      burrId: input.burrId,
+      customBurr: input.customBurr.trim().slice(0, 80),
+      hardwareRevision: input.hardwareRevision.trim().slice(0, 40),
+      referenceDial: input.referenceDial,
     };
     const checked = validateParams(params);
     if (!checked.ok) {
@@ -1178,8 +1341,14 @@ export class KafeApp {
     const item: EquipmentProfile = {
       id: createId(),
       machineName: machineName.slice(0, 80),
-      grinderId: 'kingrinder-k6',
+      grinderId: checked.params.grinderId,
+      hardwareRevision: checked.params.hardwareRevision,
+      burrId: checked.params.burrId,
+      customBurr: checked.params.customBurr,
       zeroClicks: checked.params.zeroClicks,
+      referenceDial: checked.params.referenceDial,
+      rpm: checked.params.rpm,
+      notes: input.notes.trim().slice(0, 600),
       basketType: checked.params.basketType,
       basketCapacity: checked.params.basketCapacity,
       pressure: checked.params.pressure,
@@ -1254,6 +1423,7 @@ export class KafeApp {
     select.addEventListener('change', () => {
       this.settings.defaultEquipmentId = select.value || null;
       saveSettings(this.settings);
+      this.applyDefaultEquipment(true);
     });
     equipment.append(select);
 
@@ -1320,12 +1490,15 @@ export class KafeApp {
     paper.target = '_blank';
     paper.rel = 'noreferrer';
     paper.textContent = this.t('about.paper');
-    const grinder = document.createElement('a');
-    grinder.href = KINGRINDER_K6.documentationUrl;
-    grinder.target = '_blank';
-    grinder.rel = 'noreferrer';
-    grinder.textContent = KINGRINDER_K6.name;
-    panel.append(paper, document.createElement('br'), grinder);
+    panel.append(paper);
+    GRINDERS.forEach((item) => {
+      const link = document.createElement('a');
+      link.href = item.documentation[0];
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      link.textContent = item.name;
+      panel.append(document.createElement('br'), link);
+    });
     this.main.append(this.collapsible('about-panel', this.t('about.title'), 'panel', [panel]));
   }
 
@@ -1444,7 +1617,9 @@ export class KafeApp {
       shared.name || 'kafe',
       shared.coffeeName,
       `${shared.params.dose} g → ${shared.params.yield} g`,
-      `${shared.params.grindClicks} ${this.t('unit.clicks')}`,
+      shared.grinderUnavailable
+        ? this.t('sim.grinderUnavailable')
+        : `${shared.params.grindClicks} ${this.t(getGrinder(shared.params.grinderId)?.grindUnit === 'dial' ? 'unit.dial' : 'unit.clicks')}`,
       `${shared.params.temperature}°C`,
       `${shared.params.time} s`,
     ]
@@ -1458,6 +1633,10 @@ export class KafeApp {
     load.addEventListener('click', () => {
       void confirmDialog(this.t('share.load'), this.t('share.loadConfirm'), this.t('share.load'), this.t('common.cancel')).then((ok) => {
         if (!ok) return;
+        if (shared.grinderUnavailable) {
+          this.toast(this.t('sim.grinderUnavailable'));
+          return;
+        }
         this.draft = {
           params: shared.params,
           name: shared.name,
@@ -1473,6 +1652,10 @@ export class KafeApp {
       });
     });
     save.addEventListener('click', () => {
+      if (shared.grinderUnavailable) {
+        this.toast(this.t('sim.grinderUnavailable'));
+        return;
+      }
       this.draft = {
         params: shared.params,
         name: shared.name,

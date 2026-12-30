@@ -51,6 +51,8 @@ describe('shared recipe links', () => {
     expect(decodeShare(encodeShare(bad)).ok).toBe(false);
     bad.d = 18;
     bad.g = 'unknown' as never;
-    expect(decodeShare(encodeShare(bad)).ok).toBe(false);
+    const unknown = decodeShare(encodeShare(bad));
+    expect(unknown.ok).toBe(true);
+    if (unknown.ok) expect(unknown.value.grinderUnavailable).toBe(true);
   });
 });

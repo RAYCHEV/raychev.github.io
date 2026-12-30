@@ -1,5 +1,5 @@
 import { ENGINE_VERSION, MODEL_VERSION } from '../config';
-import { effectiveClicks } from '../grinders/k6';
+import { relativeFineness } from '../grinders/fineness';
 import {
   BASKET_CHANNEL,
   COEFFICIENTS,
@@ -169,7 +169,7 @@ function flavourFor(
 export function simulate(params: EspressoParams): SimulationResult {
   assertValid(params);
   const target = ROAST_TARGETS[params.roast];
-  const clicks = effectiveClicks(params.grindClicks, params.zeroClicks);
+  const clicks = relativeFineness(params);
   const ratio = brewRatio(params.dose, params.yield);
   const deltaFine = target.grind - clicks;
 

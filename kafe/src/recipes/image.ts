@@ -1,5 +1,6 @@
 import { CARD_SIZES, SITE_LABEL, type CardSizeId } from '../config';
 import { simulate } from '../engine/simulate';
+import { getGrinder } from '../grinders/registry';
 import { translate, type MessageKey } from '../i18n';
 import type { Language } from '../storage/settings';
 import { recipeToParams } from './schema';
@@ -67,7 +68,10 @@ export function planRecipeCard(
 ): RecipeCardPlan {
   const size = CARD_SIZES[sizeId];
   const params = recipeToParams(source.recipe);
-  const result = simulate(params);
+  const unavailable = source.recipe.grinderUnavailable || !getGrinder(source.recipe.grinderId);
+  const result = unavailable
+    ? { scalePosition: 0.5, zone: 'golden' as const }
+    : simulate(params);
   const t = (key: MessageKey, vars?: Record<string, string | number>) => translate(language, key, vars);
   const compact = sizeId === 'square';
   const story = sizeId === 'story';
@@ -101,8 +105,13 @@ export function planRecipeCard(
   }
 
   y += compact ? 64 : 78;
+  const grinder = getGrinder(source.recipe.grinderId);
+  const grindLabel =
+    grinder?.grindUnit === 'dial'
+      ? `${t('param.grind')}: ${source.recipe.grindClicks.toFixed(1)}`
+      : t('image.clicks', { clicks: source.recipe.grindClicks });
   texts.push({
-    text: `${t(`roast.${source.recipe.roast}` as MessageKey)}  ·  KINGrinder K6  ·  ${t('image.clicks', { clicks: source.recipe.grindClicks })}`,
+    text: `${t(`roast.${source.recipe.roast}` as MessageKey)}  ·  ${source.recipe.grinderModel || grinder?.name || source.recipe.grinderId}`,
     x: pad,
     y,
     size: bodySize,
@@ -111,6 +120,47 @@ export function planRecipeCard(
     weight: 400,
     color: '#3c2415',
   });
+  y += compact ? 40 : 46;
+  texts.push({
+    text: grindLabel,
+    x: pad,
+    y,
+    size: bodySize,
+    align: 'left',
+    font: 'sans',
+    weight: 400,
+    color: '#3c2415',
+  });
+  if (grinder?.motor.kind === 'variable' && source.recipe.rpm != null) {
+    y += compact ? 40 : 46;
+    texts.push({
+      text: `${t('param.rpm')}: ${source.recipe.rpm} RPM`,
+      x: pad,
+      y,
+      size: bodySize,
+      align: 'left',
+      font: 'sans',
+      weight: 400,
+      color: '#3c2415',
+    });
+  }
+  if (source.recipe.burrId) {
+    y += compact ? 40 : 46;
+    const burrName =
+      source.recipe.burrId === 'custom' && source.recipe.customBurr
+        ? source.recipe.customBurr
+        : t(`burr.${source.recipe.burrId}` as MessageKey);
+    texts.push({
+      text: `${t('param.burrs')}: ${burrName}`,
+      x: pad,
+      y,
+      size: bodySize,
+      align: 'left',
+      font: 'sans',
+      weight: 400,
+      color: '#3c2415',
+    });
+  }
 
   y += compact ? 78 : 96;
   texts.push({
@@ -171,7 +221,7 @@ export function planRecipeCard(
 
   const zoneLabelY = scaleY + 78;
   texts.push({
-    text: result.zone === 'golden' ? t('image.balanced') : t(zoneKey(result.zone)),
+    text: unavailable ? t('sim.grinderUnavailable') : result.zone === 'golden' ? t('image.balanced') : t(zoneKey(result.zone)),
     x: pad,
     y: zoneLabelY,
     size: bodySize,

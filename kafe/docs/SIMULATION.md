@@ -33,7 +33,7 @@ Strength is a relative concentration estimate. A classic 18 g to 36 g recipe sit
 The index starts at 50 and then moves with:
 
 - brew ratio, compared with a roast-specific target ratio
-- grind fineness, using effective clicks after zero-point calibration
+- grind fineness, using a relative fineness value after zero-point calibration
 - a resistance penalty when the grind is much finer than the roast target
 - extraction time, relative to a 28 second reference
 - a discount when grind and time move in the same direction, so those correlated effects are not counted twice
@@ -74,8 +74,10 @@ These limits keep the controls usable and keep the heuristic inside the range it
 | --- | ---: | ---: | ---: | ---: |
 | Coffee dose | 12 g | 25 g | 0.5 g | 18 g |
 | Beverage yield | 15 g | 70 g | 1 g | 36 g |
-| Grind setting | 0 clicks | 90 clicks | 1 click | 40 clicks |
-| Zero point | -30 clicks | 30 clicks | 1 click | 0 clicks |
+| K6 grind setting | 0 clicks | 90 clicks | 1 click | 40 clicks |
+| K6 zero point | -30 clicks | 30 clicks | 1 click | 0 clicks |
+| DF64 Gen 2 and DF64V Gen 3 dial | 0 | 90 | 0.1 | 15.0 or 20.0 |
+| DF64V Gen 3 speed | 800 RPM | 1800 RPM | 100 RPM | 1400 RPM |
 | Water temperature | 85 °C | 98 °C | 1 °C | 93 °C |
 | Extraction time | 15 s | 50 s | 1 s | 28 s |
 | Pressure | 6 bar | 12 bar | 0.5 bar | 9 bar |
@@ -101,6 +103,9 @@ When a recipe is outside the Golden Spot, or channelling risk is high, the engin
 
 - No puck resistance, flow profile or particle distribution is measured
 - Grind clicks describe the KINGrinder K6 dial, not particle diameter
+- DF64 dial readings are not converted into K6 clicks
+- For a stepless grinder, the user’s reference espresso dial is placed on the existing medium-roast grind target. Each 1.0 dial unit away from that reference moves the heuristic by one unit. This is an interface assumption, not a measured conversion
+- RPM and burr selection are stored with the recipe and do not change the extraction estimate
 - Water, variety and basket type are qualitative influences
 - Channeling is a relative risk, not a detected fault
 - The model does not reproduce the equations of any published paper

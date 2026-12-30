@@ -1,4 +1,5 @@
-import { effectiveClicks } from '../grinders/k6';
+import { relativeFineness } from '../grinders/fineness';
+import { getGrinder } from '../grinders/registry';
 import { ROAST_TARGETS } from './coefficients';
 import { simulate } from './simulate';
 import type { ChangeNote, EspressoParams } from './types';
@@ -19,6 +20,12 @@ const KEYS: Array<keyof EspressoParams> = [
   'coffeeAgeDays',
   'variety',
   'water',
+  'rpm',
+  'burrId',
+  'customBurr',
+  'hardwareRevision',
+  'referenceDial',
+  'grinderId',
 ];
 
 export function explainChange(prev: EspressoParams, next: EspressoParams): ChangeNote[] {
@@ -30,17 +37,20 @@ export function explainChange(prev: EspressoParams, next: EspressoParams): Chang
 
   const key = changed[0];
   const notes: ChangeNote[] = [];
-  if (key === 'grindClicks' || key === 'zeroClicks') {
-    const finer = effectiveClicks(next.grindClicks, next.zeroClicks) < effectiveClicks(prev.grindClicks, prev.zeroClicks);
+  const dial = getGrinder(next.grinderId)?.grindUnit === 'dial';
+  if (key === 'grindClicks' || key === 'zeroClicks' || key === 'referenceDial') {
+    const finer = relativeFineness(next) < relativeFineness(prev);
     if (key === 'zeroClicks') {
       notes.push({ key: 'change.zero', vars: { from: prev.zeroClicks, to: next.zeroClicks } });
+    } else if (key === 'referenceDial') {
+      notes.push({ key: 'change.reference', vars: { from: prev.referenceDial ?? 0, to: next.referenceDial ?? 0 } });
     } else {
       notes.push({
-        key: finer ? 'change.grind.finer' : 'change.grind.coarser',
+        key: finer ? (dial ? 'change.grind.finer.dial' : 'change.grind.finer') : dial ? 'change.grind.coarser.dial' : 'change.grind.coarser',
         vars: { from: prev.grindClicks, to: next.grindClicks },
       });
     }
-    const deltaFine = ROAST_TARGETS[next.roast].grind - effectiveClicks(next.grindClicks, next.zeroClicks);
+    const deltaFine = ROAST_TARGETS[next.roast].grind - relativeFineness(next);
     if (deltaFine >= 12) notes.push({ key: 'change.grind.tooFine', vars: {} });
   } else if (key === 'temperature') {
     notes.push({
@@ -83,6 +93,12 @@ export function explainChange(prev: EspressoParams, next: EspressoParams): Chang
     notes.push({ key: 'change.variety', vars: { to: next.variety } });
   } else if (key === 'water') {
     notes.push({ key: 'change.water', vars: { to: next.water } });
+  } else if (key === 'rpm') {
+    notes.push({ key: 'change.rpm', vars: { from: prev.rpm ?? 0, to: next.rpm ?? 0 } });
+  } else if (key === 'burrId' || key === 'customBurr') {
+    notes.push({ key: 'change.burr', vars: {} });
+  } else if (key === 'grinderId') {
+    notes.push({ key: 'change.grinder', vars: {} });
   } else {
     notes.push({ key: 'change.generic', vars: {} });
   }

@@ -1,5 +1,6 @@
 import { STORAGE } from '../config';
 import { defaultParams } from '../engine/defaults';
+import { hydrateParams } from '../engine/hydrate';
 import { validateParams } from '../engine/validate';
 import type { DraftState } from '../recipes/types';
 
@@ -19,7 +20,7 @@ export function loadDraft(): DraftState | null {
     const raw = localStorage.getItem(STORAGE.draft);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<DraftState>;
-    const checked = validateParams(parsed.params);
+    const checked = validateParams(hydrateParams(parsed.params));
     if (!checked.ok) return null;
     return {
       params: checked.params,
