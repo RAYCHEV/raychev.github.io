@@ -50,7 +50,7 @@ function kafePublish(): Plugin {
       cpSync(join(dist, 'assets'), join(site, 'assets'), { recursive: true });
       rmSync(join(site, 'icons'), { recursive: true, force: true });
       cpSync(join(dist, 'icons'), join(site, 'icons'), { recursive: true });
-      for (const file of ['index.html', 'sw.js', 'manifest.webmanifest', 'favicon.svg']) {
+      for (const file of ['index.html', 'sw.js', 'manifest.webmanifest', 'favicon.svg', 'discord.svg', 'discord-white.svg']) {
         cpSync(join(dist, file), join(site, file));
       }
     },

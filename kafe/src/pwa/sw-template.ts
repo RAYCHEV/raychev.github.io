@@ -43,7 +43,7 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (!owns(url) || url.pathname === '/kafe/sw.js') return;
+  if (!owns(url) || url.pathname === '/kafe/sw.js' || url.pathname === '/kafe/discord' || url.pathname === '/kafe/discord/') return;
 
   if (event.request.mode === 'navigate') {
     event.respondWith(

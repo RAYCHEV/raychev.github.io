@@ -33,6 +33,7 @@ describe('production paths and offline shell', () => {
     expect(source).toContain('SKIP_WAITING');
     expect(source).not.toContain('indexedDB');
     expect(source).toContain("url.pathname.startsWith('/kafe/')");
+    expect(source).toContain("url.pathname === '/kafe/discord'");
   });
 
   it('registers only the espresso method', () => {

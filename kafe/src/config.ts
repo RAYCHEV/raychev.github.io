@@ -20,6 +20,8 @@ export const STORAGE = {
 export const SITE_LABEL = 'theXcoder.com/kafe';
 export const PRODUCTION_ORIGIN = 'https://thexcoder.com';
 export const PRODUCTION_URL = 'https://thexcoder.com/kafe/';
+/** Verified Discord invitation for theXcoder.com. Replace this value to change every kafe Discord link. */
+export const DISCORD_INVITE_URL = 'https://discord.gg/uekJR5Wjk2';
 
 export const CARD_SIZES = {
   card: { width: 1080, height: 1350 },

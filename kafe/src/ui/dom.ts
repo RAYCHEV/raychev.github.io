@@ -1,3 +1,5 @@
+import { DISCORD_INVITE_URL } from '../config';
+
 export function clear(node: HTMLElement): void {
   node.replaceChildren();
 }
@@ -8,6 +10,39 @@ export function button(label: string, className = 'ghost'): HTMLButtonElement {
   el.className = className;
   el.textContent = label;
   return el;
+}
+
+export function discordLogo(): HTMLElement {
+  const mark = document.createElement('span');
+  mark.className = 'discord-logo';
+  mark.setAttribute('aria-hidden', 'true');
+  const light = document.createElement('img');
+  light.className = 'discord-logo-on-light';
+  light.src = `${import.meta.env.BASE_URL}discord.svg`;
+  light.alt = '';
+  const dark = document.createElement('img');
+  dark.className = 'discord-logo-on-dark';
+  dark.src = `${import.meta.env.BASE_URL}discord-white.svg`;
+  dark.alt = '';
+  mark.append(light, dark);
+  return mark;
+}
+
+export function discordLink(label: string, className: string, withText = false): HTMLAnchorElement {
+  const link = document.createElement('a');
+  link.href = DISCORD_INVITE_URL;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.className = className;
+  link.setAttribute('aria-label', label);
+  link.title = label;
+  link.append(discordLogo());
+  if (withText) {
+    const text = document.createElement('span');
+    text.textContent = label;
+    link.append(text);
+  }
+  return link;
 }
 
 export function shareButton(label: string, className = 'ghost'): HTMLButtonElement {

@@ -30,7 +30,7 @@ import { defaultDraft, loadDraft, saveDraft } from '../storage/draft';
 import { loadGrinderMemory, saveGrinderMemory } from '../storage/grinders';
 import { appearance, clearKafeStorage, defaultSettings, loadSettings, saveSettings, type Settings } from '../storage/settings';
 import { ClickFeedback } from './audio';
-import { button, clear, confirmDialog, infoToggle, openModal, shareButton } from './dom';
+import { button, clear, confirmDialog, discordLink, discordLogo, infoToggle, openModal, shareButton } from './dom';
 import { formatDate, formatDial, formatFlow, formatNumber, formatRatio } from './format';
 import { valuesForRange } from './wheel-math';
 import { WheelControl, type WheelItem } from './wheels';
@@ -222,7 +222,7 @@ export class KafeApp {
     });
     const tools = document.createElement('div');
     tools.className = 'header-tools';
-    tools.append(offline, lang);
+    tools.append(offline, lang, discordLink(this.t('community.join'), 'discord-header'));
     if (!this.isStandalone()) {
       const install = button(this.t('install.action'), 'install-btn');
       install.addEventListener('click', () => void this.onInstall());
@@ -1500,6 +1500,16 @@ export class KafeApp {
       panel.append(document.createElement('br'), link);
     });
     this.main.append(this.collapsible('about-panel', this.t('about.title'), 'panel', [panel]));
+    const community = document.createElement('div');
+    community.className = 'community-card';
+    const communityLead = document.createElement('div');
+    communityLead.className = 'community-lead';
+    communityLead.append(discordLogo());
+    const communityText = document.createElement('p');
+    communityText.textContent = this.t('community.description');
+    communityLead.append(communityText);
+    community.append(communityLead, discordLink(this.t('community.join'), 'btn discord-join', true));
+    this.main.append(this.collapsible('community-panel', this.t('community.title'), 'panel', [community]));
   }
 
   private async openShare(recipe: Recipe): Promise<void> {
@@ -1529,7 +1539,8 @@ export class KafeApp {
     const downloadBtn = button(this.t('common.download'));
     const copyBtn = button(this.t('common.copy'));
     actions.append(shareBtn, downloadBtn, copyBtn);
-    content.append(size, notes, help, preview, actions);
+    const discordShare = discordLink(this.t('share.discord'), 'ghost discord-share', true);
+    content.append(size, notes, help, preview, actions, discordShare);
     const modal = openModal(this.t('share.title'), content, this.t('common.close'));
     let blob: Blob | null = null;
     let objectUrl = '';

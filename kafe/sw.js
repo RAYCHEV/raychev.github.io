@@ -1,6 +1,6 @@
 /* kafe service worker. Scope is limited to /kafe/. */
-const CACHE = "kafe-882cbf97f633";
-const PRECACHE = ["/kafe/assets/index-UMl_csKd.js","/kafe/assets/index-UO3qjcBn.css","/kafe/assets/noto-sans-cyrillic-400-CHP_ranX.woff2","/kafe/assets/noto-sans-cyrillic-600-KpAl9xZA.woff2","/kafe/assets/noto-sans-latin-400-DBaOTIGl.woff2","/kafe/assets/noto-sans-latin-600-BY4wKf3j.woff2","/kafe/assets/noto-serif-cyrillic-600-BtCiFbSH.woff2","/kafe/assets/noto-serif-latin-600-CLey4LyT.woff2","/kafe/favicon.svg","/kafe/icons/apple-touch-icon.png","/kafe/icons/favicon-32.png","/kafe/icons/icon-192.png","/kafe/icons/icon-512.png","/kafe/icons/maskable-512.png","/kafe/index.html","/kafe/manifest.webmanifest"];
+const CACHE = "kafe-3a0be7592732";
+const PRECACHE = ["/kafe/assets/index-CcOvl12C.js","/kafe/assets/index-D4aCTL5b.css","/kafe/assets/noto-sans-cyrillic-400-CHP_ranX.woff2","/kafe/assets/noto-sans-cyrillic-600-KpAl9xZA.woff2","/kafe/assets/noto-sans-latin-400-DBaOTIGl.woff2","/kafe/assets/noto-sans-latin-600-BY4wKf3j.woff2","/kafe/assets/noto-serif-cyrillic-600-BtCiFbSH.woff2","/kafe/assets/noto-serif-latin-600-CLey4LyT.woff2","/kafe/discord-white.svg","/kafe/discord.svg","/kafe/favicon.svg","/kafe/icons/apple-touch-icon.png","/kafe/icons/favicon-32.png","/kafe/icons/icon-192.png","/kafe/icons/icon-512.png","/kafe/icons/maskable-512.png","/kafe/index.html","/kafe/manifest.webmanifest"];
 const FALLBACK = '/kafe/index.html';
 
 function owns(url) {
@@ -26,7 +26,7 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (!owns(url) || url.pathname === '/kafe/sw.js') return;
+  if (!owns(url) || url.pathname === '/kafe/sw.js' || url.pathname === '/kafe/discord' || url.pathname === '/kafe/discord/') return;
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
